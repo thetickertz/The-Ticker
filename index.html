@@ -277,12 +277,12 @@
    Every value must come from a Bank of Tanzania (or NBS) publication.
    ════════════════════════════════════════════════════════════════════ */
 const DATA = { /* INJECT-DATA */
-  asOf: "2026-12-02",
-  updateLine: "Auto-refreshed from BOT releases · last built 2 Dec 2026",
+  asOf: "2026-12-09",
+  updateLine: "Auto-refreshed from BOT releases · last built 9 Dec 2026",
   tape: [
     {label:"CBR", value:"6.25%", dir:"fl"},
     {label:"REDISCOUNT", value:"8.75%", dir:"fl"},
-    {label:"INFLATION OCT", value:"4.2%", dir:"dn"},
+    {label:"INFLATION NOV", value:"4.3%", dir:"up"},
     {label:"GDP 2025", value:"5.9%", dir:"up"},
     {label:"364-DAY BILL", value:"6.662%", dir:"up"},
     {label:"182-DAY BILL", value:"5.911%", dir:"up"},
@@ -292,18 +292,18 @@ const DATA = { /* INJECT-DATA */
     {label:"15Y BOND", value:"10.362%", dir:"dn"},
     {label:"20Y BOND", value:"10.521%", dir:"dn"},
     {label:"25Y BOND", value:"10.842%", dir:"dn"},
-    {label:"TZS/USD", value:"2,693.88", dir:"up"},
-    {label:"IBCM RATE", value:"6.67%", dir:"fl"}
+    {label:"TZS/USD", value:"2,694.23", dir:"up"},
+    {label:"IBCM RATE", value:"6.52%", dir:"dn"}
   ],
   sources: [
     {name:"BOT homepage — live indicators", url:"https://www.bot.go.tz/"},
     {name:"MPC statement, October 2026 (No. 245)", url:"https://www.bot.go.tz/Adverts/PressRelease/en/2026100815530593.pdf"},
-    {name:"Monthly Economic Review, October 2026", url:"https://www.bot.go.tz/Publications/Regular/Monthly%20Economic%20Review/en/2026102918183001.pdf"},
+    {name:"Monthly Economic Review, November 2026", url:"https://www.bot.go.tz/Publications/Regular/Monthly%20Economic%20Review/en/2026120414505151.pdf"},
     {name:"Treasury bill auction results", url:"https://www.bot.go.tz/TBills"},
     {name:"Treasury bond auction results", url:"https://www.bot.go.tz/TBonds"},
     {name:"Issuance calendar, Q2 FY2026/27", url:"https://www.bot.go.tz/webdocs/SiteDocuments/en/2026092309332583.pdf"},
     {name:"MPC meetings calendar 2026/27", url:"https://www.bot.go.tz/webdocs/Other/MPC_Calendar.pdf"},
-    {name:"NBS CPI release, October 2026", url:"https://www.nbs.go.tz/uploads/statistics/documents/en-1794230225-CPI%20%20Release%20October%202026%20English.pdf"},
+    {name:"NBS CPI release, November 2026", url:"https://www.nbs.go.tz/uploads/statistics/documents/en-1796790921-CPI%20%20Release_112026_English.pdf"},
     {name:"NBS GDP highlights, Q2 2026", url:"https://www.nbs.go.tz/uploads/statistics/documents/en-1792576131-Highlights%20on%20the%20Second%20Quarter%20Mainland%20Tanzania%20GDP%202026.pdf"}
   ],
   cbrHistory: [
@@ -331,7 +331,8 @@ const DATA = { /* INJECT-DATA */
     {t:"2026-07",v:4.2,note:"Core 3.9%, food 4.1%"},
     {t:"2026-08",v:4.3,note:"Core 4.1%, food 3.7%"},
     {t:"2026-09",v:4.3,note:"Flat vs August; core 4.1%, food 3.9%"},
-    {t:"2026-10",v:4.2,note:"Latest reading; first easing since the spring climb; core 4.0%, food 3.6%"}
+    {t:"2026-10",v:4.2,note:"First easing since the spring climb; core 4.0%, food 3.6%"},
+    {t:"2026-11",v:4.3,note:"Latest reading; back up from October's dip; core eased to 3.6%, food rose to 4.0%"}
   ],
   gdpAnnual: [
     {t:"2019-12-31",v:6.9,note:"Pre-pandemic pace (older 2015-base series)"},
@@ -481,13 +482,14 @@ const DATA = { /* INJECT-DATA */
     {t:"2025-12",v:2447.5},{t:"2026-01",v:2518.1},{t:"2026-02",v:2542.5},
     {t:"2026-03",v:2577.4},{t:"2026-04",v:2602},{t:"2026-05",v:2609.2},
     {t:"2026-06",v:2623.5},{t:"2026-07",v:2649.7},
+    {t:"2026-10",v:2649.86,note:"MER monthly average (Sep: 2,654.91) — shilling firmed marginally 0.2% on the month"},
     {t:"2026-11-11",v:2656.67,note:"BOT indicative selling rate (buying 2,630.37)"},
     {t:"2026-11-18",v:2666.17,note:"BOT indicative selling rate (buying 2,639.77)"},
     {t:"2026-11-25",v:2691.49,note:"BOT indicative selling rate (buying 2,664.84)"},
-    {t:"2026-12-02",v:2693.88,note:"Latest BOT indicative selling rate (buying 2,667.21)"}
+    {t:"2026-12-02",v:2693.88,note:"BOT indicative selling rate (buying 2,667.21)"},
+    {t:"2026-12-09",v:2694.23,note:"Latest BOT indicative selling rate (buying 2,667.55)"}
   ],
   calendar: [
-    {date:"2026-12-02", what:"Treasury bill auction", m:"35, 91, 182 & 364-day — new issue"},
     {date:"2026-12-10", what:"Treasury bond auction", m:"5-Year — new issue"},
     {date:"2026-12-16", what:"Treasury bill auction", m:"35, 91, 182 & 364-day — new issue"}
   ]
@@ -845,18 +847,18 @@ function buildEconomy(){
   secHead(sec,"Economy","Growth and prices",
     'Two numbers drive everything else on this page: <b>inflation</b> (how fast prices rise) and <b>GDP growth</b> (how fast the economy expands). Policy tries to keep the first inside 3–5% without choking the second.');
   const g=el("div","grid c4"); sec.append(g);
-  tile(g,{label:"Headline inflation", value:"4.2", unit:"% y/y", delta:"-10 bps", dir:"dn",
-    sub:"October 2026 · NBS release, 9 Nov",
-    plain:"A typical basket of goods costs 4.2% more than a year ago — a tick down from 4.3% in September, the first easing since the spring climb to 4%, and still inside the 3–5% target band.",
-    econ:"The modest easing suggests the restrictive stance is starting to cool price growth, reinforcing the MPC's October judgement that the current stance is working — without yet signalling room to loosen.",
-    mkt:"A lower headline print trims some of the upward pressure on yields that had built since July; steady-to-easing inflation supports yields staying anchored into January's MPC meeting.",
+  tile(g,{label:"Headline inflation", value:"4.3", unit:"% y/y", delta:"+10 bps", dir:"up",
+    sub:"November 2026 · NBS release, 8 Dec",
+    plain:"A typical basket of goods costs 4.3% more than a year ago — back up from 4.2% in October, reversing that month's brief easing, though still inside the 3–5% target band.",
+    econ:"The uptick suggests October's dip was more of a pause than a turn; the MPC's October judgement that the restrictive stance is working will be tested again at the January review if the climb continues.",
+    mkt:"A firmer headline print trims the case for lower yields; expect auction pricing to stay cautious into January's MPC meeting.",
     learnQ:"Headline vs core — what's the difference?",
-    learnA:"Headline counts everything in the basket. Core (4.0%) strips out unprocessed food, energy and utilities — the volatile items — so it shows the underlying trend. When core rises too, the pressure is broad, not just a food-price blip."});
-  tile(g,{label:"Core inflation", value:"4.0", unit:"% y/y", delta:"-10 bps", dir:"dn",
-    sub:"October 2026 · 73.9% of the basket",
-    plain:"Underlying inflation eased to 4.0% from 4.1% in September, even as food inflation also cooled to 3.6% from 3.9% — a broad-based easing rather than a single-category blip.",
-    econ:"A cooling core alongside softer food prices gives the MPC more comfort with October's hold and reduces the odds of a further hike at the January review.",
-    mkt:"Core easing in step with headline supports the case for stable-to-lower yields at upcoming auctions."});
+    learnA:"Headline counts everything in the basket. Core (3.6%) strips out unprocessed food, energy and utilities — the volatile items — so it shows the underlying trend. When core rises too, the pressure is broad, not just a food-price blip."});
+  tile(g,{label:"Core inflation", value:"3.6", unit:"% y/y", delta:"-40 bps", dir:"dn",
+    sub:"November 2026 · 73.9% of the basket",
+    plain:"Underlying inflation eased sharply to 3.6% from 4.0% in October, even as food inflation rose to 4.0% from 3.6% — this month's uptick in the headline rate was a food-price story, not a broad-based one.",
+    econ:"A cooling core even as headline ticks up gives the MPC room to read the November print as food-driven rather than evidence of broader pressure.",
+    mkt:"Core easing against a firmer headline is a mixed signal — yields likely stay anchored rather than move decisively either way before January."});
   tile(g,{label:"GDP growth 2025", value:"5.9", unit:"%", delta:"vs 5.6% in 2024", dir:"up",
     sub:"Provisional · BOT projects 6.3% for 2026",
     plain:"The economy grew 5.9% in 2025, led by agriculture, finance, transport, mining and construction.",
@@ -956,16 +958,16 @@ function buildTbills(){
     plain:"Demand fell hard to 0.47× the offer — down from 1.08× at the prior auction — as every tenor came in short this time, not just the 364-day as before, while the government also lifted the 364-day offer by TZS 100bn.",
     econ:"A broad shortfall across all four tenors, paired with a bigger offer at the long end, pushed every T-bill yield higher in a single round — the sharpest short-rate repricing since auctions first turned to shortfall in October.",
     mkt:"Expect deposit and short-term lending rates to start drifting up in sympathy; this is the clearest signal yet that the easy demand of mid-2026 has faded."});
-  tile(g2,{label:"Interbank rate (IBCM)", value:"6.67", unit:"%", delta:"hold", dir:"fl",
-    sub:"September 2026 · monthly average, MER (August 6.67%)",
-    plain:"What banks charge each other for short-term money — held steady at 6.67% in September, unchanged from August, comfortably inside the ±150 bp corridor (4.75–7.75%) around the 6.25% CBR.",
-    econ:"Confirms the policy stance is transmitting evenly, with no fresh drift in bank funding costs.",
-    mkt:"The corridor anchor shows T-bill yields near 6.13% on the 364-day are consistent with policy, not an anomaly."});
-  tile(g2,{label:"Overall T-bill WAY", value:"4.85", unit:"%", delta:"flat", dir:"fl",
-    sub:"September 2026 · monthly average, MER",
-    plain:"BOT's monthly average across all four tenors held steady at 4.85% in September, little changed from 4.86% in August — still dragged below the benchmark by the cheap 35- and 91-day tenors.",
-    econ:"The government's blended short-term funding cost held steady.",
-    mkt:"Compare with 6.13% on the 364-day auction to see how much tenor choice matters."});
+  tile(g2,{label:"Interbank rate (IBCM)", value:"6.52", unit:"%", delta:"-15 bps", dir:"dn",
+    sub:"October 2026 · monthly average, MER (September 6.67%)",
+    plain:"What banks charge each other for short-term money — eased to 6.52% in October from 6.67% in September, reflecting adequate liquidity in the banking system, and still comfortably inside the ±150 bp corridor (4.75–7.75%) around the 6.25% CBR.",
+    econ:"Confirms the policy stance is transmitting evenly, with bank funding costs easing rather than drifting.",
+    mkt:"The corridor anchor sits well below the 364-day T-bill's 6.66% — short bill yields are being pushed up by auction supply pressure, not by any tightening in bank-to-bank funding."});
+  tile(g2,{label:"Overall T-bill WAY", value:"5.43", unit:"%", delta:"+58 bps", dir:"up",
+    sub:"October 2026 · monthly average, MER",
+    plain:"BOT's monthly average across all four tenors jumped to 5.43% in October from 4.85% in September, as the Bank offered TZS 778.3bn across two slightly undersubscribed auctions.",
+    econ:"The government's blended short-term funding cost rose for the first time in several months.",
+    mkt:"Still below the 6.66% headline 364-day auction rate — tenor choice still matters, but the gap is narrowing as every tenor cheapens together."});
   chartCard(sec,{title:"T-bill yields by auction",
     note:"Every auction since February 2025. The two short tenors (35 & 91-day) are excluded — several auctions had no successful bids.",
     series:[{name:"364-day", color:"var(--s1)", points:DATA.tbill364},
@@ -998,35 +1000,35 @@ function buildMarket(){
   secHead(sec,"Market Snapshot","The wider picture",
     'The backdrop every yield trades against: the shilling, the country’s FX buffers, and how fast money and credit are growing.');
   const g=el("div","grid c3"); sec.append(g);
-  tile(g,{label:"TZS / USD", value:"2,693.88", unit:"TZS", delta:"weaker y/y", dir:"up",
-    sub:"BOT selling rate · 2 Dec 2026 (buying 2,667.21)",
-    plain:"It takes 2,693.88 shillings to buy a dollar — about 10% more than a year ago. On this chart, up = weaker shilling.",
+  tile(g,{label:"TZS / USD", value:"2,694.23", unit:"TZS", delta:"weaker y/y", dir:"up",
+    sub:"BOT selling rate · 9 Dec 2026 (buying 2,667.55)",
+    plain:"It takes 2,694.23 shillings to buy a dollar — about 10% more than a year ago. On this chart, up = weaker shilling.",
     econ:"A weaker shilling makes imports (fuel, fertiliser) pricier — one of the channels behind the inflation climb.",
     mkt:"FX weakness pressures BOT to keep policy tight, which supports higher yields."});
-  tile(g,{label:"FX reserves", value:"6.03", unit:"USD bn", delta:"4.3 months cover", dir:"up",
-    sub:"September 2026 · MER · benchmark is 4 months",
-    plain:"Reserves stood at USD 6,031.9 million at end-September, enough to pay for 4.3 months of imports — above the national benchmark — supported by export earnings and BOT's domestic gold-buying programme.",
-    econ:"Reserves are the buffer that lets BOT smooth FX shocks.",
-    mkt:"A rebuilding cushion reduces the tail risk foreign investors price into TZS assets."});
-  tile(g,{label:"Private-sector credit", value:"34.2", unit:"% y/y", delta:"from 33.0%", dir:"up",
-    sub:"September 2026 · led by transport & communication (78.3%), trade (52.5%) and agriculture (41.9%)",
-    plain:"Bank lending to businesses and households accelerated further still — led by transport & communication, trade, and agriculture, which overtook mining and quarrying as the third-fastest-growing sector.",
+  tile(g,{label:"FX reserves", value:"5.72", unit:"USD bn", delta:"4.1 months cover", dir:"dn",
+    sub:"October 2026 · MER · benchmark is 4 months",
+    plain:"Reserves eased to USD 5,720.6 million at end-October, down from USD 6,031.9 million in September, still enough to cover 4.1 months of imports — just above the national benchmark.",
+    econ:"A thinner buffer still clears the minimum, but leaves less room to absorb a future FX shock without pressure building.",
+    mkt:"A narrowing cushion is a mild caution flag for FX risk pricing in TZS assets, even though cover still clears the 4-month threshold."});
+  tile(g,{label:"Private-sector credit", value:"37.3", unit:"% y/y", delta:"from 34.2%", dir:"up",
+    sub:"October 2026 · led by transport & communication (95.3%), trade (59.4%) and mining & quarrying (50.3%)",
+    plain:"Bank lending to businesses and households accelerated sharply again — more than double the 16.1% growth recorded a year earlier — with credit-to-GDP now around 23%, up from 19% in 2025 but still below the 29–32% sub-Saharan Africa average.",
     econ:"Credit growth this rapid strengthens the case for keeping policy tight.",
     mkt:"Banks lending heavily to the private sector have less idle cash for T-bills — over time that competes yields upward."});
   const g2=el("div","grid c3"); g2.style.marginTop="14px"; sec.append(g2);
-  tile(g2,{label:"Money supply (M3)", value:"25.9", unit:"% y/y",
-    sub:"September 2026 · up from 25.5% in August",
-    plain:"The broadest measure of money in the economy picked up again after August's moderation, even as private credit keeps accelerating.",
-    econ:"Money growth remains rapid by historic standards, and September's uptick reopens the medium-term inflation watch-item the August dip had briefly eased.",
-    mkt:"Slightly more cash chasing auctions than in August, though demand remains comfortably oversubscribed."});
-  tile(g2,{label:"Current account", value:"−2.40", unit:"USD bn", delta:"wider y/y", dir:"dn",
-    sub:"Year to September 2026 · was −1.88bn",
-    plain:"The country buys more from the world than it sells; the deficit widened 27.6% to USD 2.40bn, as import growth kept outpacing exports — though the pace of widening eased from August's 45.9%, as strong export performance cushioned part of the gap.",
+  tile(g2,{label:"Money supply (M3)", value:"25.2", unit:"% y/y",
+    sub:"October 2026 · down from 25.9% in September",
+    plain:"Growth in the broadest measure of money in the economy eased slightly in October, even as private-sector credit growth accelerated further — credit is now doing more of the work in driving money growth.",
+    econ:"Money growth remains rapid by historic standards; the modest October easing is unlikely by itself to change the inflation watch.",
+    mkt:"Slightly less cash growth chasing auctions than in September, though demand remains comfortably oversubscribed."});
+  tile(g2,{label:"Current account", value:"−2.30", unit:"USD bn", delta:"wider y/y", dir:"dn",
+    sub:"Year to October 2026 · was −1.87bn",
+    plain:"The country buys more from the world than it sells; the deficit widened 23.1% to USD 2.30bn in the year to October, as import growth kept outpacing exports — a slightly slower pace of widening than September's 27.6%.",
     econ:"A wider deficit financed by investment inflows — manageable, but it leans on the shilling.",
     mkt:"Persistent widening would pressure the currency and, eventually, yields."});
-  tile(g2,{label:"Banking health (NPLs)", value:"2.5", unit:"%",
-    sub:"August 2026 · threshold 5% · was 2.9% in May",
-    plain:"Only 2.5% of bank loans are going bad — improved from 2.9% in May and well under the 5% comfort threshold, per the October MPC statement.",
+  tile(g2,{label:"Banking health (NPLs)", value:"2.4", unit:"%",
+    sub:"October 2026 · threshold 5% · was 2.5% in August",
+    plain:"Only 2.4% of bank loans are going bad — an improvement from 2.5% in August and well under the 5% comfort threshold, per the November Monthly Economic Review.",
     econ:"Healthy banks keep credit flowing without needing rescue.",
     mkt:"Bank soundness underpins the whole auction machine — banks are the biggest bidders."});
   chartCard(sec,{title:"TZS/USD — end of month",
