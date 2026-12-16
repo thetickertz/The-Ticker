@@ -277,22 +277,22 @@
    Every value must come from a Bank of Tanzania (or NBS) publication.
    ════════════════════════════════════════════════════════════════════ */
 const DATA = { /* INJECT-DATA */
-  asOf: "2026-12-09",
-  updateLine: "Auto-refreshed from BOT releases · last built 9 Dec 2026",
+  asOf: "2026-12-16",
+  updateLine: "Auto-refreshed from BOT releases · last built 16 Dec 2026",
   tape: [
     {label:"CBR", value:"6.25%", dir:"fl"},
     {label:"REDISCOUNT", value:"8.75%", dir:"fl"},
     {label:"INFLATION NOV", value:"4.3%", dir:"up"},
     {label:"GDP 2025", value:"5.9%", dir:"up"},
-    {label:"364-DAY BILL", value:"6.662%", dir:"up"},
-    {label:"182-DAY BILL", value:"5.911%", dir:"up"},
+    {label:"364-DAY BILL", value:"7.095%", dir:"up"},
+    {label:"182-DAY BILL", value:"7.398%", dir:"up"},
     {label:"2Y BOND", value:"8.092%", dir:"dn"},
-    {label:"5Y BOND", value:"9.528%", dir:"dn"},
+    {label:"5Y BOND", value:"9.983%", dir:"up"},
     {label:"10Y BOND", value:"10.141%", dir:"dn"},
     {label:"15Y BOND", value:"10.362%", dir:"dn"},
     {label:"20Y BOND", value:"10.521%", dir:"dn"},
     {label:"25Y BOND", value:"10.842%", dir:"dn"},
-    {label:"TZS/USD", value:"2,694.23", dir:"up"},
+    {label:"TZS/USD", value:"2,743.55", dir:"up"},
     {label:"IBCM RATE", value:"6.52%", dir:"dn"}
   ],
   sources: [
@@ -345,7 +345,7 @@ const DATA = { /* INJECT-DATA */
   ],
   yieldCurve: [
     {t:2, v:8.0919, note:"Auction No. 712 re-opening, 4 Nov 2026 · 9.50% coupon · bids 2.9× the offer"},
-    {t:5, v:9.5275, note:"Auction No. 700 re-opening, 16 Sep 2026 · 10.25% coupon · bids 2.8× the offer"},
+    {t:5, v:9.9834, note:"Auction No. 700 3rd sale, 10 Dec 2026 · 10.25% coupon · bids 3.0× the offer — first rise for this tenor since the rally began"},
     {t:10, v:10.1406, note:"Auction No. 699 3rd sale, 11 Nov 2026 · 10.50% coupon · bids 3.3× the offer — a return to the cheaper coupon line pulled this tenor back below the 20-year"},
     {t:15, v:10.362, note:"Auction No. 723, 25 Nov 2026 · new 10.75% coupon line, new issue · bids 2.4× the offer — slots neatly between the 10-year and 20-year, restoring a smooth upward slope"},
     {t:20, v:10.5214, note:"Auction No. 710 re-opening, 28 Oct 2026 · 12.25% coupon · bids 2.9× the offer — fell from 11.33% in July"},
@@ -363,8 +363,8 @@ const DATA = { /* INJECT-DATA */
       {t:"2026-07-29",v:8.4033,note:"Auction 712 · 9.5% coupon"},
       {t:"2026-11-04",v:8.0919,note:"Auction 712 re-opening · 9.5% coupon · bids 2.9× the offer"}
      ]},
-    {y:5, name:"5-Year", coupon:"10.25%", way:9.5275, wap:"102.6275", date:"2026-09-16", auc:"No. 700 re-opening", bid:"2.8×", prev:"9.5385% · 29 Apr 2026", isin:"TZ1996105965",
-     note:"The 5-year returned to market on 16 September after a five-month gap, re-opening the same 10.25% coupon line from April. Investors bid TZS 397bn for the TZS 142.7bn on offer (2.8×), holding the yield essentially flat at 9.53% — a 1bp dip from April.",
+    {y:5, name:"5-Year", coupon:"10.25%", way:9.9834, wap:"100.9072", date:"2026-12-10", auc:"No. 700 3rd sale", bid:"3.0×", prev:"9.5275% · 16 Sep 2026", isin:"TZ1996105965",
+     note:"The 10 December sale was the third round of Auction 700, once again re-opening the same 10.25% coupon line. Investors bid TZS 425.1bn for the TZS 142.7bn on offer — 3.0× covered — but the yield backed up to 9.98% from 9.53% in September, the tenor's first meaningful rise after two rounds of decline or near-flat pricing. The 5-year now sits only about 16bps below the 10-year (10.14%), the narrowest gap between those two tenors this cycle.",
      hist:[
       {t:"2024-10-16",v:12.409,note:"Auction 571 re-opening · 9.18% coupon"},
       {t:"2025-03-19",v:13.1445,note:"Auction 671 · 13% coupon"},
@@ -373,7 +373,8 @@ const DATA = { /* INJECT-DATA */
       {t:"2025-09-10",v:12.4838,note:"Auction 673 re-opening · 12.75% coupon"},
       {t:"2025-11-26",v:10.5425,note:"Auction 689 · 10.75% coupon"},
       {t:"2026-04-29",v:9.5385,note:"Auction 700 · 10.25% coupon"},
-      {t:"2026-09-16",v:9.5275,note:"Auction 700 re-opening · 10.25% coupon · bids 2.8× the offer"}
+      {t:"2026-09-16",v:9.5275,note:"Auction 700 re-opening · 10.25% coupon · bids 2.8× the offer"},
+      {t:"2026-12-10",v:9.9834,note:"Auction 700 3rd sale · 10.25% coupon · bids 3.0× the offer"}
      ]},
     {y:10, name:"10-Year", coupon:"10.50%", way:10.1406, wap:"102.1326", date:"2026-11-11", auc:"No. 699 3rd sale", bid:"3.3×", prev:"10.6924% · 2 Sep 2026", isin:"TZ1996105957",
      note:"The 11 November auction returned to the 10.50% coupon line (Auction 699, last sold back in June) for its third sale, pulling the 10-year yield sharply lower to 10.14% from 10.69% in September — the cheapest print on this tenor since April's 9.40% cycle low. Bids covered the TZS 173.76bn competitive offer 3.3×.",
@@ -457,7 +458,8 @@ const DATA = { /* INJECT-DATA */
     {t:"2026-10-07",v:6.2839,note:"Auction 1208 · bids 0.8× the 364-day offer — undersubscribed"},
     {t:"2026-10-21",v:6.1342,note:"Auction 1209 · bids 1.4× the 364-day offer"},
     {t:"2026-11-18",v:6.2547,note:"Auction 1210 · bids 0.6× the 364-day offer — undersubscribed"},
-    {t:"2026-12-02",v:6.6617,note:"Auction 1211 · bids 0.4× the 364-day offer — undersubscribed"}
+    {t:"2026-12-02",v:6.6617,note:"Auction 1211 · bids 0.4× the 364-day offer — undersubscribed"},
+    {t:"2026-12-16",v:7.0951,note:"Auction 1212 · bids 0.34× the 364-day offer — undersubscribed, the thinnest cover yet"}
   ],
   tbill182: [
     {t:"2025-04-09",v:8.4742},{t:"2025-04-23",v:8.4742},{t:"2025-05-14",v:8.3284},
@@ -474,7 +476,8 @@ const DATA = { /* INJECT-DATA */
     {t:"2026-10-07",v:5.6295,note:"Auction 1208 · bids 1.3× the 182-day offer"},
     {t:"2026-10-21",v:5.5712,note:"Auction 1209 · bids 1.3× the 182-day offer"},
     {t:"2026-11-18",v:5.5797,note:"Auction 1210 · bids 1.1× the 182-day offer"},
-    {t:"2026-12-02",v:5.9110,note:"Auction 1211 · bids 0.7× the 182-day offer — undersubscribed"}
+    {t:"2026-12-02",v:5.9110,note:"Auction 1211 · bids 0.7× the 182-day offer — undersubscribed"},
+    {t:"2026-12-16",v:7.3977,note:"Auction 1212 · bids 0.16× the 182-day offer — the weakest cover of any tenor this round, and briefly above the 364-day yield"}
   ],
   fx: [
     {t:"2025-06",v:2604.6},{t:"2025-07",v:2545.8},{t:"2025-08",v:2463.3},
@@ -487,12 +490,10 @@ const DATA = { /* INJECT-DATA */
     {t:"2026-11-18",v:2666.17,note:"BOT indicative selling rate (buying 2,639.77)"},
     {t:"2026-11-25",v:2691.49,note:"BOT indicative selling rate (buying 2,664.84)"},
     {t:"2026-12-02",v:2693.88,note:"BOT indicative selling rate (buying 2,667.21)"},
-    {t:"2026-12-09",v:2694.23,note:"Latest BOT indicative selling rate (buying 2,667.55)"}
+    {t:"2026-12-09",v:2694.23,note:"BOT indicative selling rate (buying 2,667.55)"},
+    {t:"2026-12-16",v:2743.55,note:"Latest BOT indicative selling rate (buying 2,716.39)"}
   ],
-  calendar: [
-    {date:"2026-12-10", what:"Treasury bond auction", m:"5-Year — new issue"},
-    {date:"2026-12-16", what:"Treasury bill auction", m:"35, 91, 182 & 364-day — new issue"}
-  ]
+  calendar: []
 };
 
 /* ════════════ helpers ════════════ */
@@ -932,32 +933,32 @@ function buildTbills(){
   secHead(sec,"Treasury Bills","Short-term rates, discovered fortnightly",
     'T-bills are government IOUs of a year or less, sold at a discount and repaid at face value. They are the <b>reference for all short-term money</b> — banks price deposits and short-term lending off them, and the 364-day bill is the benchmark. Auction results are the market’s fortnightly verdict on where short-term rates should sit.');
   const g=el("div","grid c4"); sec.append(g);
-  tile(g,{label:"364-day bill", value:"6.66", unit:"%", delta:"+41 bps", dir:"up",
-    sub:"Auction 1211 · 2 Dec 2026",
-    plain:"The benchmark jumped to 6.66% as the government lifted the amount on offer to TZS 269bn — a third more than the prior round's TZS 169bn — while bids held roughly flat at TZS 108bn, pushing coverage down to 0.40× covered.",
-    econ:"A bigger borrowing slice at the same tenor, met with barely-changed demand, is exactly the kind of supply pressure that pushes benchmark short rates higher even without any change in policy.",
-    mkt:"The single most-watched rate for pricing deposits, repos and money-market funds; now in its third straight undersubscribed round and the widest shortfall yet."});
-  tile(g,{label:"182-day bill", value:"5.91", unit:"%", delta:"+33 bps", dir:"up",
-    sub:"Auction 1211 · 0.74× covered",
-    plain:"TZS 74bn tendered for TZS 99.9bn on offer (0.74× covered) — a reversal from the prior round's 1.1× oversubscription — with the yield jumping to 5.91% from 5.58%.",
-    econ:"Demand pulled back at the middle tenor alongside every other maturity this round — a broader shift than any single auction quirk.",
-    mkt:"The gap below the 364-day held near 0.75 percentage points even as both tenors sold off together."});
-  tile(g,{label:"91-day bill", value:"4.52", unit:"%", delta:"+34 bps", dir:"up",
-    sub:"Auction 1211 · 0.41× covered",
-    plain:"TZS 29bn tendered for TZS 69.9bn on offer (0.41× covered) — down sharply from 1.2× previously — with the yield rising to 4.52% from 4.18%.",
-    econ:"A swing from comfortably oversubscribed to well short of the offer, at an unchanged offer size, signals a genuine demand pullback rather than just a bigger slice of supply.",
-    mkt:"Every tenor sold off together this round — unusual for a bill auction, where short tenors often hold firm even when the benchmark cheapens."});
-  tile(g,{label:"35-day bill", value:"4.10", unit:"%", delta:"+21 bps", dir:"up",
-    sub:"Auction 1211 · 0.40× covered",
-    plain:"TZS 20bn tendered for TZS 49.9bn on offer (0.40× covered) — last round's heaviest-demand tenor is now among the most undersubscribed, with the yield up to 4.10% from 3.89%.",
-    econ:"Even the shortest, safest paper went begging this round — a sign that the liquidity chasing T-bills eased broadly, not just at the long end.",
-    mkt:"Coverage collapsed from 2.5× to 0.4×, the sharpest reversal of any tenor this round."});
+  tile(g,{label:"364-day bill", value:"7.10", unit:"%", delta:"+43 bps", dir:"up",
+    sub:"Auction 1212 · 16 Dec 2026",
+    plain:"The benchmark rose to 7.10% as demand weakened again — TZS 92bn tendered against an unchanged TZS 269bn on offer left the tenor just 0.34× covered, down from 0.40× last round and the thinnest cover yet this cycle.",
+    econ:"A widening shortfall at an unchanged offer size — rather than a bigger slice of supply — points to genuinely softer appetite for government paper, not just more borrowing to absorb.",
+    mkt:"The single most-watched rate for pricing deposits, repos and money-market funds; up more than 80bps since the October lows and still climbing."});
+  tile(g,{label:"182-day bill", value:"7.40", unit:"%", delta:"+149 bps", dir:"up",
+    sub:"Auction 1212 · 0.16× covered",
+    plain:"TZS 15.5bn tendered for TZS 99.9bn on offer — just 0.16× covered, the thinnest demand of any tenor this round — with the yield jumping to 7.40% from 5.91%, pushing it briefly above the 364-day benchmark.",
+    econ:"A near-total pullback in demand at the middle tenor sent its yield above the usually-higher 364-day bill — a sign of acute, tenor-specific funding stress rather than a broad shift in the rate outlook.",
+    mkt:"Worth watching whether this inversion persists next round — if the 182-day stays priced above the 364-day, investors are demanding a premium for this tenor specifically."});
+  tile(g,{label:"91-day bill", value:"4.93", unit:"%", delta:"+40 bps", dir:"up",
+    sub:"Auction 1212 · 0.57× covered",
+    plain:"TZS 40bn tendered for TZS 69.9bn on offer (0.57× covered) — an improvement from 0.41× last round, even as the yield still rose to 4.93% from 4.52%.",
+    econ:"The least-thin cover of the four tenors this round, but still well short of the offer — confirms the demand pullback is broad, just uneven in degree.",
+    mkt:"The 91-day remains the cheapest point on the bill curve by some margin, a useful floor reference for very short-term pricing."});
+  tile(g,{label:"35-day bill", value:"4.12", unit:"%", delta:"+2 bps", dir:"up",
+    sub:"Auction 1212 · 0.30× covered",
+    plain:"TZS 15bn tendered for TZS 49.9bn on offer (0.30× covered) — barely changed in yield at 4.12% but demand slipped further from 0.40× last round.",
+    econ:"Even the shortest, safest paper keeps going begging — a sign the liquidity chasing T-bills has eased broadly, not just at the long end.",
+    mkt:"Coverage has now stayed below 1× for a second straight round, after collapsing from 2.5× in November."});
   const g2=el("div","grid c3"); g2.style.marginTop="14px"; sec.append(g2);
-  tile(g2,{label:"Auction 1211 demand", value:"0.47", unit:"× covered",
-    sub:"TZS 231.0bn tendered vs 488.7bn offered",
-    plain:"Demand fell hard to 0.47× the offer — down from 1.08× at the prior auction — as every tenor came in short this time, not just the 364-day as before, while the government also lifted the 364-day offer by TZS 100bn.",
-    econ:"A broad shortfall across all four tenors, paired with a bigger offer at the long end, pushed every T-bill yield higher in a single round — the sharpest short-rate repricing since auctions first turned to shortfall in October.",
-    mkt:"Expect deposit and short-term lending rates to start drifting up in sympathy; this is the clearest signal yet that the easy demand of mid-2026 has faded."});
+  tile(g2,{label:"Auction 1212 demand", value:"0.33", unit:"× covered",
+    sub:"TZS 162.5bn tendered vs 488.7bn offered",
+    plain:"Demand slipped further to 0.33× the offer — down from 0.47× last round — as every tenor fell short again, against an unchanged overall offer size.",
+    econ:"A second straight broad shortfall across all four tenors, at an unchanged offer size, points to a genuine pullback in bill demand rather than a one-off blip; the government is absorbing it by paying a higher yield across the whole short end instead.",
+    mkt:"The lowest overall cover ratio yet since auctions first turned to shortfall in October — expect deposit and short-term lending rates to keep drifting up in sympathy."});
   tile(g2,{label:"Interbank rate (IBCM)", value:"6.52", unit:"%", delta:"-15 bps", dir:"dn",
     sub:"October 2026 · monthly average, MER (September 6.67%)",
     plain:"What banks charge each other for short-term money — eased to 6.52% in October from 6.67% in September, reflecting adequate liquidity in the banking system, and still comfortably inside the ±150 bp corridor (4.75–7.75%) around the 6.25% CBR.",
@@ -978,7 +979,7 @@ function buildTbills(){
 function buildCalendar(){
   const sec=$("#calendar");
   secHead(sec,"Auction Calendar","What's coming to market",
-    'From BOT’s issuance calendar for Q2 of financial year 2026/27 (Oct–Dec 2026), published 15 Sep 2026. Auctions run on Wednesdays, alternating T-bill weeks and bond weeks.');
+    'BOT’s issuance calendar for Q2 of financial year 2026/27 (Oct–Dec 2026) has run its course — the last scheduled sales took place on 10 and 16 December. The calendar for Q3 FY2026/27 (Jan–Mar 2027) has not yet been published.');
   const cal=el("div","cal"); sec.append(cal);
   DATA.calendar.forEach(r=>{
     const d=daysUntil(r.date); if(d<-1) return;
@@ -1000,9 +1001,9 @@ function buildMarket(){
   secHead(sec,"Market Snapshot","The wider picture",
     'The backdrop every yield trades against: the shilling, the country’s FX buffers, and how fast money and credit are growing.');
   const g=el("div","grid c3"); sec.append(g);
-  tile(g,{label:"TZS / USD", value:"2,694.23", unit:"TZS", delta:"weaker y/y", dir:"up",
-    sub:"BOT selling rate · 9 Dec 2026 (buying 2,667.55)",
-    plain:"It takes 2,694.23 shillings to buy a dollar — about 10% more than a year ago. On this chart, up = weaker shilling.",
+  tile(g,{label:"TZS / USD", value:"2,743.55", unit:"TZS", delta:"weaker y/y", dir:"up",
+    sub:"BOT selling rate · 16 Dec 2026 (buying 2,716.39)",
+    plain:"It takes 2,743.55 shillings to buy a dollar — about 12% more than a year ago. On this chart, up = weaker shilling.",
     econ:"A weaker shilling makes imports (fuel, fertiliser) pricier — one of the channels behind the inflation climb.",
     mkt:"FX weakness pressures BOT to keep policy tight, which supports higher yields."});
   tile(g,{label:"FX reserves", value:"5.72", unit:"USD bn", delta:"4.1 months cover", dir:"dn",
@@ -1032,7 +1033,7 @@ function buildMarket(){
     econ:"Healthy banks keep credit flowing without needing rescue.",
     mkt:"Bank soundness underpins the whole auction machine — banks are the biggest bidders."});
   chartCard(sec,{title:"TZS/USD — end of month",
-    note:"Up = weaker shilling. The slide since the November 2025 strong point is about 10%.",
+    note:"Up = weaker shilling. The slide since the November 2025 strong point is about 13%.",
     series:[{name:"TZS per USD", color:"var(--s1)", points:DATA.fx}],
     unit:"", yFmtDp:0, aria:"Tanzanian shilling per US dollar, monthly"});
 }
