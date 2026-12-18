@@ -981,6 +981,10 @@ details.log[open] summary .chev { transform: rotate(180deg); }
 .member { transition: transform .2s, box-shadow .2s; }
 .member:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(14, 24, 19, .05), 0 18px 40px rgba(14, 24, 19, .09); }
 
+/* Zero-commission information bar, above the download buttons */
+.doc .zero-comm { margin-top: 12px; }
+.memo-zero { margin: 14px 20px 16px; }
+
 </style>
 <script>
   try { var t = JSON.parse(localStorage.getItem('crdb-dse-engine/v1/theme')); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -1593,6 +1597,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const looseAcc = (a) => normAcc(a).replace(/^0+/, '');
   const cleanName = (n) => String(n == null ? '' : n).replace(/\s+/g, ' ').trim().toUpperCase();
 
+  /* DSE custody settlement account: it settles for the bank's custody clients, so it is never charged commission.
+     The website copy carries no account numbers, so the account is recognised by a fingerprint (64-bit FNV-1a of the
+     account with any TZS prefix and leading zeros dropped). build.py fills CUSTODY_FP in from bankdata.js; a directory
+     entry of type 'custody' is recognised as well. */
+  const CUSTODY_NAME = 'DSE CUSTODY SETTLEMENT ACCOUNT';
+  const CUSTODY_FP = ["ad480b8702305e3f"]; // filled in by build.py from bankdata.js
+  function accFingerprint(a) {
+    const s = String(a == null ? '' : a).toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/^TZS/, '').replace(/^0+/, '');
+    let h = 0xcbf29ce484222325n;
+    for (let i = 0; i < s.length; i++) { h ^= BigInt(s.charCodeAt(i)); h = (h * 0x100000001b3n) & 0xffffffffffffffffn; }
+    return h.toString(16).padStart(16, '0');
+  }
+  const isCustodyAccount = (a) => !!normAcc(a) && CUSTODY_FP.includes(accFingerprint(a));
+
   function makeDate(y, m, d) {
     const p = (n) => String(n).padStart(2, '0');
     return { y, m, d, iso: `${y}-${p(m)}-${p(d)}`, dmy: `${p(d)}/${p(m)}/${y}`, compact: `${p(d)}${p(m)}${y}`, file: `${p(d)}-${p(m)}-${y}` };
@@ -1953,13 +1971,30 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const patch = (d, p) => { const cur = learning.patches.get(d.id) || {}; learning.patches.set(d.id, Object.assign(cur, p)); };
 
     function resolve(e, date) {
-      const isControl = e.isControl || (!!ctlAcc && e.accountSwift === ctlAcc);
-      const r = { isControl, code: e.code, name: null, account: null, dir: null, via: null, status: 'ok', notes: [], decisionKey: null, conflict: null };
-      let d = findByCode(e.code);
+      // The custody account is known by its account number, whatever participant code the SWIFT gives it.
+      const knownCustody = isCustodyAccount(e.accountSwift);
+      const r = { isControl: false, isCustody: false, code: e.code, name: null, account: null, dir: null, via: null, status: 'ok', notes: [], decisionKey: null, conflict: null };
+      let d = knownCustody ? null : findByCode(e.code);
       if (d) r.via = 'code';
       if (!d && e.accountSwift) { d = findByAcc(e.accountSwift); if (d) r.via = 'account'; }
+      const isCustody = knownCustody || !!(d && d.type === 'custody');
+      const isControl = !isCustody && (e.isControl || (!!ctlAcc && e.accountSwift === ctlAcc));
+      Object.assign(r, { isControl, isCustody });
       if (!d && isControl) { d = dir.find((x) => x.type === 'control'); if (d) r.via = 'control'; }
       r.dir = d || null;
+
+      if (isCustody && !d) {
+        r.name = CUSTODY_NAME;
+        r.account = e.accountSwift;
+        r.notes.push({ level: 'info', code: 'CUSTODY', text: `${e.accountSwift} is the ${CUSTODY_NAME}: it settles for custody clients and is not charged commission.` });
+        const key = e.accountSwift;
+        if (!learning.adds.has(key)) {
+          learning.adds.set(key, { code: e.code, memoName: CUSTODY_NAME, account: e.accountSwift, swiftName: e.name1, swiftName2: e.name2, swiftPrefix: e.prefix,
+            type: 'custody', commissionExempt: true, source: 'learned', firstSeen: date, lastSeen: date, seenCount: 1,
+            notes: 'DSE custody settlement account: settles for custody clients. Never charged commission.' });
+        }
+        return r;
+      }
 
       if (!d) {
         if (isControl) {
@@ -1980,6 +2015,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
 
       r.name = d.memoName || e.name1;
+      if (isCustody && d.type !== 'custody') {
+        // Learned earlier as an ordinary broker (under its SWIFT name, with commission): correct the directory entry.
+        r.name = CUSTODY_NAME;
+        patch(d, { memoName: CUSTODY_NAME, type: 'custody', commissionExempt: true });
+        r.notes.push({ level: 'info', code: 'CUSTODY', text: `${d.account || e.accountSwift} is the ${CUSTODY_NAME}${d.memoName && cleanName(d.memoName) !== CUSTODY_NAME ? ` (the directory called it “${d.memoName}”)` : ''}: it settles for custody clients and is not charged commission.` });
+      }
       const dAcc = normAcc(d.account), sAcc = e.accountSwift;
       if (!dAcc) {
         r.account = sAcc; patch(d, { account: sAcc });
@@ -2039,12 +2080,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           r.notes.forEach((n) => memo.issues.push(Object.assign({ line: e.line, entry: e.idx }, n)));
           e.issues.forEach((n) => memo.issues.push(Object.assign({ entry: e.idx }, n)));
           if (e.cents == null || !e.mark) return;
+          // Commission is charged on debited accounts only. Credited accounts are paid at the SWIFT obligation, never charged.
           if (e.mark === 'DEBT') {
             let c;
-            const exempt = r.isControl || (r.dir && r.dir.commissionExempt);
-            if (exempt) c = { raw: 0n, applied: 0n, tag: 'EXEMPT' };
+            const why = r.isControl ? 'control' : r.isCustody ? 'custody' : r.dir && r.dir.commissionExempt ? 'directory' : null;
+            if (why) c = { raw: 0n, applied: 0n, tag: 'EXEMPT', why };
             else c = computeCommission(e.cents, rule);
-            const ov = decisions[`comm:${key}:${e.idx}`];
+            // A manual commission override never applies to the control or custody account: they are never charged.
+            const ov = r.isControl || r.isCustody ? null : decisions[`comm:${key}:${e.idx}`];
             if (ov && ov.cents != null) { c = Object.assign({}, c, { applied: BigInt(ov.cents), tag: 'OVERRIDE', reason: ov.reason || '' }); }
             memo.debits.push({ e, r, obligation: e.cents, commission: c, amount: e.cents + c.applied });
           } else {
@@ -2286,6 +2329,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   root.DSEEngine = {
     parse, build, parseAmount, toCents, fmt, fmtShort, toNumber, parseRate, mulRate, computeCommission, commissionRule,
     normAcc, looseAcc, cleanName, parseSwiftDate, dateFromIso, today, fillTemplate, postingLines, commissionAccountLabel, cleanLine,
+    CUSTODY_NAME, accFingerprint, isCustodyAccount,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2426,13 +2470,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     lines.forEach((l, i) => textLine(doc, l.t, TPL.labelX, bodyBase + i * TPL.lead, l.justify ? width : 0));
     let y = bodyBase + (lines.length - 1) * TPL.lead + TPL.tableGap;
 
-    // One continuous grid: Dr header, debits, TOTAL, Cr header, credits, commission, TOTAL
+    // One continuous grid: Dr header, debits, TOTAL, Cr header, credits, commission (only when there is some), TOTAL
     const rows = [{ kind: 'head', side: 'Debited (Dr)' }];
     memo.debits.forEach((d) => rows.push({ kind: 'line', cells: [d.r.name, d.r.account || '', E.fmt(d.amount)] }));
     rows.push({ kind: 'total', amount: E.fmt(memo.totalDr) });
     rows.push({ kind: 'head', side: 'Credited (Cr)' });
     memo.credits.forEach((c) => rows.push({ kind: 'line', cells: [c.r.name, c.r.account || '', E.fmt(c.amount)] }));
-    rows.push({ kind: 'line', cells: [settings.commissionAccountName, E.commissionAccountLabel(settings), E.fmt(memo.commissionTotal)] });
+    if (memo.commissionTotal > 0n) rows.push({ kind: 'line', cells: [settings.commissionAccountName, E.commissionAccountLabel(settings), E.fmt(memo.commissionTotal)] });
     rows.push({ kind: 'total', amount: E.fmt(memo.totalCr) });
 
     // Row height: the template's 24.96 pt when the memo fits, tighter (never below 15.48 pt) to keep it on one page.
@@ -2660,7 +2704,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         row.getCell(10).value = ruleText;
       } else if (exempt) {
         row.getCell(8).value = 0;
-        row.getCell(10).value = 'Exempt — control account';
+        row.getCell(10).value = { custody: 'Exempt — DSE custody (custody clients)', directory: 'Exempt — Broker Directory' }[d.commission.why] || 'Exempt — control account';
       } else {
         let inner = `E${r}*$C$8`;
         if (hasMin) inner = `MAX(${inner},$C$9)`;
@@ -2724,26 +2768,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       r++;
     });
     const crObLast = r - 1;
-    const comRow = ws.getRow(r);
-    comRow.getCell(1).value = memo.credits.length + 1;
-    comRow.getCell(3).value = settings.commissionAccountName;
-    comRow.getCell(4).value = E.commissionAccountLabel(settings);
-    comRow.getCell(9).value = { formula: `H${drTotal}`, result: num(memo.commissionTotal) };
-    comRow.getCell(10).value = 'Sum of commission on debits';
-    styleBody(ws, r, 1, 10, false);
-    for (let c = 1; c <= 10; c++) comRow.getCell(c).fill = fill(X.tint2);
-    comRow.getCell(3).font = { name: 'Calibri', size: 10, bold: true, color: { argb: X.brandDeep } };
-    comRow.getCell(9).font = { name: 'Calibri', size: 10, bold: true, color: { argb: X.brandDeep } };
-    comRow.getCell(9).numFmt = NUM;
-    comRow.getCell(1).alignment = { horizontal: 'center' };
-    comRow.getCell(10).font = { name: 'Calibri', size: 9, color: { argb: X.soft } };
-    const crLast = r;
-    r++;
+    // The commission line is credited only when there is commission: a zero line has no effect, so it is left off.
+    if (memo.commissionTotal > 0n) {
+      const comRow = ws.getRow(r);
+      comRow.getCell(1).value = memo.credits.length + 1;
+      comRow.getCell(3).value = settings.commissionAccountName;
+      comRow.getCell(4).value = E.commissionAccountLabel(settings);
+      comRow.getCell(9).value = { formula: `H${drTotal}`, result: num(memo.commissionTotal) };
+      comRow.getCell(10).value = 'Sum of commission on debits';
+      styleBody(ws, r, 1, 10, false);
+      for (let c = 1; c <= 10; c++) comRow.getCell(c).fill = fill(X.tint2);
+      comRow.getCell(3).font = { name: 'Calibri', size: 10, bold: true, color: { argb: X.brandDeep } };
+      comRow.getCell(9).font = { name: 'Calibri', size: 10, bold: true, color: { argb: X.brandDeep } };
+      comRow.getCell(9).numFmt = NUM;
+      comRow.getCell(1).alignment = { horizontal: 'center' };
+      comRow.getCell(10).font = { name: 'Calibri', size: 9, color: { argb: X.soft } };
+      r++;
+    }
+    const crLast = r - 1;
     const crTotal = r;
     const cRow = ws.getRow(r);
     cRow.getCell(3).value = 'TOTAL CREDITS';
     cRow.getCell(5).value = memo.credits.length ? { formula: `SUM(E${crFirst}:E${crObLast})`, result: num(memo.creditsTotal) } : 0;
-    cRow.getCell(9).value = { formula: `SUM(I${crFirst}:I${crLast})`, result: num(memo.totalCr) };
+    cRow.getCell(9).value = crLast >= crFirst ? { formula: `SUM(I${crFirst}:I${crLast})`, result: num(memo.totalCr) } : 0;
     for (let c = 1; c <= 10; c++) {
       const cell = cRow.getCell(c);
       cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: X.brandDeep } };
@@ -3295,6 +3342,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }));
     if (BANK && BANK.control) list.push(Object.assign({ type: 'control', commissionExempt: true, source: 'seed', firstSeen: '', lastSeen: '', seenCount: 0,
       notes: 'RTGS control account — receives / pays the net settlement through BOT. Never charged commission.' }, BANK.control));
+    if (BANK && BANK.custody) list.push(Object.assign({ code: null, swiftName: '', swiftName2: '', swiftPrefix: '', type: 'custody', commissionExempt: true, source: 'seed',
+      firstSeen: '', lastSeen: '', seenCount: 0, notes: 'DSE custody settlement account: settles for custody clients. Never charged commission.' }, BANK.custody));
     return list;
   }
 
@@ -3855,7 +3904,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   function memoLine(m) {
     return `<div class="memo-line"><div><b>${esc(m.label)}</b> <span class="chip outline">${esc(m.seqType)}</span>${m.ready ? '' : ` <span class="chip amber">${icon('alert')}Needs you</span>`}
-        <div class="ml-sub">Dr ${fmt(m.totalDr)} · commission ${fmt(m.commissionTotal)}</div></div>
+        <div class="ml-sub">Dr ${fmt(m.totalDr)} · ${m.commissionTotal > 0n ? `commission ${fmt(m.commissionTotal)}` : 'no commission'}</div></div>
       <div class="btn-row"><button class="btn sm ghost" data-action="preview" data-keys="${esc(m.key)}">${icon('eye', 'sm')}Preview</button></div></div>`;
   }
 
@@ -3880,6 +3929,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     </div>`;
   }
 
+  /** Information bar for memos whose commission is zero: the commission line is left off their voucher. */
+  function zeroCommissionNote(memos, cls) {
+    const z = memos.filter((m) => m.commissionTotal === 0n);
+    if (!z.length) return '';
+    const debits = z.flatMap((m) => m.debits);
+    const names = [...new Set(debits.map((d) => d.r.name))];
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    const why = !debits.length ? 'Nothing is debited.'
+      : debits.every((d) => d.commission.tag === 'EXEMPT') ? `Only ${list} ${names.length === 1 ? 'is' : 'are'} debited, and ${names.length === 1 ? 'it is' : 'they are'} not charged commission.`
+      : 'The commission on the debited accounts comes to 0.00.';
+    const comm = `${state.settings.commissionAccountName} ${E.commissionAccountLabel(state.settings)}`;
+    return `<div class="note zero-comm ${cls || ''}">${icon('info', 'sm')}<span><b>Commission is zero${memos.length > 1 ? ` on ${esc(z.map((m) => m.label).join(', '))}` : ''}.</b> ${esc(why)} ${esc(comm)} is left off the voucher.</span></div>`;
+  }
+
   function docTile(kind, title, memos) {
     const icn = kind === 'BOND' ? 'bank' : 'layers';
     if (!memos.length) {
@@ -3895,6 +3958,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <div><h4>${title}</h4><div class="doc-sub">${plural(memos.length, 'memo')} · TZS ${fmt(total)}</div></div></div>
       <div class="memo-list">${memos.map(memoLine).join('')}</div>
       ${blockers.length ? `<div class="blocked-note">${icon('lock', 'sm')}<span>${esc(blockers.join(' '))}</span></div>` : ''}
+      ${zeroCommissionNote(memos)}
       <div class="doc-foot">${buttons}</div></div>`;
   }
 
@@ -3923,7 +3987,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       case 'MIN': return `<span class="chip amber" title="Minimum commission applied">MIN</span>`;
       case 'MAX': return `<span class="chip blue" title="Maximum commission (cap) applied">CAP</span>`;
       case 'OVERRIDE': return `<span class="chip violet" title="${esc(c.reason || 'Set manually')}">EDITED</span>`;
-      case 'EXEMPT': return `<span class="chip" title="Control account — no commission">EXEMPT</span>`;
+      case 'EXEMPT': return `<span class="chip" title="${c.why === 'custody' ? 'DSE custody settlement account — custody clients, no commission' : c.why === 'directory' ? 'Exempt in the Broker Directory — no commission' : 'Control account — no commission'}">EXEMPT</span>`;
       case 'ZERO': return `<span class="chip">—</span>`;
       case 'RATE': return `<span class="chip outline" title="Rate applied">${esc(rule && rule.ratePct ? rule.ratePct + '%' : 'RATE')}</span>`;
       default: return '';
@@ -3933,6 +3997,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function lineFlags(x) {
     const f = [];
     if (x.r.isControl) f.push(`<span class="chip brand">RTGS CONTROL</span>`);
+    if (x.r.isCustody) f.push(`<span class="chip brand" title="Settles for custody clients — never charged commission">DSE CUSTODY</span>`);
     if (x.r.status === 'new') f.push(`<span class="chip blue" title="Not in the Broker Directory yet — will be learned">NEW</span>`);
     if (x.r.status === 'normalized') f.push(`<span class="chip green" title="SWIFT account corrected from the directory">ACCOUNT FIXED</span>`);
     if (x.r.status === 'resolved') f.push(`<span class="chip amber">CONFIRMED BY YOU</span>`);
@@ -3965,7 +4030,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <td class="idx">${i + 1}</td><td>${participantCell(c)}</td><td>${acctCell(c)}</td>
         <td class="num amount-strong">${fmt(c.amount)}</td>
         <td class="num"><button class="btn sm ghost icon edit-btn" data-action="edit-line" data-key="${esc(m.key)}" data-idx="${c.e.idx}" title="Edit this line" aria-label="Edit ${esc(c.r.name)}">${icon('edit', 'sm')}</button></td></tr>`).join('');
-    const comm = `<tr class="commission-row"><td class="idx">${m.credits.length + 1}</td><td><div class="pname" style="color:inherit">${esc(state.settings.commissionAccountName)}</div><div class="psub">Sum of commission on ${plural(m.debits.filter((d) => d.commission.tag !== 'EXEMPT').length, 'debit')}</div></td>
+    const comm = m.commissionTotal === 0n ? '' : `<tr class="commission-row"><td class="idx">${m.credits.length + 1}</td><td><div class="pname" style="color:inherit">${esc(state.settings.commissionAccountName)}</div><div class="psub">Sum of commission on ${plural(m.debits.filter((d) => d.commission.tag !== 'EXEMPT').length, 'debit')}</div></td>
         <td><span class="acct">${esc(E.commissionAccountLabel(state.settings))}</span></td><td class="num">${fmt(m.commissionTotal)}</td><td></td></tr>`;
     const rule = m.rule;
     const ruleTxt = rule && rule.rate ? `${rule.ratePct}% · min ${rule.minCents != null ? fmt(rule.minCents) : 'none'} · max ${rule.maxCents != null ? fmt(rule.maxCents) : 'no cap'}` : 'Choose an asset class';
@@ -3990,11 +4055,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Account name</th><th>Account (Dr)</th><th class="num">Obligation</th><th class="num">Commission</th><th class="num">Amount to debit</th><th></th></tr></thead>
             <tbody>${dr || '<tr><td colspan="7" class="muted">No debit lines</td></tr>'}</tbody>
             <tfoot><tr><td></td><td>TOTAL DEBITS</td><td></td><td class="num">${fmt(m.obligationDr)}</td><td class="num">${fmt(m.commissionTotal)}</td><td class="num">${fmt(m.totalDr)}</td><td></td></tr></tfoot></table></div>
-          <div class="tbl-title" style="margin-top:8px"><span class="side cr">CR</span><h4>Accounts to be credited</h4><span class="chip outline">${plural(m.credits.length + 1, 'line')}</span></div>
+          <div class="tbl-title" style="margin-top:8px"><span class="side cr">CR</span><h4>Accounts to be credited</h4><span class="chip outline">${plural(m.credits.length + (m.commissionTotal > 0n ? 1 : 0), 'line')}</span></div>
           <div class="tbl-wrap"><table class="tbl"><thead><tr><th>#</th><th>Account name</th><th>Account (Cr)</th><th class="num">Amount to credit</th><th></th></tr></thead>
             <tbody>${cr}${comm}</tbody>
             <tfoot><tr><td></td><td>TOTAL CREDITS</td><td></td><td class="num">${fmt(m.totalCr)}</td><td></td></tr></tfoot></table></div>
         </div>
+        ${zeroCommissionNote([m], 'memo-zero')}
         <div class="memo-foot">
           <div class="bal" style="color:${m.balanced ? 'var(--ok)' : 'var(--err)'}">${icon(m.balanced ? 'checkCircle' : 'xCircle')}
             <span>Debits <span class="tnum">${fmt(m.totalDr)}</span> ${m.balanced ? '=' : '≠'} Credits <span class="tnum">${fmt(m.totalCr)}</span></span></div>
@@ -4229,7 +4295,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const isDr = x.e.mark === 'DEBT';
     const ovKey = `comm:${memoKey}:${idx}`;
     const ov = state.decisions[ovKey];
-    const ruleRes = isDr && !x.r.isControl ? E.computeCommission(x.e.cents, m.rule) : null;
+    const ruleRes = isDr && !x.r.isControl && !x.r.isCustody ? E.computeCommission(x.e.cents, m.rule) : null;
     const commField = ruleRes ? `
       <div class="field"><label for="f-comm">Commission on this line (TZS)</label>
         <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:10px"><input class="input tnum" id="f-comm" inputmode="decimal" placeholder="Rule: ${fmt(ruleRes.applied)}" value="${ov ? esc(fmt(BigInt(ov.cents))) : ''}">
@@ -4244,7 +4310,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <div class="field"><label for="f-acct">Settlement account</label><input class="input mono" id="f-acct" value="${esc(x.r.account || (x.r.conflict ? '' : x.e.accountSwift))}" placeholder="${x.r.conflict ? 'Choose: ' + esc(x.r.conflict.swift) + ' or ' + esc(x.r.conflict.directory) : ''}" ${isAdmin() ? '' : 'readonly'}>
           <div class="hint">SWIFT: <span class="mono">${esc(x.e.accountSwiftRaw || '—')}</span>${x.r.dir ? ` · Directory: <span class="mono">${esc(x.r.dir.account || '—')}</span>` : ' · not in the directory yet'}${isAdmin() ? '' : '. Only the master admin can change settlement accounts.'}</div></div>
         ${commField}
-        ${x.r.isControl ? '<div class="note">' + icon('info', 'sm') + '<span>This is the RTGS control account. It is never charged commission.</span></div>' : ''}`,
+        ${x.r.isControl ? '<div class="note">' + icon('info', 'sm') + '<span>This is the RTGS control account. It is never charged commission.</span></div>' : ''}
+        ${x.r.isCustody ? '<div class="note">' + icon('info', 'sm') + '<span>This is the DSE custody settlement account. It settles for custody clients and is never charged commission.</span></div>' : ''}`,
       foot: `<button class="btn ghost" data-action="close-modal">Cancel</button><button class="btn primary" data-action="save-line" data-key="${esc(memoKey)}" data-idx="${idx}">${icon('check', 'sm')}Save</button>`,
     });
   }
@@ -4271,8 +4338,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const changedName = name !== x.r.name, changedAcct = acct !== E.normAcc(x.r.account || '');
     if (changedName || changedAcct || !d) {
       if (!d) {
-        d = { id: uid(), code: x.e.code, memoName: name, account: acct, swiftName: x.e.name1, swiftName2: x.e.name2, swiftPrefix: x.e.prefix, type: x.r.isControl ? 'control' : 'broker',
-          commissionExempt: !!x.r.isControl, source: 'user', firstSeen: m.sessionDate.iso, lastSeen: m.sessionDate.iso, seenCount: 0, notes: '', createdAt: nowIso() };
+        d = { id: uid(), code: x.e.code, memoName: name, account: acct, swiftName: x.e.name1, swiftName2: x.e.name2, swiftPrefix: x.e.prefix, type: x.r.isControl ? 'control' : x.r.isCustody ? 'custody' : 'broker',
+          commissionExempt: !!(x.r.isControl || x.r.isCustody), source: 'user', firstSeen: m.sessionDate.iso, lastSeen: m.sessionDate.iso, seenCount: 0, notes: '', createdAt: nowIso() };
         state.directory.push(d);
       } else {
         if (changedName) d.memoName = name;
@@ -4309,7 +4376,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const lastSeen = state.directory.map((d) => d.lastSeen).filter(Boolean).sort().pop();
     const rows = list.map((d) => `<tr>
       <td><span class="code-chip">${esc(d.code || '—')}</span></td>
-      <td><div class="pname">${esc(d.memoName)}</div><div class="psub">${d.swiftName && E.cleanName(d.swiftName) !== E.cleanName(d.memoName) ? `SWIFT: ${esc(d.swiftName)}` : ''}${d.type === 'control' ? '<span class="chip brand">RTGS CONTROL</span>' : ''}${d.commissionExempt && d.type !== 'control' ? '<span class="chip">COMMISSION EXEMPT</span>' : ''}</div></td>
+      <td><div class="pname">${esc(d.memoName)}</div><div class="psub">${d.swiftName && E.cleanName(d.swiftName) !== E.cleanName(d.memoName) ? `SWIFT: ${esc(d.swiftName)}` : ''}${d.type === 'control' ? '<span class="chip brand">RTGS CONTROL</span>' : ''}${d.type === 'custody' ? '<span class="chip brand">DSE CUSTODY · NO COMMISSION</span>' : ''}${d.commissionExempt && d.type !== 'control' && d.type !== 'custody' ? '<span class="chip">COMMISSION EXEMPT</span>' : ''}</div></td>
       <td><span class="acct">${esc(d.account || '—')}</span>${d.previousAccount ? `<div class="psub">was ${esc(d.previousAccount)}</div>` : ''}</td>
       <td class="nowrap">${esc(d.swiftPrefix ? '/' + d.swiftPrefix + '//' : '—')}</td>
       <td class="nowrap">${d.lastSeen ? esc(E.dateFromIso(d.lastSeen) ? E.dateFromIso(d.lastSeen).dmy : d.lastSeen) : '<span class="muted">not yet</span>'}</td>
@@ -4352,7 +4419,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <div class="field"><label for="d-acct">Settlement account</label><input class="input mono" id="d-acct" value="${esc(v.account || '')}"><div class="hint">The CRDB account debited or credited for this participant.</div></div>
         <div class="field"><label for="d-swift">SWIFT name</label><input class="input" id="d-swift" value="${esc(v.swiftName || '')}"><div class="hint">As the CSD sends it. The engine flags it when this changes.</div></div>
         <div class="form-grid" style="grid-template-columns:1fr 1fr">
-          <div class="field"><label for="d-type">Type</label><select class="input" id="d-type"><option value="broker" ${v.type !== 'control' ? 'selected' : ''}>Broker / participant</option><option value="control" ${v.type === 'control' ? 'selected' : ''}>RTGS control account</option></select></div>
+          <div class="field"><label for="d-type">Type</label><select class="input" id="d-type"><option value="broker" ${v.type !== 'control' && v.type !== 'custody' ? 'selected' : ''}>Broker / participant</option><option value="control" ${v.type === 'control' ? 'selected' : ''}>RTGS control account</option><option value="custody" ${v.type === 'custody' ? 'selected' : ''}>DSE custody settlement account</option></select></div>
           <div class="field"><span class="label">Commission</span><label class="switch" style="height:38px"><input type="checkbox" id="d-exempt" ${v.commissionExempt ? 'checked' : ''}><span class="track"></span>Exempt from commission</label></div>
         </div>
         <div class="field"><label for="d-notes">Notes</label><textarea class="input" id="d-notes" rows="2">${esc(v.notes || '')}</textarea></div>`,
@@ -4368,7 +4435,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!account) { $('#d-acct').classList.add('invalid'); return; }
     const dupe = state.directory.find((x) => x.id !== id && code && x.code === code);
     if (dupe) { $('#d-code').classList.add('invalid'); toast('Code already used', `${code} belongs to ${dupe.memoName}.`, 'err'); return; }
-    const patch = { code, memoName, account, swiftName: $('#d-swift').value.trim(), type: $('#d-type').value, commissionExempt: $('#d-exempt').checked, notes: $('#d-notes').value.trim(), updatedAt: nowIso() };
+    const patch = { code, memoName, account, swiftName: $('#d-swift').value.trim(), type: $('#d-type').value, commissionExempt: $('#d-exempt').checked || ['control', 'custody'].includes($('#d-type').value), notes: $('#d-notes').value.trim(), updatedAt: nowIso() };
     if (id) {
       const d = state.directory.find((x) => x.id === id);
       if (d.account && E.normAcc(d.account) !== account) patch.previousAccount = d.account;
@@ -4622,7 +4689,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
               <li><b>Commission</b> on every debited participant = obligation × rate, rounded to the cent, then held between the minimum and the maximum. Equity: ${esc(eq.ratePct)}%${money(eq.min) ? `, minimum ${money(eq.min)}` : ''}${money(eq.max) ? `, maximum ${money(eq.max)}` : ', no maximum'}. Bond: ${esc(bd.ratePct)}%${money(bd.min) ? `, minimum ${money(bd.min)}` : ''}${money(bd.max) ? `, maximum ${money(bd.max)}` : ', no maximum'}.</li>
               <li><b>Amount to debit</b> = obligation + commission. Credits are paid at the obligation.</li>
               <li>The total commission is credited to <b>${esc(state.settings.commissionAccountName)} ${esc(E.commissionAccountLabel(state.settings))}</b>, so total debits always equal total credits.</li>
-              <li>The RTGS control account is never charged commission.</li>
+              <li>Only debited accounts are charged commission; credited accounts are paid at the obligation. The RTGS control account (BOT CLEARING ACCOUNT) and the DSE CUSTODY SETTLEMENT ACCOUNT, which settles for custody clients, are never charged.</li>
+              <li>When a memo's commission comes to zero, the commission line is left off the voucher and a note above the download buttons says so.</li>
             </ul></div></section>
         </div>
         <div style="display:flex;flex-direction:column;gap:20px">
@@ -5483,7 +5551,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     'reset-directory': (el) => {
       if (!isAdmin() || CLOUD) return;
       if (el.dataset.confirm !== 'yes') { el.dataset.confirm = 'yes'; el.textContent = 'Click again — learned entries will be lost'; return; }
-      const keep = PUBLIC ? state.directory.filter((d) => d.type === 'control') : [];
+      const keep = PUBLIC ? state.directory.filter((d) => d.type === 'control' || d.type === 'custody') : [];
       state.directory = seedDirectory().concat(keep); saveDirectory(); renderSettings(); renderNav(); runEngine();
       toast('Directory reset', PUBLIC ? 'The control account is kept. Open your team file again to restore the participants.' : 'Back to the seed participants.');
     },
@@ -5566,6 +5634,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     // migrate: make sure a control account exists (the website edition gets it from the team file)
     const ctrl = seedDirectory().find((d) => d.type === 'control');
     if (ctrl && !state.directory.some((d) => d.type === 'control')) state.directory.push(ctrl);
+    const cust = seedDirectory().find((d) => d.type === 'custody');
+    if (cust && !state.directory.some((d) => d.type === 'custody' || E.looseAcc(d.account) === E.looseAcc(cust.account))) state.directory.push(cust);
     if (!store.get('directory', null)) saveDirectory();
     if (!store.get('team', null)) saveTeam();
     bindGlobal(); bindIdle();
