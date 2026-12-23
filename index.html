@@ -277,8 +277,8 @@
    Every value must come from a Bank of Tanzania (or NBS) publication.
    ════════════════════════════════════════════════════════════════════ */
 const DATA = { /* INJECT-DATA */
-  asOf: "2026-12-16",
-  updateLine: "Auto-refreshed from BOT releases · last built 16 Dec 2026",
+  asOf: "2026-12-23",
+  updateLine: "Auto-refreshed from BOT releases · last built 23 Dec 2026",
   tape: [
     {label:"CBR", value:"6.25%", dir:"fl"},
     {label:"REDISCOUNT", value:"8.75%", dir:"fl"},
@@ -292,7 +292,7 @@ const DATA = { /* INJECT-DATA */
     {label:"15Y BOND", value:"10.362%", dir:"dn"},
     {label:"20Y BOND", value:"10.521%", dir:"dn"},
     {label:"25Y BOND", value:"10.842%", dir:"dn"},
-    {label:"TZS/USD", value:"2,743.55", dir:"up"},
+    {label:"TZS/USD", value:"2,791.65", dir:"up"},
     {label:"IBCM RATE", value:"6.52%", dir:"dn"}
   ],
   sources: [
@@ -491,7 +491,8 @@ const DATA = { /* INJECT-DATA */
     {t:"2026-11-25",v:2691.49,note:"BOT indicative selling rate (buying 2,664.84)"},
     {t:"2026-12-02",v:2693.88,note:"BOT indicative selling rate (buying 2,667.21)"},
     {t:"2026-12-09",v:2694.23,note:"BOT indicative selling rate (buying 2,667.55)"},
-    {t:"2026-12-16",v:2743.55,note:"Latest BOT indicative selling rate (buying 2,716.39)"}
+    {t:"2026-12-16",v:2743.55,note:"BOT indicative selling rate (buying 2,716.39)"},
+    {t:"2026-12-23",v:2791.65,note:"Latest BOT indicative selling rate (buying 2,764.01)"}
   ],
   calendar: []
 };
@@ -1001,9 +1002,9 @@ function buildMarket(){
   secHead(sec,"Market Snapshot","The wider picture",
     'The backdrop every yield trades against: the shilling, the country’s FX buffers, and how fast money and credit are growing.');
   const g=el("div","grid c3"); sec.append(g);
-  tile(g,{label:"TZS / USD", value:"2,743.55", unit:"TZS", delta:"weaker y/y", dir:"up",
-    sub:"BOT selling rate · 16 Dec 2026 (buying 2,716.39)",
-    plain:"It takes 2,743.55 shillings to buy a dollar — about 12% more than a year ago. On this chart, up = weaker shilling.",
+  tile(g,{label:"TZS / USD", value:"2,791.65", unit:"TZS", delta:"weaker y/y", dir:"up",
+    sub:"BOT selling rate · 23 Dec 2026 (buying 2,764.01)",
+    plain:"It takes 2,791.65 shillings to buy a dollar — about 14% more than a year ago. On this chart, up = weaker shilling.",
     econ:"A weaker shilling makes imports (fuel, fertiliser) pricier — one of the channels behind the inflation climb.",
     mkt:"FX weakness pressures BOT to keep policy tight, which supports higher yields."});
   tile(g,{label:"FX reserves", value:"5.72", unit:"USD bn", delta:"4.1 months cover", dir:"dn",
@@ -1033,7 +1034,7 @@ function buildMarket(){
     econ:"Healthy banks keep credit flowing without needing rescue.",
     mkt:"Bank soundness underpins the whole auction machine — banks are the biggest bidders."});
   chartCard(sec,{title:"TZS/USD — end of month",
-    note:"Up = weaker shilling. The slide since the November 2025 strong point is about 13%.",
+    note:"Up = weaker shilling. The slide since the November 2025 strong point is about 15%.",
     series:[{name:"TZS per USD", color:"var(--s1)", points:DATA.fx}],
     unit:"", yFmtDp:0, aria:"Tanzanian shilling per US dollar, monthly"});
 }
