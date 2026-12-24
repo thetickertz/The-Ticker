@@ -28,40 +28,46 @@
   --brand-500: #138d4e;
   --brand-400: #36a86a;
   --brand-300: #7cc79c;
-  --brand-200: #b8e1c8;
-  --brand-100: #e0f1e7;
-  --brand-50:  #f0f8f3;
+  --brand-200: #b8d9b9;
+  --brand-100: #e2eddb;
+  --brand-50:  #f0f4e6;
   --brand-ink: #046a38;            /* brand-coloured text */
 
-  --canvas: #f3f6f4;
-  --surface: #ffffff;
-  --surface-2: #f8faf9;
-  --surface-3: #eef2f0;
-  --row-hover: #f4f8f5;
-  --line: #e2e8e4;
-  --line-strong: #cbd6cf;
-  --ink-900: #0e1813;
-  --ink-800: #1b2921;
-  --ink-700: #34443b;
-  --ink-600: #4b5b52;
-  --ink-500: #66756d;
-  --ink-400: #8a968f;
-  --ink-300: #b4bdb8;
+  /* the paper: a warm desk, ivory sheets on it, hairlines the colour of old ledger rules */
+  --canvas: #f4efe3;
+  --surface: #fffdf7;
+  --surface-2: #faf6ea;
+  --surface-3: #f0e9d8;
+  --row-hover: #f9f4e6;
+  --line: #e2d9c3;
+  --line-strong: #cbbf9f;
+  --ink-900: #11261b;
+  --ink-800: #1c3226;
+  --ink-700: #33453a;
+  --ink-600: #4c5a51;
+  --ink-500: #6a746a;
+  --ink-400: #8d9488;
+  --ink-300: #b7b8a6;
 
-  --ok: #12804a;   --ok-bg: #e5f4eb;   --ok-line: #b9e0c9;
-  --warn: #935f00; --warn-bg: #fff4da; --warn-line: #f1d699;
-  --err: #b42318;  --err-bg: #fdecea;  --err-line: #f4c3bd;
-  --info: #1d5fa8; --info-bg: #e9f1fc; --info-line: #c4d8f4;
-  --violet: #6941c6; --violet-bg: #f2edfd;
+  /* the inks: green for what is in order, ochre for what waits, oxblood for what is out, blue for a note and for the desk's own hand */
+  --ok: #0b6b3a;   --ok-bg: #e4efdc;   --ok-line: #b5d3b4;
+  --warn: #8a5a0b; --warn-bg: #f8ecc8; --warn-line: #dcc27e;
+  --err: #8f2a1f;  --err-bg: #f6e3dc;  --err-line: #dcb1a6;
+  --info: #23466e; --info-bg: #e6ebee; --info-line: #b9c6d4;
+  --violet: #23466e; --violet-bg: #e6ebee;
   --dr: #b54708;   --dr-bg: #fff1e7;
+  --hl-wait: #fbe58c;              /* highlighter: a group of accounts that was copied and waits for its Insight report */
+  --hl-done: #bfe3c6;              /* highlighter: a group whose report is in */
+  --seal: #96691c;                 /* the gold of the seal */
+  --seal-ring: rgba(150, 105, 28, .55);
 
   --viz-1: #046a38;
-  --focus: rgba(19, 141, 78, .45);
-  --focus-ring: rgba(19, 141, 78, .16);
+  --focus: rgba(17, 38, 27, .6);
+  --focus-ring: rgba(4, 106, 56, .14);
 
-  --shadow-sm: 0 1px 2px rgba(14, 24, 19, .05);
-  --shadow-md: 0 1px 2px rgba(14, 24, 19, .05), 0 8px 24px rgba(14, 24, 19, .07);
-  --shadow-lg: 0 24px 60px rgba(6, 22, 14, .22), 0 2px 6px rgba(6, 22, 14, .08);
+  --shadow-sm: 0 1px 0 rgba(72, 56, 16, .08);
+  --shadow-md: 0 1px 0 rgba(72, 56, 16, .08), 0 10px 24px rgba(72, 56, 16, .06);
+  --shadow-lg: 0 1px 0 rgba(72, 56, 16, .1), 0 30px 70px rgba(40, 30, 6, .3);
 
   --font: "Plus Jakarta Sans", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Plus Jakarta Sans", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
@@ -74,40 +80,46 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --brand-ink: #5fc48d;
-    --brand-50: #10241a;  --brand-100: #15301f;  --brand-200: #1f4a31;
-    --canvas: #0a120e; --surface: #101a15; --surface-2: #14201a; --surface-3: #1a2921; --row-hover: #16231c;
-    --line: #213128; --line-strong: #2c4035;
-    --ink-900: #e9f1ec; --ink-800: #d6e2db; --ink-700: #bccbc2; --ink-600: #a2b3a9; --ink-500: #879a8f; --ink-400: #6c7f74; --ink-300: #4c5e54;
-    --ok: #5cc98d; --ok-bg: #11291c; --ok-line: #1e4b31;
-    --warn: #f0b955; --warn-bg: #2a2010; --warn-line: #4d3a17;
-    --err: #f2867b; --err-bg: #2c1513; --err-line: #50241f;
-    --info: #79a9ec; --info-bg: #111e30; --info-line: #20385a;
-    --violet: #b39cf5; --violet-bg: #1f1830;
+    --brand-ink: #7fcf9e;
+    --brand-50: #1b2418;  --brand-100: #22301f;  --brand-200: #2f4a31;
+    --canvas: #10130e; --surface: #181b15; --surface-2: #1d2119; --surface-3: #262b20; --row-hover: #1f231a;
+    --line: #2e3327; --line-strong: #454b39;
+    --ink-900: #f2ecdc; --ink-800: #e1dccb; --ink-700: #c9c5b3; --ink-600: #b0ad9b; --ink-500: #949382; --ink-400: #777868; --ink-300: #55584a;
+    --ok: #7fcf9e; --ok-bg: #18291c; --ok-line: #2c4a33;
+    --warn: #e3ba66; --warn-bg: #2b2412; --warn-line: #4e411d;
+    --err: #ea9a8f; --err-bg: #2d1a16; --err-line: #542c25;
+    --info: #a3bfe6; --info-bg: #182030; --info-line: #2b3b57;
+    --violet: #a3bfe6; --violet-bg: #182030;
     --dr: #f3a46a; --dr-bg: #2b1a0f;
+    --hl-wait: rgba(227, 186, 102, .30); --hl-done: rgba(127, 207, 158, .26);
+    --seal: #d4b26a; --seal-ring: rgba(212, 178, 106, .55);
     --viz-1: #2fa866;
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
-    --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-    --shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);
+    --focus: rgba(242, 236, 220, .5); --focus-ring: rgba(242, 236, 220, .14);
+    --shadow-sm: 0 1px 0 rgba(0, 0, 0, .35);
+    --shadow-md: 0 1px 0 rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .25);
+    --shadow-lg: 0 1px 0 rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --brand-ink: #5fc48d;
-  --brand-50: #10241a;  --brand-100: #15301f;  --brand-200: #1f4a31;
-  --canvas: #0a120e; --surface: #101a15; --surface-2: #14201a; --surface-3: #1a2921; --row-hover: #16231c;
-  --line: #213128; --line-strong: #2c4035;
-  --ink-900: #e9f1ec; --ink-800: #d6e2db; --ink-700: #bccbc2; --ink-600: #a2b3a9; --ink-500: #879a8f; --ink-400: #6c7f74; --ink-300: #4c5e54;
-  --ok: #5cc98d; --ok-bg: #11291c; --ok-line: #1e4b31;
-  --warn: #f0b955; --warn-bg: #2a2010; --warn-line: #4d3a17;
-  --err: #f2867b; --err-bg: #2c1513; --err-line: #50241f;
-  --info: #79a9ec; --info-bg: #111e30; --info-line: #20385a;
-  --violet: #b39cf5; --violet-bg: #1f1830;
+  --brand-ink: #7fcf9e;
+  --brand-50: #1b2418;  --brand-100: #22301f;  --brand-200: #2f4a31;
+  --canvas: #10130e; --surface: #181b15; --surface-2: #1d2119; --surface-3: #262b20; --row-hover: #1f231a;
+  --line: #2e3327; --line-strong: #454b39;
+  --ink-900: #f2ecdc; --ink-800: #e1dccb; --ink-700: #c9c5b3; --ink-600: #b0ad9b; --ink-500: #949382; --ink-400: #777868; --ink-300: #55584a;
+  --ok: #7fcf9e; --ok-bg: #18291c; --ok-line: #2c4a33;
+  --warn: #e3ba66; --warn-bg: #2b2412; --warn-line: #4e411d;
+  --err: #ea9a8f; --err-bg: #2d1a16; --err-line: #542c25;
+  --info: #a3bfe6; --info-bg: #182030; --info-line: #2b3b57;
+  --violet: #a3bfe6; --violet-bg: #182030;
   --dr: #f3a46a; --dr-bg: #2b1a0f;
+  --hl-wait: rgba(227, 186, 102, .30); --hl-done: rgba(127, 207, 158, .26);
+  --seal: #d4b26a; --seal-ring: rgba(212, 178, 106, .55);
   --viz-1: #2fa866;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
-  --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);
+  --focus: rgba(242, 236, 220, .5); --focus-ring: rgba(242, 236, 220, .14);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, .35);
+  --shadow-md: 0 1px 0 rgba(0, 0, 0, .35), 0 10px 24px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 1px 0 rgba(0, 0, 0, .4), 0 30px 70px rgba(0, 0, 0, .55);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -211,8 +223,6 @@ svg.i.lg { width: 22px; height: 22px; }
   -webkit-backdrop-filter: saturate(150%) blur(12px); backdrop-filter: saturate(150%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
-:root[data-theme="dark"] .topbar { background: rgba(10, 18, 14, .82); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .topbar { background: rgba(10, 18, 14, .82); } }
 .topbar .titles { min-width: 0; }
 .topbar h1 { margin: 0; font: 650 18px/1.25 var(--font-display); letter-spacing: -.005em; }
 .topbar .crumb { font-size: 12px; color: var(--ink-500); }
@@ -368,8 +378,6 @@ textarea.input { height: auto; min-height: 76px; padding: 10px 12px; line-height
 .verdict.fail .vi { background: var(--err); color: #fff; }
 .verdict.idle { background: var(--surface-2); border-color: var(--line); color: var(--ink-600); }
 .verdict.idle .vi { background: var(--surface-3); color: var(--ink-500); }
-:root[data-theme="dark"] .verdict.ok .vi, :root[data-theme="dark"] .verdict.fail .vi { color: #0a120e; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .verdict.ok .vi, :root:not([data-theme="light"]) .verdict.fail .vi { color: #0a120e; } }
 
 .checks { padding: 2px 20px 8px; }
 .check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
@@ -859,73 +867,6 @@ details.log[open] summary .chev { transform: rotate(180deg); }
   .fp-brand img { width: 92px; }
   .fp-brand b { font-size: 14px; }
 }
-/* The three gold lines of the Payment Desk hero draw themselves in. */
-.hero-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero-lines path { fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 2600; stroke-dashoffset: 2600; animation: hero-draw 3.4s cubic-bezier(.4, 0, .2, 1) .2s forwards; }
-.hero-lines path:nth-of-type(2) { animation-delay: .35s; }
-.hero-lines path:nth-of-type(3) { animation-delay: .5s; }
-@keyframes hero-draw { to { stroke-dashoffset: 0; } }
-.hero h2 em {
-  font-style: italic; font-weight: 500;
-  background: linear-gradient(100deg, #f6e8bf 0%, #d4b26a 52%, #f1ddaa 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-@media (prefers-reduced-motion: reduce) { .hero-lines path { stroke-dashoffset: 0; } }
-
-/* ------------------------------------------------------------------ */
-/* Premium finish                                                     */
-/* ------------------------------------------------------------------ */
-.sidebar {
-  background:
-    radial-gradient(520px 320px at 0% 0%, rgba(46, 175, 106, .20), transparent 70%),
-    radial-gradient(420px 300px at 100% 100%, rgba(212, 178, 106, .12), transparent 70%),
-    linear-gradient(180deg, #021b10 0%, #03301b 46%, #044126 100%);
-  box-shadow: inset -1px 0 0 rgba(212, 178, 106, .16);
-}
-.sidebar::after { display: none; }
-.sb-brand { border-bottom: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(212, 178, 106, .5), transparent) 1; }
-.sb-brand .tagline { font: italic 500 14px/1 var(--font-lux); color: rgba(255, 255, 255, .88); }
-.product .name { font: 500 20px/1.15 var(--font-lux); letter-spacing: 0; }
-.product .sub { color: rgba(236, 217, 166, .62); }
-.nav-label { color: rgba(230, 208, 154, .55); }
-.nav-item.active { background: linear-gradient(90deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .04)); }
-.nav-item.active::before { background: linear-gradient(180deg, #ecd9a6, #c39a4c); }
-.nav-item .count { background: rgba(212, 178, 106, .16); color: #f2e2b6; }
-.topbar h1 { font: 500 23px/1.2 var(--font-lux); letter-spacing: -.005em; }
-.hero {
-  padding: 30px 32px; border-radius: 24px; border: 1px solid rgba(212, 178, 106, .24);
-  background:
-    radial-gradient(800px 320px at 100% 0%, rgba(212, 178, 106, .18), transparent 60%),
-    radial-gradient(700px 400px at 0% 100%, rgba(46, 175, 106, .24), transparent 60%),
-    linear-gradient(118deg, #021a0f 0%, #043a21 52%, #066a3a 100%);
-  box-shadow: 0 24px 60px rgba(3, 40, 22, .28);
-}
-.hero::before, .hero::after { display: none; }
-.hero-lines { z-index: 0; opacity: 1; }
-.hero-lines path { stroke-width: 4; }
-.hero-eyebrow { display: flex; align-items: center; gap: 10px; font: 700 11px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-300); }
-.hero-eyebrow i { width: 28px; height: 1px; background: linear-gradient(90deg, var(--gold-400), transparent); }
-.hero h2 { margin: 14px 0 10px; font: 500 38px/1.06 var(--font-lux); letter-spacing: -.01em; }
-.hero p { font-size: 14px; color: rgba(255, 255, 255, .8); }
-.step { border-radius: 16px; background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .13); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.step.active { background: #fff; box-shadow: 0 14px 32px rgba(0, 0, 0, .25); }
-.step.active .n { background: linear-gradient(135deg, #ecd9a6, #c39a4c); color: #2a1d02; }
-.page-head h2 { font: 500 34px/1.12 var(--font-lux); letter-spacing: -.01em; }
-.card-head h3, .section-head h3 { font-weight: 700; letter-spacing: -.01em; }
-.card { border-radius: 18px; box-shadow: 0 1px 2px rgba(14, 24, 19, .04), 0 10px 30px rgba(14, 24, 19, .05); }
-.kpi .label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.kpi .value { font-weight: 750; }
-.kpi.hero-kpi { background: linear-gradient(160deg, #ffffff 0%, #f2f8f4 58%, #fbf5e6 100%); border-color: rgba(212, 178, 106, .38); }
-:root[data-theme="dark"] .kpi.hero-kpi { background: linear-gradient(160deg, #13201a 0%, #10241a 58%, #211c10 100%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kpi.hero-kpi { background: linear-gradient(160deg, #13201a 0%, #10241a 58%, #211c10 100%); } }
-.btn.primary, .btn.primary:hover {
-  border-color: transparent; background: linear-gradient(135deg, #03502b 0%, #06753e 55%, #0c9152 100%);
-  box-shadow: 0 10px 22px rgba(4, 106, 56, .26), inset 0 1px 0 rgba(255, 255, 255, .2);
-}
-.btn.primary:hover { filter: brightness(1.06); }
-.btn.primary[disabled] { filter: grayscale(.4); }
-.signers { border-color: rgba(212, 178, 106, .32); }
-.member { transition: transform .2s, box-shadow .2s; }
-.member:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(14, 24, 19, .05), 0 18px 40px rgba(14, 24, 19, .09); }
 
 /* ------------------------------------------------------------------ */
 /* History, Rules & Settings and Guide pages                          */
@@ -1069,98 +1010,483 @@ details.log[open] summary .chev { transform: rotate(180deg); }
   .name-ex .chip, .rule-ex .chip { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
 }
 
+/* ------------------------------------------------------------------ */
+/* House style: ledger and seal                                       */
+/* ------------------------------------------------------------------ */
+/* The inside of the portal is drawn like the bank's own paperwork and carries on from the front page: ivory sheets
+   on a warm desk, ruled with hairlines and double rules; headings and figures in the serif of the seal; states
+   written as small ink marks (a tick, a hatched box, a struck box, a lozenge) and never as coloured pills; anything
+   the desk must read is set as a margin note with its own label. Nothing is rounded into a bubble or lifted on a
+   soft shadow. These rules come last, so they decide how every part above is finished. */
+
+svg.i { stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
+::selection { background: var(--hl-wait); color: #11261b; }
+
+/* ---- the shell ---- */
+.sidebar { background: #06281a; box-shadow: inset -1px 0 0 rgba(212, 178, 106, .3); }
+.sidebar::after { display: none; }
+.sb-brand { border-bottom: 3px double rgba(212, 178, 106, .38); }
+.sb-brand .tagline { font: italic 500 14px/1 var(--font-lux); color: rgba(255, 255, 255, .88); }
+.product .name { font: 500 20px/1.15 var(--font-lux); letter-spacing: 0; }
+.product .sub { color: rgba(236, 217, 166, .66); }
+.nav-label { color: rgba(230, 208, 154, .6); }
+.nav-item { border-radius: 0; }
+.nav-item:hover { background: rgba(255, 255, 255, .05); }
+.nav-item:focus-visible { outline: 1px solid #d4b26a; outline-offset: -1px; }
+.nav-item.active { background: none; box-shadow: none; color: #fff; }
+.nav-item.active::before { top: 7px; bottom: 7px; width: 3px; border-radius: 0; background: #d4b26a; }
+.nav-item .count { min-width: 0; padding: 0; border-radius: 0; background: none; font: italic 500 15px/1 var(--font-lux); color: #e6d09a; }
+.nav-item .count.alert { background: none; color: #f3cf7d; }
+.secure { padding: 12px 4px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0; background: none; }
+.secure svg { color: #d4b26a; }
+.user { padding: 12px 4px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0; background: none; }
+.user .role svg { color: #d4b26a; }
+.user .signout { border-radius: 0; }
+/* a person is shown by their initials in a ringed disc, like a monogram on a seal */
+.avatar { background: var(--surface); color: var(--ink-800); font: 600 13px/1 var(--font-lux); letter-spacing: .02em; box-shadow: inset 0 0 0 1px var(--seal-ring); }
+.avatar.md { font-size: 12px; }
+.avatar.lg { font-size: 17px; }
+.avatar.admin { background: var(--surface); color: var(--brand-ink); box-shadow: inset 0 0 0 1px var(--seal-ring), 0 0 0 2px var(--surface), 0 0 0 3px var(--seal-ring); }
+.sidebar .avatar { background: none; color: #f2e6c4; box-shadow: inset 0 0 0 1px rgba(212, 178, 106, .75); }
+.sidebar .avatar.admin { background: none; color: #f2e6c4; box-shadow: inset 0 0 0 1px rgba(212, 178, 106, .75), 0 0 0 2px #06281a, 0 0 0 3px rgba(212, 178, 106, .75); }
+
+.topbar { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 3px double var(--line-strong); }
+.topbar h1 { font: 500 24px/1.2 var(--font-lux); letter-spacing: -.005em; }
+.session-chip { height: auto; gap: 9px; padding: 0; border: 0; border-radius: 0; background: none; font: 750 10.5px/1.25 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-600); }
+.session-chip .dot { width: 7px; height: 7px; border-radius: 0; background: none; box-shadow: inset 0 0 0 1.4px var(--ink-400); transform: rotate(45deg); }
+.session-chip.live .dot { background: var(--ok); box-shadow: none; }
+
+/* ---- buttons ---- */
+.btn { border-radius: 3px; font-weight: 650; letter-spacing: .005em; box-shadow: 0 1px 0 rgba(72, 56, 16, .1); }
+.btn:hover { background: var(--surface); border-color: var(--ink-600); }
+.btn:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 2px; }
+.btn.primary { background: var(--brand-700); border-color: #03502b; color: #fff; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .24); }
+.btn.primary:hover { background: #03552d; border-color: #03502b; }
+.btn.soft { background: none; border-color: var(--brand-ink); color: var(--brand-ink); }
+.btn.soft:hover { background: var(--brand-50); }
+.btn.ghost { box-shadow: none; }
+.btn.ghost:hover { background: none; border-color: transparent; color: var(--ink-900); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.btn.ghost.icon:hover { background: var(--surface-3); text-decoration: none; }
+.btn.danger:hover { background: none; border-color: var(--err); }
+.btn.ghost.danger:hover { border-color: transparent; color: var(--err); }
+.btn.sm { border-radius: 3px; }
+.btn.lg { border-radius: 3px; }
+.btn[disabled], .btn.disabled { box-shadow: none; }
+.linkish { font-weight: 650; text-underline-offset: 3px; }
+
+/* ---- marks: a state is a small sign and a word, in the colour of its ink ---- */
+.chip { height: auto; min-height: 16px; gap: 7px; padding: 0; border-radius: 0; background: none; font-size: 10.5px; font-weight: 750; letter-spacing: .09em; line-height: 1.25; text-transform: uppercase; color: var(--ink-600); }
+.chip svg.i { display: none; }
+.chip::before { content: ""; flex: none; width: 8px; height: 1.5px; background: currentColor; }                     /* a rule: nothing to report */
+.chip.green { background: none; color: var(--ok); }
+.chip.green::before { width: 4px; height: 8px; margin: -3px 2px 0; background: none; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(42deg); }      /* a tick */
+.chip.amber { background: none; color: var(--warn); }
+.chip.amber::before { width: 9px; height: 9px; background: repeating-linear-gradient(135deg, currentColor 0 1.2px, transparent 1.2px 3.2px); box-shadow: inset 0 0 0 1.2px currentColor; }      /* a hatched box: it waits */
+.chip.red { background: none; color: var(--err); }
+.chip.red::before { width: 9px; height: 9px; background: linear-gradient(to top right, transparent calc(50% - .9px), currentColor calc(50% - .9px) calc(50% + .9px), transparent calc(50% + .9px)); box-shadow: inset 0 0 0 1.2px currentColor; }      /* a struck box: it is out */
+.chip.blue { background: none; color: var(--info); }
+.chip.blue::before { width: 7px; height: 7px; margin: 0 1px; background: none; box-shadow: inset 0 0 0 1.4px currentColor; transform: rotate(45deg); }      /* an open lozenge */
+.chip.violet { background: none; color: var(--info); }
+.chip.violet::before { width: 7px; height: 7px; margin: 0 1px; transform: rotate(45deg); }      /* a solid lozenge: the desk decided */
+.chip.brand { background: none; color: var(--brand-ink); }
+.chip.brand::before { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, currentColor 0 1.8px, transparent 2.2px); box-shadow: inset 0 0 0 1.3px currentColor; }      /* a seal */
+.chip.role { color: var(--ink-700); }
+.chip.role::before { width: 5px; height: 5px; }
+.chip.outline { box-shadow: none; gap: 5px; color: var(--ink-600); }
+.chip.outline::before { display: none; }
+.chip.outline svg.i { display: block; }
+.code-chip { padding: 1px 5px; border-radius: 2px; background: none; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-700); }
+/* a stamp, for the few things that are simply so: downloaded, master admin */
+.stamp, .badge-admin { display: inline-flex; align-items: center; height: auto; margin-left: 6px; padding: 3px 7px 2px; border: 1.5px solid currentColor; border-radius: 2px; background: none;
+  font: 800 9.5px/1.3 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--ok); outline: 1px solid currentColor; outline-offset: 2px; transform: rotate(-2.5deg); vertical-align: 2px; }
+.badge-admin { margin: 0; color: var(--seal); }
+.badge-admin svg.i { display: none; }
+
+/* ---- fields ---- */
+.field > label, .field > .label { font-size: 10.5px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-600); }
+.input { border-radius: 3px; }
+.input:focus { border-color: var(--brand-700); box-shadow: inset 0 -2px 0 var(--brand-700); }
+.input.invalid { border-color: var(--err); box-shadow: inset 0 -2px 0 var(--err); }
+.input.lg { border-radius: 3px; }
+.switch .track { border-radius: 2px; }
+.switch .track::after { border-radius: 1px; box-shadow: none; }
+.switch input:checked + .track { background: var(--brand-700); }
+.switch input:focus-visible + .track { outline: 2px solid var(--ink-900); }
+.pw-eye { border-radius: 2px; }
+.kbd { border-radius: 2px; }
+/* a choice among a few: words on one line, the chosen one underlined in ink */
+.seg { gap: 0; padding: 0; border-radius: 0; background: none; }
+.seg button { height: 30px; padding: 0 14px; border-radius: 0; border-right: 1px solid var(--line); color: var(--ink-500); }
+.seg button:first-child { padding-left: 2px; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: var(--ink-900); }
+.seg button.on { background: none; color: var(--ink-900); box-shadow: inset 0 -2px 0 var(--ink-900); }
+
+/* ---- sheets ---- */
+.card { border-radius: 4px; box-shadow: var(--shadow-sm); }
+.card-head h3 { font: 500 22px/1.2 var(--font-lux); letter-spacing: -.005em; }
+.section { margin-top: 36px; }
+.section-head { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 3px double var(--line-strong); }
+.section-head h3 { font: 500 28px/1.15 var(--font-lux); letter-spacing: -.01em; }
+.section-head p { margin-top: 5px; max-width: 900px; font-size: 13px; }
+.page-head { padding-bottom: 14px; border-bottom: 3px double var(--line-strong); }
+.page-head h2 { font: 500 34px/1.12 var(--font-lux); letter-spacing: -.01em; }
+/* the emblem at the head of a sheet: a disc inside a gold ring and a green ring, like the seal of the front page */
+.ic-badge { width: 36px; height: 36px; margin: 5px 5px 5px 6px; border-radius: 50%; background: var(--surface); color: var(--brand-ink);
+  box-shadow: 0 0 0 1px var(--seal-ring), 0 0 0 4px var(--surface), 0 0 0 5px rgba(4, 106, 56, .32); }
+.ic-badge svg.i { width: 17px; height: 17px; }
+.ic-badge.amber, .ic-badge.blue, .ic-badge.violet { background: var(--surface); color: var(--brand-ink); }
+
+/* ---- the head of the Payment Desk: a letterhead, then the four steps on one ruled line ---- */
+.hero { display: block; overflow: visible; padding: 30px 34px 0; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink-900); box-shadow: var(--shadow-sm); }
+.hero::before, .hero::after { content: none; }
+.hero-copy { padding-bottom: 26px; }
+.hero-eyebrow { display: flex; align-items: center; gap: 12px; font: 750 10.5px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--seal); }
+.hero-eyebrow::before { content: ""; flex: none; width: 28px; height: 1px; background: currentColor; }
+.hero h2 { margin: 16px 0 10px; font: 500 40px/1.06 var(--font-lux); letter-spacing: -.012em; color: var(--ink-900); }
+.hero h2 em { font-style: italic; font-weight: 500; color: var(--brand-ink); }
+.hero p { max-width: 760px; font-size: 14px; line-height: 1.6; color: var(--ink-600); }
+.step { position: relative; min-width: 0; align-items: flex-start; gap: 14px; padding: 16px 18px 18px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink-500); }
+.step:first-child { padding-left: 0; border-left: 0; }
+.step .n { display: block; width: auto; min-width: 30px; height: auto; border-radius: 0; background: none; font: italic 500 27px/1 var(--font-lux); color: var(--ink-300); }
+.step .n svg { width: 24px; height: 24px; stroke-width: 2; }
+.step .t { font-size: 13.5px; font-weight: 700; }
+.step .s { margin-top: 3px; font-size: 12px; line-height: 1.35; opacity: 1; }
+.step.done { color: var(--ink-600); }
+.step.done .n { background: none; color: var(--ok); }
+.step.done .t { color: var(--ink-800); }
+.step.active { background: none; border-color: var(--line); color: var(--ink-600); box-shadow: none; }
+.step.active .n { background: none; color: var(--seal); }
+.step.active .t { color: var(--ink-900); }
+.step.active::after { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 3px; background: var(--ink-900); }      /* the step in hand is ruled in ink */
+.step.blocked.active .n { background: none; color: var(--warn); }
+.step.blocked.active::after { background: var(--warn); }
+
+/* ---- a ruling: what was found, said in one line between two hairlines ---- */
+.verdict { flex-wrap: wrap; gap: 10px 16px; margin: 0 20px 10px; padding: 13px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink-700); }
+.verdict .vt { flex: 1; min-width: 0; }
+.verdict .vx { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; padding-left: 58px; }      /* what can be done about it, under the words */
+.verdict .vi { width: 32px; height: 32px; margin: 5px; border-radius: 50%; background: var(--surface); }
+.verdict .vi svg { width: 16px; height: 16px; stroke-width: 2; }
+.verdict b { font: 500 19px/1.25 var(--font-lux); color: var(--ink-900); }
+.verdict .vt span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; opacity: 1; color: var(--ink-600); }
+.verdict.ok, .verdict.warn, .verdict.fail, .verdict.idle { background: none; border-color: var(--line); color: var(--ink-700); }
+.verdict.ok .vi { background: var(--surface); color: var(--ok); box-shadow: 0 0 0 1.5px var(--ok), 0 0 0 4px var(--surface), 0 0 0 5px var(--ok-line); }
+.verdict.warn .vi { background: var(--surface); color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn), 0 0 0 4px var(--surface), 0 0 0 5px var(--warn-line); }
+.verdict.fail .vi { background: var(--surface); color: var(--err); box-shadow: 0 0 0 1.5px var(--err), 0 0 0 4px var(--surface), 0 0 0 5px var(--err-line); }
+.verdict.idle .vi { background: var(--surface); color: var(--ink-400); box-shadow: 0 0 0 1.5px var(--ink-300), 0 0 0 4px var(--surface), 0 0 0 5px var(--line); }
+
+/* ---- the list of checks: a sign in the margin, a dotted rule between the lines ---- */
+.check { grid-template-columns: 18px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px dotted var(--line-strong); }
+.check .ci { width: 18px; height: 20px; border-radius: 0; }
+.check .ci svg { width: 15px; height: 15px; stroke-width: 2; }
+.check.pass .ci { background: none; color: var(--ok); }
+.check.warn .ci { background: none; color: var(--warn); }
+.check.fail .ci { background: none; color: var(--err); }
+.check.info .ci { background: none; color: var(--info); }
+.check.idle .ci { background: none; color: var(--ink-300); }
+.decision, .decision.red { border: 0; border-left: 3px double var(--warn); border-radius: 0; background: none; }
+.decision.red { border-left-color: var(--err); }
+
+/* ---- the figures: four on one ruled sheet ---- */
+.kpis { gap: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.kpi { overflow: visible; padding: 18px 22px 20px; border-left: 1px solid var(--line); }
+.kpi:first-child { border-left: 0; }
+.kpi .label { font-size: 10.5px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-500); }
+.kpi .value { margin-top: 12px; font: 500 42px/1 var(--font-lux); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; color: var(--ink-900); }
+.kpi .sub { margin-top: 9px; }
+.kpi .wait { margin-top: 9px; }
+.stat-row { gap: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.stat-row .stat { padding: 16px 20px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.stat-row .stat:first-child { border-left: 0; }
+.stat b { font: 500 30px/1.1 var(--font-lux); font-variant-numeric: lining-nums tabular-nums; }
+.stat span { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.memory-stats { gap: 0; }
+.memory-stats div { padding: 2px 16px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: none; }
+.memory-stats div:first-child { padding-left: 0; border-left: 0; }
+.memory-stats b { font: 500 28px/1.1 var(--font-lux); font-variant-numeric: lining-nums tabular-nums; }
+.memory-stats span { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+
+/* ---- documents ---- */
+.doc { padding: 20px 20px 18px; }
+.doc .doc-top { display: block; }
+.doc .doc-eyebrow { font: 750 10px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--seal); }
+.doc h4 { margin: 8px 0 3px; font: 500 22px/1.2 var(--font-lux); letter-spacing: -.005em; }
+.doc .memo-list { border-top: 3px double var(--line-strong); }
+.doc .memo-line { border-top: 1px dotted var(--line-strong); }
+.doc .memo-line:first-child { border-top: 0; }
+.doc.empty { opacity: 1; }
+.doc.empty h4 { color: var(--ink-500); }
+.doc .empty-note { padding: 14px 0 0; border: 0; border-top: 3px double var(--line-strong); border-radius: 0; background: none; font-style: italic; text-align: left; }
+
+/* ---- margin notes: what the desk must read. A double rule in the margin, a label, then the words ---- */
+.note, .blocked-note, .auth-error { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 2px 12px; padding: 1px 0 1px 12px;
+  border-left: 3px double var(--info); border-radius: 0; background: none; color: var(--ink-700); font-size: 12.5px; font-weight: 400; line-height: 1.5; }
+.note > svg.i, .blocked-note > svg.i, .auth-error > svg.i { display: none; }
+.note::before, .blocked-note::before, .auth-error::before { content: "Note"; font: 800 9.5px/1.6 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--info); }
+.note.amber { border-left-color: var(--warn); background: none; color: var(--ink-700); }
+.note.amber::before { content: "Attention"; color: var(--warn); }
+.note.red, .auth-error { border-left-color: var(--err); }
+.note.red::before, .auth-error::before { content: "Stop"; color: var(--err); }
+.note.rule-live::before { content: "Example"; }
+.blocked-note { border-left-color: var(--warn); }
+.blocked-note::before { content: "On hold"; color: var(--warn); }
+.member-status, .member-status.warn, .member-status.info, .member-status.ok { padding: 1px 0 1px 12px; border-left: 3px double var(--line-strong); border-radius: 0; background: none; color: var(--ink-600); }
+.member-status.warn { border-left-color: var(--warn); }
+.member-status.info { border-left-color: var(--info); }
+.member-status.ok { border-left-color: var(--ok); }
+
+/* ---- schemes as the tabs of one folder ---- */
+.tabs { gap: 0; padding: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0; background: none; }
+.tab { align-items: flex-start; gap: 10px; margin-bottom: -1px; padding: 11px 18px 11px; border: 1px solid transparent; border-bottom: 0; border-radius: 0; color: var(--ink-500); }
+.tab.on { padding-top: 9px; border-color: var(--line-strong); border-top: 3px solid var(--ink-900); background: var(--surface); box-shadow: none; }
+.tab:focus-visible { outline: 2px solid var(--ink-900); outline-offset: -2px; }
+.tab .ts { margin-top: 2px; }
+.tab .tm { flex: none; width: 9px; height: 9px; margin-top: 3px; color: var(--ok); }
+.tab .tm::before { content: ""; display: block; width: 4px; height: 8px; margin: -2px 0 0 2px; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(42deg); }
+.tab .tm.bad, .tab .tm.warn { box-shadow: inset 0 0 0 1.2px currentColor; }
+.tab .tm.bad { color: var(--err); background: linear-gradient(to top right, transparent calc(50% - .9px), currentColor calc(50% - .9px) calc(50% + .9px), transparent calc(50% + .9px)); }
+.tab .tm.warn { color: var(--warn); background: repeating-linear-gradient(135deg, currentColor 0 1.2px, transparent 1.2px 3.2px); }
+.tab .tm.bad::before, .tab .tm.warn::before { display: none; }
+
+/* ---- tables: a ledger. The head sits between two ink rules, the total under a double rule ---- */
+.tbl th { padding: 10px 12px 9px; border-top: 2px solid var(--ink-900); border-bottom: 1px solid var(--ink-900); background: none; font-size: 10px; font-weight: 750; letter-spacing: .1em; color: var(--ink-700); }
+.tbl tfoot td { border-top: 3px double var(--ink-900); background: none; color: var(--ink-900); }
+.tbl tbody tr.conflict td { background: none; }
+.hs-grid.hs-head { border-bottom: 1px solid var(--ink-900); background: none; color: var(--ink-700); letter-spacing: .1em; }
+.hs-grid.hs-total { border-top: 3px double var(--ink-900); background: none; }
+.hist-box { border-radius: 0; }
+#view-history .btn[data-confirm="yes"], #view-settings .btn[data-confirm="yes"] { background: none; border-color: var(--err); color: var(--err); }
+
+/* ---- small things ---- */
+.empty-state { padding: 44px 20px; }
+.empty-state::before { content: ""; display: block; width: 56px; margin: 0 auto 18px; border-top: 3px double var(--line-strong); }
+.empty-state .glyph { width: auto; height: auto; margin-bottom: 10px; border-radius: 0; background: none; color: var(--ink-400); }
+.empty-state b { font: 500 20px/1.3 var(--font-lux); color: var(--ink-800); }
+.logo-preview, .set-empty, .set-example, .memo-kind, .g-ex { border-radius: 0; }
+.set-example, .memo-kind, .g-ex { background: none; }
+.name-ex .nm, .rule-ex .nm { border-radius: 2px; background: none; }
+.recovery-key, .temp-pw { border: 1px solid var(--ink-800); border-radius: 0; background: none; outline: 1px solid var(--line-strong); outline-offset: 3px; }
+.save-bar { border-radius: 3px; background: #11261b; color: #f6f0e0; box-shadow: 0 0 0 1px rgba(212, 178, 106, .5), 6px 6px 0 rgba(17, 38, 27, .16); }
+.signers.invalid { border-color: var(--warn); box-shadow: none; }
+.signers-head h4 { font: 500 20px/1.25 var(--font-lux); }
+.signer { padding: 12px 0 0; border: 0; border-top: 3px double var(--line-strong); border-radius: 0; background: none; }
+.signer-label { font-size: 10px; letter-spacing: .14em; color: var(--seal); }
+.signers-row { align-items: start; }
+.signer-arrow { align-self: center; }
+.member-roles { gap: 6px 16px; }
+.share-note h3 { font: 500 20px/1.25 var(--font-lux); }
+.member-id b { font: 500 19px/1.25 var(--font-lux); }
+
+/* ---- the Guide page ---- */
+.guide h3 { font: 500 22px/1.25 var(--font-lux); }
+.guide .g-step { border: 0; border-top: 3px double var(--line-strong); border-radius: 0; background: none; }
+.guide .g-step .n, .g-flow .n { width: auto; height: auto; border-radius: 0; background: none; color: var(--seal); font: italic 500 24px/28px var(--font-lux); text-align: center; }
+.g-rules li { grid-template-columns: 54px minmax(0, 1fr); }
+.g-rules .chip { justify-content: flex-start; }
+.g-ex { padding: 2px 0 2px 14px; border: 0; border-left: 1px solid var(--line-strong); }
+
+/* ---- a window over the page: a sheet with an ink edge ---- */
+.backdrop { background: rgba(17, 26, 20, .56); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.modal { border: 1px solid var(--ink-800); border-radius: 4px; box-shadow: var(--shadow-lg); }
+.modal-head { border-bottom: 3px double var(--line-strong); }
+.modal-head h3 { font: 500 23px/1.25 var(--font-lux); letter-spacing: -.005em; }
+.modal-foot { background: none; }
+/* ---- a message: a slip of paper with the double rule of a margin note ---- */
+.toast { border: 1px solid var(--ink-800); border-left: 4px double var(--ok); border-radius: 2px; background: var(--surface); color: var(--ink-800); box-shadow: 6px 6px 0 rgba(17, 38, 27, .16); }
+.toast svg { color: var(--ok); }
+.toast.warn { border-left-color: var(--warn); }
+.toast.warn svg { color: var(--warn); }
+.toast.err { border-left-color: var(--err); }
+.toast.err svg { color: var(--err); }
+.toast b { font-weight: 700; color: var(--ink-900); }
+.toast span { color: var(--ink-600); }
+
+/* ---- the sign-in page: the form is filled in on the same paper, with the same square corners and inks ---- */
+.fp { --surface: #fffdf7; --surface-2: #faf6ea; --surface-3: #f0e9d8; --line: #e2d9c3; --line-strong: #cbbf9f;
+  --ink-900: #11261b; --ink-800: #1c3226; --ink-700: #33453a; --ink-600: #4c5a51; --ink-500: #6a746a; --ink-400: #8d9488; --ink-300: #b7b8a6;
+  --ok: #0b6b3a; --warn: #8a5a0b; --err: #8f2a1f; --info: #23466e; --seal: #96691c; --seal-ring: rgba(150, 105, 28, .55); }
+.fp-paper { border-radius: 4px; }
+.fp-desk { background: var(--surface); }
+.fp-emblem { box-shadow: 0 0 0 1px rgba(176, 129, 45, .5), 0 0 0 4px var(--surface), 0 0 0 5px rgba(4, 106, 56, .32); }
+.fl-input { border-radius: 3px; }
+.fl-input:hover { border-color: var(--ink-400); }
+.fl-input:focus { border-color: var(--brand-700); box-shadow: inset 0 -2px 0 var(--brand-700); }
+.fp-btn { border-radius: 3px; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .24); }
+.fp-btn:not([disabled]):hover { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .24); }
+.fp-btn:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 3px; }
+
+@media (max-width: 1180px) {
+  .kpi:nth-child(3), .stat-row .stat:nth-child(odd) { border-left: 0; }
+  .kpi:nth-child(n+3), .stat-row .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .kpi, .stat-row .stat { border-left: 0; }
+  .kpi:nth-child(n+2), .stat-row .stat:nth-child(n+2) { border-top: 1px solid var(--line); }
+  .topbar { flex-wrap: wrap; row-gap: 8px; }
+  .topbar .titles { flex: 1 1 100%; }
+  .topbar .crumb, .topbar .spacer { display: none; }
+  .session-chip { flex: 1 1 0; min-width: 0; white-space: normal; }
+  .hero { padding: 22px 18px 0; }
+  .hero h2 { font-size: 30px; }
+  .seg { flex-wrap: wrap; }
+}
+
 </style>
 <style>
 /* CRDB Bank PLC · UTT Payment Portal — Payment Desk styles.
-   Built from the shared tokens in styles.css, so light and dark themes both follow without extra rules. */
+   Built from the shared tokens in styles.css, so light and dark themes both follow without extra rules.
+   The look is the house style described at the end of styles.css: ruled sheets, serif figures, ink marks. */
 
 /* ------------------------------------------------------------------ */
-/* Hero: four steps in a two-by-two block                             */
+/* The four steps, on one ruled line under the letterhead              */
 /* ------------------------------------------------------------------ */
-.steps.four { display: grid; grid-template-columns: repeat(2, minmax(176px, 1fr)); gap: 10px; }
-.steps.four .step { min-width: 0; }
+.steps.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 -34px; padding: 0 34px; border-top: 3px double var(--line-strong); }
 .utt-uploads { margin-top: 20px; align-items: stretch; }
 
 /* ------------------------------------------------------------------ */
 /* Upload cards                                                       */
 /* ------------------------------------------------------------------ */
+/* The place a file is dropped: a tray marked at its four corners, like the corner marks of a printed form. */
 .dropzone {
+  --crop: var(--ink-600);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  margin: 2px 20px 16px; padding: 26px 18px; min-height: 184px;
-  border: 1.5px dashed var(--line-strong); border-radius: 14px; background: var(--surface-2); color: var(--ink-500);
-  text-align: center; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
+  margin: 2px 20px 16px; padding: 28px 18px; min-height: 184px;
+  border: 0; border-radius: 0; color: var(--ink-500); text-align: center; cursor: pointer;
+  background:
+    linear-gradient(var(--crop), var(--crop)) left top / 20px 1.5px no-repeat, linear-gradient(var(--crop), var(--crop)) left top / 1.5px 20px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right top / 20px 1.5px no-repeat, linear-gradient(var(--crop), var(--crop)) right top / 1.5px 20px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left bottom / 20px 1.5px no-repeat, linear-gradient(var(--crop), var(--crop)) left bottom / 1.5px 20px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right bottom / 20px 1.5px no-repeat, linear-gradient(var(--crop), var(--crop)) right bottom / 1.5px 20px no-repeat,
+    var(--surface-2);
+  transition: background-color .15s;
 }
-.dropzone:hover, .dropzone:focus-visible { border-color: var(--brand-400); box-shadow: 0 0 0 4px var(--focus-ring); outline: none; }
-.dropzone .glyph { width: 50px; height: 50px; margin-bottom: 4px; border-radius: 15px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand-ink); }
-.dropzone .glyph svg { width: 24px; height: 24px; }
-.dropzone b { font-size: 14.5px; font-weight: 650; color: var(--ink-800); }
-.dropzone > span:not(.btn) { max-width: 380px; font-size: 12.5px; line-height: 1.5; }
-.dropzone .btn { margin-top: 8px; pointer-events: none; }
+.dropzone:hover, .dropzone:focus-visible { --crop: var(--brand-700); background-color: var(--brand-50); outline: none; }
+.dropzone b { font: 500 20px/1.3 var(--font-lux); color: var(--ink-900); }
+.dropzone > span:not(.btn) { max-width: 400px; font-size: 12.5px; line-height: 1.5; }
+.dropzone .btn { margin-top: 10px; pointer-events: none; }
+.dropzone .dz-busy { margin-top: 8px; color: var(--brand-ink); }
 .dropzone.busy { cursor: progress; }
-.card[data-drop] { transition: border-color .15s, box-shadow .15s; }
-.card[data-drop].over { border-color: var(--brand-400); box-shadow: 0 0 0 4px var(--focus-ring); }
-.card[data-drop].over .dropzone { border: 2px dashed var(--brand-400); background: var(--brand-50); }
+.dropzone.slim { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; min-height: 0; padding: 16px 20px; text-align: left; }
+.dropzone.slim b { flex: 1 1 100%; font-size: 17px; }
+.dropzone.slim > span:not(.btn) { flex: 1 1 200px; max-width: none; }
+.dropzone.slim .btn { margin-top: 0; }
+.card[data-drop] { transition: border-color .15s; }
+.card[data-drop].over { border-color: var(--brand-700); }
+.card[data-drop].over .dropzone { --crop: var(--brand-700); background-color: var(--brand-50); }
 
-.utt-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--ok-bg); color: var(--ok); }
-.utt-ic.sm { width: 32px; height: 32px; border-radius: 10px; }
-.filebox { display: flex; align-items: center; gap: 12px; margin: 0 20px 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.filebox { margin: 0 20px 12px; padding: 0 0 12px; border-bottom: 1px dotted var(--line-strong); }
+.filebox::before { content: "File"; display: block; margin-bottom: 4px; font: 750 10px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--seal); }
 .fb-main { flex: 1; min-width: 0; }
 .fb-main b { display: block; font-size: 13.5px; font-weight: 650; color: var(--ink-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fb-main span { font-size: 12.3px; color: var(--ink-500); }
 .utt-note { margin: 0 20px 12px; }
 .utt-preview { padding-bottom: 14px; }
 
-.utt-block { padding: 0 20px 14px; }
+.utt-block { padding: 0 20px 14px; container-type: inline-size; }
 .utt-block + .utt-block { padding-top: 14px; padding-bottom: 10px; border-top: 1px solid var(--line); }
-.utt-block-title b { display: block; font-size: 13.5px; font-weight: 650; color: var(--ink-900); }
-.utt-block-title span { display: block; margin-top: 2px; font-size: 12.3px; line-height: 1.45; color: var(--ink-500); }
+.utt-block-title b { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-900); }
+.utt-block-title span { display: block; margin-top: 2px; font-size: 12.3px; line-height: 1.5; color: var(--ink-500); }
 .copy-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .copy-opts .input { height: 34px; font-size: 12.5px; }
-.copy-btns { margin-top: 10px; }
-.report-list { list-style: none; margin: 0 20px 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.report-list li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
-.report-list li.add { padding: 0; border: 0; background: none; }
-.verdict .btn { margin-left: auto; flex: none; }
-.utt-rules { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 18px; }
+
+/* ---- the search sheet: the account numbers in groups, each on its own line ---- */
+/* A group is marked with a highlighter: yellow once it is copied and waits for its Insight report, green with a tick
+   once the report is in. A group whose report brought back only some of its accounts is green as far as it is answered. */
+.batch-tally { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 14px; font: 700 10.5px/1.4 var(--font); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-500); }
+.batch-tally b { font-weight: 800; color: var(--ink-900); }
+.batch-tally .spacer { flex: 1; }
+.batch-tally .linkish { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.batches { list-style: none; margin: 10px 0 0; padding: 0; border-top: 3px double var(--line-strong); }
+.batches.long, .report-list.long { position: relative; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; border-bottom: 1px solid var(--line-strong); }
+.batches.long { max-height: 418px; }
+.batch {
+  position: relative; isolation: isolate;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 20px; grid-template-areas: "n l b m" "n s s m"; align-items: center; gap: 1px 12px;
+  padding: 11px 10px 11px 8px; border-bottom: 1px dotted var(--line-strong);
+}
+.batch::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 4px; bottom: 4px; border-radius: 3px 12px 4px 10px / 10px 4px 12px 3px; }      /* the stroke of the highlighter */
+.batch.wait::before { background: var(--hl-wait); }
+.batch.done::before { background: var(--hl-done); }
+.batch.part::before { background: linear-gradient(90deg, var(--hl-done) 0, var(--hl-done) var(--pct), var(--hl-wait) var(--pct), var(--hl-wait) 100%); }
+.batch .bn { grid-area: n; font: italic 500 20px/1 var(--font-lux); text-align: center; color: var(--seal); }
+.batch.wait .bn, .batch.done .bn, .batch.part .bn { color: var(--ink-800); }
+.batch .bl { grid-area: l; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
+.batch .bl b { font-size: 13.5px; font-weight: 700; color: var(--ink-900); }
+.batch .bl b i { font-style: normal; font-weight: 600; color: var(--ink-700); }
+.batch .bl > i { font-style: normal; font-size: 12px; color: var(--ink-600); }
+.batch .bs { grid-area: s; display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12.3px; line-height: 1.45; color: var(--ink-700); }
+.batch.idle .bs { color: var(--ink-500); }
+.batch .bs .linkish { color: var(--ink-900); font-size: 12px; }
+.batch .bb { grid-area: b; display: flex; justify-content: flex-end; }
+.batch .bm { grid-area: m; display: grid; place-items: center; width: 20px; height: 20px; color: var(--ok); }
+.batch .bm svg { width: 19px; height: 19px; stroke-width: 2.4; }
+.batch .bm::before { content: ""; display: block; width: 10px; height: 10px; }
+.batch.done .bm::before { display: none; }
+.batch.idle .bm::before { box-shadow: inset 0 0 0 1.2px var(--ink-300); }
+.batch.wait .bm::before { background: repeating-linear-gradient(135deg, var(--warn) 0 1.2px, transparent 1.2px 3.2px); box-shadow: inset 0 0 0 1.2px var(--warn); }
+.batch.part .bm::before { background: linear-gradient(90deg, var(--ok) 50%, transparent 50%); box-shadow: inset 0 0 0 1.2px var(--ok); }
+@container (min-width: 720px) {
+  .batch { grid-template-columns: 30px minmax(170px, .8fr) minmax(0, 1.6fr) auto 20px; grid-template-areas: "n l s b m"; }
+}
+
+/* the reports that were uploaded, numbered like the enclosures of a letter */
+.report-list { list-style: none; counter-reset: rep; margin: 0 20px 12px; padding: 0; border-top: 1px solid var(--line); }
+.report-list li { counter-increment: rep; display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px dotted var(--line-strong); }
+.report-list li::before { content: counter(rep, upper-roman) "."; flex: none; min-width: 26px; font: italic 500 17px/1 var(--font-lux); color: var(--seal); }
+.report-list .fb-main span { display: block; line-height: 1.45; }
+/* many reports: the list scrolls inside the card and counts in plain numbers */
+.report-list.long { max-height: 316px; }
+.report-list.long li::before { content: counter(rep) "."; min-width: 30px; }
+.report-list.long li:last-child { border-bottom: 0; }
+/* what the check found, as plain facts on one line */
+.utt-rules { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 0; padding: 0 20px 18px; }
+.utt-rules .fact { padding: 0 14px; border-left: 1px solid var(--line-strong); font: 700 10.5px/1.4 var(--font); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-600); }
+.utt-rules .fact:first-child { padding-left: 0; border-left: 0; }
+.utt-rules .fact b { font-weight: 800; color: var(--ink-900); }
 .utt-rules .spacer { flex: 1; }
+.absent-list { border-bottom: 1px solid var(--line); }
+.absent-list .tbl td { padding-top: 8px; padding-bottom: 8px; }
+.absent-list .tbl th:first-child, .absent-list .tbl td:first-child { padding-left: 0; }
+.absent-list .tbl th:last-child, .absent-list .tbl td:last-child { padding-right: 0; }
+.absent-more { margin: -6px 0 0; font-size: 12.3px; color: var(--ink-500); }
 
 /* ------------------------------------------------------------------ */
 /* Dashboard                                                          */
 /* ------------------------------------------------------------------ */
 .kpi.kpi-drop .value { color: var(--err); }
-.kpi.kpi-drop .kic { background: var(--err-bg); color: var(--err); }
+.dash-note { margin: 0 0 16px; }
 .tbl.dash th:first-child { width: 24%; }
-.tbl.dash td b { font-size: 14px; font-weight: 700; color: var(--ink-900); }
-.tbl.dash .amt { margin-top: 1px; font-size: 12px; color: var(--ink-500); }
+.tbl.dash td b { font: 500 21px/1.15 var(--font-lux); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-900); }
+.tbl.dash .pname { font-size: 13.5px; }
+.tbl.dash .amt { margin-top: 2px; font-size: 12px; color: var(--ink-500); }
 .tbl.dash td.drop b { color: var(--err); }
-.tbl.dash .wait { margin-top: 5px; }
+.tbl.dash .wait { margin-top: 6px; }
 .tbl.dash tfoot td b, .tbl.dash tfoot .amt { color: inherit; }
 .tbl.dash tfoot .amt { font-weight: 600; opacity: .8; }
-.dash-foot { display: flex; align-items: flex-start; gap: 8px; padding: 12px 20px 14px; font-size: 12.3px; line-height: 1.5; color: var(--ink-500); }
-.dash-foot svg { margin-top: 1px; }
+.dash-foot { padding: 12px 20px 14px; font-size: 12.3px; line-height: 1.5; color: var(--ink-500); }
 
 /* ------------------------------------------------------------------ */
 /* Review                                                             */
 /* ------------------------------------------------------------------ */
-.review-card { margin-top: 12px; overflow: hidden; }
+.review-card { margin-top: 0; overflow: hidden; border-top: 0; border-radius: 0 0 4px 4px; }
 .review-card .toolbar .seg { flex-wrap: wrap; }
 .review-card .toolbar .search { flex: 0 1 320px; margin-left: auto; }
 .seg button .cnt { margin-left: 4px; font-weight: 700; color: var(--ink-400); font-variant-numeric: tabular-nums; }
-.seg button.on .cnt { color: var(--brand-ink); }
+.seg button.on .cnt { color: var(--ink-900); }
 .tbl.review .bank { font-size: 12px; color: var(--ink-500); }
-.tbl.review th { white-space: normal; line-height: 1.3; vertical-align: bottom; }
+.tbl.review th { white-space: normal; line-height: 1.3; vertical-align: bottom; border-top-width: 1px; }
 .tbl.review th, .tbl.review td { padding-left: 9px; padding-right: 9px; }
 .tbl.review th:first-child, .tbl.review td:first-child { padding-left: 16px; }
 .tbl.review th:last-child, .tbl.review td:last-child { padding-right: 16px; }
-.tbl.review .psub { flex-wrap: wrap; }
+.tbl.review .psub { flex-wrap: wrap; gap: 6px 12px; }
 .tbl.review td.act { width: 1%; white-space: nowrap; }
 .tbl.review tr.has-why td { padding-bottom: 5px; border-bottom: 0; }
 .tbl.review tr.why td { padding-top: 0; padding-bottom: 11px; }
 .tbl.review tr.why:hover td { background: none; }
-.tbl.review tr.is-drop td:first-child { box-shadow: inset 3px 0 0 var(--err); }
-.why-text { display: flex; align-items: flex-start; gap: 8px; max-width: 1040px; font-size: 12.3px; line-height: 1.5; color: var(--ink-600); }
-.why-text svg { margin-top: 2px; color: var(--info); }
-.why.is-drop .why-text svg { color: var(--err); }
+/* the reason under a payment is a margin note: a double rule, in oxblood when the entry is dropped */
+.why-text { max-width: 1040px; padding-left: 11px; border-left: 3px double var(--line-strong); font-size: 12.3px; line-height: 1.5; color: var(--ink-600); }
+.why.is-drop .why-text { border-left-color: var(--err); color: var(--ink-700); }
 .more-row { display: flex; justify-content: center; gap: 8px; padding: 14px; }
 
 /* ------------------------------------------------------------------ */
@@ -1168,12 +1494,10 @@ details.log[open] summary .chev { transform: rotate(180deg); }
 /* ------------------------------------------------------------------ */
 .memo-setup { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; padding: 18px 20px; }
 .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 14px 16px; }
-.ref-grid .field label { text-transform: none; }
 .field .hint svg.i { width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; stroke-width: 2.6; }
 .field .hint.ok { color: var(--ok); font-weight: 600; }
 #utt-docs .docs { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
 #utt-docs .doc .memo-line .btn-row { flex-wrap: nowrap; }
-.doc .doc-ic.drop { background: var(--err-bg); color: var(--err); }
 .doc .blocked-note[hidden] { display: none; }
 
 /* a note typed by the desk when it keeps or drops an entry */
@@ -1181,11 +1505,12 @@ textarea.input { height: auto; min-height: 86px; padding: 10px 12px; line-height
 textarea.input.utt-copybox { width: 100%; min-height: 240px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; white-space: pre; }
 .utt-why { margin-top: 14px; }
 
-@media (max-width: 1180px) {
-  .steps.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @media (max-width: 760px) {
-  .steps.four, .copy-opts { grid-template-columns: minmax(0, 1fr); }
+  .steps.four { grid-template-columns: minmax(0, 1fr); margin: 0 -18px; padding: 0 18px; }
+  .steps.four .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .steps.four .step:first-child { border-top: 0; }
+  .steps.four .step.active::after { top: -1px; height: 2px; }
+  .copy-opts { grid-template-columns: minmax(0, 1fr); }
   .review-card .toolbar .search { flex: 1 1 100%; margin-left: 0; }
   #utt-docs .docs { grid-template-columns: minmax(0, 1fr); }
   #utt-docs .doc .memo-line { grid-template-columns: minmax(0, 1fr); }
@@ -1704,7 +2029,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  */
 (function (root) {
   'use strict';
-  const VERSION = '1.1';
+  const VERSION = '1.2';
 
   /* ================================================================ */
   /* Text                                                             */
@@ -2777,13 +3102,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
    *   settings  — rules, accounts and wording (defaultSettings() shape)
    *   decisions — manual choices by row key: { [key]: { action: 'pay' | 'drop', reason, by, at, saw } }
    *               (`saw` is the row's fingerprint when the desk decided; a decision to pay holds only while the check still says the same)
+   *   absent    — CRDB payments whose account the desk has confirmed is not in Insight, by row key: { [key]: { by, at } }
    * Every row gets a status: 'crdb' (pay to a CRDB account), 'other' (pay through another bank),
-   * 'dropped', or 'pending' (a CRDB payment waiting for the Insight report).
+   * 'dropped', or 'pending' (a CRDB payment whose account is in no uploaded Insight report yet).
+   *
+   * Reports add up. The desk may search Insight scheme by scheme, or a hundred accounts at a time, and upload each report
+   * as it comes: an account that no report has yet is waiting for its report, it is not dropped. It is dropped as "not found"
+   * only once the desk has confirmed that Insight does not have it.
+   *
+   * A payment to another bank gets no name check and is never dropped by the desk: its scheme's other-banks list carries
+   * what UTT sent. Only a row that cannot be paid as sent (no amount, no account, a payment listed twice) is held back.
    */
-  function build(batch, reports, settings, decisions) {
+  function build(batch, reports, settings, decisions, absent) {
     settings = settings || defaultSettings();
     reports = reports || [];
     decisions = decisions || {};
+    absent = absent && typeof absent === 'object' ? absent : {};
     const rules = Object.assign({}, DEFAULT_RULES, settings.rules || {});
     const threshold = thresholdOf(settings.threshold);
     const index = indexInsight(reports);
@@ -2885,14 +3219,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       } else {
         stats.needed++;
         let need = neededKeys.get(r.accKey);
-        if (!need) { need = { account: r.account, found: false, schemes: new Set() }; neededKeys.set(r.accKey, need); }
+        if (!need) { need = { account: r.account, found: false, absent: false, rows: 0, told: 0, schemes: new Set() }; neededKeys.set(r.accKey, need); }
         else if (copyForm(r.account).length > copyForm(need.account).length) need.account = r.account;   // the spelling that kept its leading zero
-        need.schemes.add(sch.id);
+        need.schemes.add(sch.id); need.rows++;
         const recs = index.get(r.accKey);
-        if (!insightLoaded) {
-          r.status = 'pending';
+        const told = (!recs || !recs.length) && Object.prototype.hasOwnProperty.call(absent, r.key) && absent[r.key] && typeof absent[r.key] === 'object' ? absent[r.key] : null;
+        if ((!recs || !recs.length) && !told) {
+          r.status = 'pending';              // in no report yet: it waits for its report
         } else if (!recs || !recs.length) {
-          r.status = 'dropped'; r.check = { kind: 'not-found' }; stats.notFound++;
+          need.told++;
+          r.status = 'dropped'; r.check = { kind: 'not-found', by: squash(told.by) }; stats.notFound++;
           r.reason = `Account ${r.account} was not found in the Insight report, so the name could not be checked.`;
           facts.push('not found');
         } else {
@@ -2957,7 +3293,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (dec && dec.action === 'pay' && r.status === 'dropped' && r.check && r.check.kind !== 'invalid' && dec.saw && dec.saw !== r.saw) {
         r.staleDecision = dec; stats.stale++;
         r.reason = `${r.reason} ${squash(dec.by) || 'The desk'} decided earlier to pay this entry, when the check gave a different reason; that decision is not applied.`;
-      } else if (dec && dec.action === 'drop' && (r.status === 'crdb' || r.status === 'other')) {
+      } else if (dec && dec.action === 'drop' && r.status === 'crdb') {      // only a CRDB payment can be dropped by hand
         r.decision = dec; r.autoStatus = r.status; r.status = 'dropped'; stats.removed++;
         r.reason = `Dropped by ${dec.by || 'the desk'}${dec.reason ? ': ' + squash(dec.reason) : '.'}`;
       } else if (dec && dec.action === 'pay' && r.status === 'dropped' && r.check && r.check.kind !== 'invalid') {
@@ -3020,11 +3356,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     const needed = [...neededKeys.values()];
+    // an account is "confirmed absent" when no report has it and the desk has said so for every payment to it
+    needed.forEach((n) => { n.absent = !n.found && n.told > 0 && n.told === n.rows; });
     const paid = totals.crdb.cents + totals.other.cents;
     return {
       batchKey: batch.key, insightLoaded, threshold, rules,
       rows, schemes: list, totals,
-      accounts: { needed: needed.length, found: needed.filter((n) => n.found).length, missing: needed.filter((n) => !n.found).map((n) => copyForm(n.account)), list: needed },
+      // found: in an uploaded report · absent: confirmed by the desk as not in Insight · missing: neither yet (still waiting for a report)
+      accounts: { needed: needed.length, found: needed.filter((n) => n.found).length, absent: needed.filter((n) => n.absent).length,
+        missing: needed.filter((n) => !n.found && !n.absent).map((n) => copyForm(n.account)), list: needed },
       stats, names,
       guessedSchemes: [...guessed.entries()].map(([desc, scheme]) => ({ desc, scheme })),
       fileRemarks, blankDesc,
@@ -3109,15 +3449,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     const a = result.accounts, st = result.stats, nm = result.names || {}, thr = result.threshold;
+    const gone = a.absent || 0, open = a.needed - a.found - gone;      // confirmed as not in Insight · still waiting for a report
     if (!a.needed) push('insight', 'pass', 'No CRDB account needs a name check');
-    else if (!result.insightLoaded) push('insight', 'info', `${plural(a.needed, 'CRDB account')} waiting for the Insight report`, 'Copy the account numbers, run them in Insight and upload the report.');
+    else if (!result.insightLoaded && !gone) push('insight', 'info', `${plural(a.needed, 'CRDB account')} waiting for the Insight report`, 'Copy the account numbers, run them in Insight and upload the report.');
     else {
-      const miss = a.needed - a.found;
-      push('insight', !miss ? 'pass' : 'warn', !miss ? (a.needed === 1 ? 'The 1 CRDB account is found in Insight' : `All ${fmtCount(a.needed)} CRDB accounts found in Insight`) : `${fmtCount(a.found)} of ${plural(a.needed, 'CRDB account')} found in Insight`,
-        !miss ? '' : `${plural(miss, 'account')} not in the report yet. Upload another report that has ${miss === 1 ? 'it' : 'them'}, or ${miss === 1 ? 'it stays' : 'they stay'} in the dropped list.`);
+      const settled = !open && !gone;
+      const bits = [];
+      if (open) bits.push(`${plural(open, 'account')} ${open === 1 ? 'is' : 'are'} in no uploaded report yet, so ${open === 1 ? 'its payment waits' : 'their payments wait'}. Upload the report that has ${open === 1 ? 'it' : 'them'}, or confirm that Insight does not have ${open === 1 ? 'it' : 'them'}.`);
+      if (gone) bits.push(`${plural(gone, 'account')} confirmed as not in Insight: ${gone === 1 ? 'it is' : 'they are'} in the dropped list.`);
+      push('insight', settled ? 'pass' : 'warn', settled ? (a.needed === 1 ? 'The 1 CRDB account is found in Insight' : `All ${fmtCount(a.needed)} CRDB accounts found in Insight`) : `${fmtCount(a.found)} of ${plural(a.needed, 'CRDB account')} found in Insight`, bits.join(' '));
       const stillOut = (nm.below || 0) + (nm.status || 0);
       const detail = nameCounts(result).join(' · ');
-      if (!st.found) push('names', 'info', 'No name has been checked yet', "None of this file's CRDB accounts is in the uploaded report.");
+      if (!st.found) push('names', 'info', 'No name has been checked yet', "None of this file's CRDB accounts is in an uploaded report.");
       else if (stillOut) push('names', 'warn', `${plural(stillOut, 'payment')} dropped by the Insight check`, detail);
       else if (nm.kept) push('names', 'info', `Nothing is dropped by the Insight check now: the desk kept the ${plural(nm.kept, 'payment')} it dropped`, detail);
       else push('names', 'pass', nm.cut ? `Every checked name passes: ${thr}% or more, or cut short in Insight` : `Every checked name meets ${thr}%`, detail);
@@ -3143,10 +3486,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return bits;
   }
 
-  /** The account numbers to look up in Insight: each CRDB account once, in file order, as letters and digits only. opts: { schemeId, missingOnly } */
+  /**
+   * The account numbers to look up in Insight: each CRDB account once, in file order, as letters and digits only.
+   * opts: { schemeId, missingOnly } — missingOnly leaves out the accounts a report has and those confirmed as not in Insight.
+   */
   function accountsToCopy(result, opts) {
     opts = opts || {};
-    return result.accounts.list.filter((n) => (!opts.schemeId || n.schemes.has(opts.schemeId)) && (!opts.missingOnly || !n.found)).map((n) => copyForm(n.account));
+    return result.accounts.list.filter((n) => (!opts.schemeId || n.schemes.has(opts.schemeId)) && (!opts.missingOnly || (!n.found && !n.absent))).map((n) => copyForm(n.account));
   }
 
   /* ================================================================ */
@@ -3181,7 +3527,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         let debit;
         if (kind === 'crdb') {
           debit = { account: s.repurchase.account, name: s.repurchase.name };
-          if (s.pending.count) blockers.push(`Upload the Insight report: ${plural(s.pending.count, 'CRDB payment')} of ${s.name} ${s.pending.count === 1 ? 'has' : 'have'} not been checked yet.`);
+          if (s.pending.count && !result.insightLoaded) blockers.push(`Upload the Insight report: ${plural(s.pending.count, 'CRDB payment')} of ${s.name} ${s.pending.count === 1 ? 'has' : 'have'} not been checked yet.`);
+          else if (s.pending.count) blockers.push(`${plural(s.pending.count, 'CRDB payment')} of ${s.name} ${s.pending.count === 1 ? 'is' : 'are'} not checked yet: no uploaded Insight report has ${s.pending.count === 1 ? 'its account' : 'their accounts'}. Upload that report, or confirm on the Insight card that Insight does not have ${s.pending.count === 1 ? 'the account' : 'them'}.`);
           if (!debit.account) blockers.push(`The repurchase account of ${s.name} is not set. The master admin sets it under Rules & Settings.`);
         } else {
           const ob = settings.otherBanks || {};
@@ -3285,7 +3632,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       memoDate: (dateFromIso((meta || {}).memoDate) || today()).dmy,
       schemes: result.schemes.map((s) => Object.assign(shown(s), { ref: refOf(s), all: part(s.all), crdb: part(s.crdb), other: part(s.other), dropped: part(s.dropped) })),
       totals: { all: part(result.totals.all), crdb: part(result.totals.crdb), other: part(result.totals.other), dropped: part(result.totals.dropped) },
-      checked: result.insightLoaded, threshold: result.threshold,
+      // checked = no CRDB payment was still waiting for its Insight report: each was checked, confirmed as not in Insight, or needed no check
+      checked: !result.totals.pending.count, threshold: result.threshold,
     };
   }
 
@@ -3340,7 +3688,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  */
 (function (root) {
   'use strict';
-  const VERSION = '1.1';
+  const VERSION = '1.2';
   const OFFICE = 'CRDB Bank PLC - Capital Markets Unit';
   const REPORT = 'UTT repurchase payments: entries dropped';
 
@@ -4305,13 +4653,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 /*!
  * CRDB Bank PLC · UTT Payment Portal — Payment Desk
  *
- * The working page: upload the UTT payment file, copy the account numbers for Insight, upload the Insight
- * report, read the dashboard, review what is dropped and why, sign off and download the documents.
+ * The working page: upload the UTT payment file, copy the account numbers for Insight (all at once, scheme by
+ * scheme, or so many at a time), upload the Insight reports as they come, read the dashboard, review what is
+ * dropped and why, sign off and download the documents.
  *
- * The payment file and the Insight report are read in this browser only. They are held in memory while
+ * The payment file and the Insight reports are read in this browser only. They are held in memory while
  * someone is signed in and are never stored or sent anywhere: signing out empties the desk. Only the letter
- * references, the memo date and the desk's own keep / drop decisions are remembered (by payment reference),
- * and only for as long as this tab stays open, so that a reload or signing in again does not lose them.
+ * references, the memo date, the desk's own decisions (keep, drop, "not in Insight": each by payment reference)
+ * and which groups of accounts were copied are remembered, and only for as long as this tab stays open, so that
+ * a reload or signing in again does not lose them. No account number, name or amount is written anywhere.
  */
 window.UTTDeskFactory = function (ctx) {
   'use strict';
@@ -4321,19 +4671,26 @@ window.UTTDeskFactory = function (ctx) {
   const MAX_BYTES = 30 * 1024 * 1024;
   const FILE_CHECKS = new Set(['read', 'subtotals', 'control', 'sheets', 'refs', 'complete', 'reading', 'schemes', 'scheme-blank', 'scheme-names', 'dates', 'repeat']);
   const INSIGHT_CHECKS = new Set(['status', 'clash', 'report', 'stale']);   // what the Insight card says beyond its own headline
-  const statusIcon = { pass: 'check', warn: 'alert', fail: 'x', info: 'info', idle: 'check' };
+  const statusIcon = { pass: 'check', warn: 'alert', fail: 'x', info: 'info', idle: 'dash' };
+  const SIZES = [100, 250, 500, 1000];          // how many account numbers go to Insight at a time
+  const SEPARATORS = ['line', 'comma', 'space'];
 
+  const savedCopy = store.get('copy', null) || {};
   const D = {
     batch: null,                                // the payment file as read
     reports: [],                                // Insight reports, in the order they were uploaded
     decisions: {},                              // the desk's own choices, by payment key
+    absent: {},                                 // CRDB payments whose account the desk confirmed is not in Insight, by payment key
+    marks: {},                                  // the groups of account numbers that were copied: group id → when
     result: null,                               // the engine's answer
     memos: [],
     meta: { memoDate: E.today().iso, refs: {} },
     busy: { utt: false, insight: false },
     error: { utt: '', insight: '' },
     show: { scheme: 'all', status: 'auto', q: '', limit: PAGE },
-    copy: Object.assign({ scheme: 'all', separator: 'line', chunk: 0 }, store.get('copy', null) || {}),
+    // how the account numbers are laid out for the search in Insight: the whole file or scheme by scheme, so many at a time
+    copy: { mode: savedCopy.mode === 'scheme' ? 'scheme' : 'file', chunk: SIZES.indexOf(+savedCopy.chunk) >= 0 ? +savedCopy.chunk : 0,
+      separator: SEPARATORS.indexOf(savedCopy.separator) >= 0 ? savedCopy.separator : 'line' },
     downloaded: new Set(),                      // final documents downloaded for this file
     docSig: '',
     sig: '',                                    // what the engine decided, in one word (see recalc)
@@ -4341,7 +4698,6 @@ window.UTTDeskFactory = function (ctx) {
     prior: {},                                  // what History said about such a file before this sitting touched it
     failed: null,
   };
-  D.copy.scheme = 'all';
 
   /* ================================================================ */
   /* Small helpers                                                    */
@@ -4358,8 +4714,13 @@ window.UTTDeskFactory = function (ctx) {
   const longDate = () => new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const cardHead = (ic, title, sub, right, tone) =>
     `<div class="card-head"><div class="card-title-ic"><div class="ic-badge ${tone || ''}">${icon(ic)}</div><div><h3>${title}</h3><p>${sub}</p></div></div>${right || ''}</div>`;
+  /** A ruling: what the portal found, in one line, with what can be done about it. */
   const verdict = (kind, ic, title, text, extra) =>
-    `<div class="verdict ${kind}"><div class="vi">${icon(ic)}</div><div><b>${title}</b><span>${text}</span></div>${extra || ''}</div>`;
+    `<div class="verdict ${kind}"><div class="vi">${icon(ic)}</div><div class="vt"><b>${title}</b><span>${text}</span></div>${extra ? `<div class="vx">${extra}</div>` : ''}</div>`;
+  /** A status mark: a small sign and a word, in the colour of its ink. */
+  const mark = (tone, text, title) => `<span class="chip ${tone}"${title ? ` title="${esc(title)}"` : ''}>${text}</span>`;
+  /** A margin note. `kind` is '' (a note), 'amber' (something for the desk to look at) or 'red' (it cannot go on). */
+  const noteHtml = (kind, text, cls) => `<div class="note ${kind} ${cls || ''}"><span>${text}</span></div>`;
   function checksHtml(list) {
     return `<div class="checks">${list.map((c) => `
       <div class="check ${c.status}"><span class="ci">${icon(statusIcon[c.status] || 'info')}</span><div>
@@ -4368,14 +4729,17 @@ window.UTTDeskFactory = function (ctx) {
       </div></div>`).join('')}</div>`;
   }
 
-  /* ---- what is remembered while this tab stays open: references, the memo date and the desk's decisions ---- */
-  // Kept in the tab's own session store: a reload or signing in again finds them, closing the tab ends them.
+  /* ---- what is remembered while this tab stays open ---- */
+  // The references, the memo date, the desk's decisions and which groups of accounts were copied. They are kept in the
+  // tab's own session store: a reload or signing in again finds them, closing the tab ends them. A payment is named by
+  // its reference and a group by its place in the list: no account number, name or amount is written here.
   const MEMORY = 'crdb-utt-portal/v1/desk';
   const remembered = () => { try { return JSON.parse(sessionStorage.getItem(MEMORY) || '{}') || {}; } catch (e) { return {}; } };
+  const plain = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
   function remember() {
     if (!D.batch) return;
     const all = remembered();
-    all[D.batch.key] = { refs: D.meta.refs, memoDate: D.meta.memoDate, day: E.today().iso, decisions: D.decisions, at: Date.now() };
+    all[D.batch.key] = { refs: D.meta.refs, memoDate: D.meta.memoDate, day: E.today().iso, decisions: D.decisions, absent: D.absent, marks: D.marks, at: Date.now() };
     Object.keys(all).sort((a, b) => (all[b].at || 0) - (all[a].at || 0)).slice(12).forEach((k) => delete all[k]);
     try { sessionStorage.setItem(MEMORY, JSON.stringify(all)); } catch (e) { /* then nothing is remembered */ }
   }
@@ -4389,7 +4753,14 @@ window.UTTDeskFactory = function (ctx) {
     D.failed = null; D.sig = '';
     if (!D.batch) { D.result = null; D.memos = []; return; }
     try {
-      D.result = E.build(D.batch, D.reports, state.settings, D.decisions);
+      D.result = E.build(D.batch, D.reports, state.settings, D.decisions, D.absent);
+      // What no longer applies is forgotten: a "not in Insight" once a report has the account after all, and a drop
+      // by hand on a payment to another bank (those are never dropped: their list carries what UTT sent).
+      const byKey = new Map(D.result.rows.map((x) => [x.key, x]));
+      let pruned = false;
+      Object.keys(D.absent).forEach((k) => { const x = byKey.get(k); if (!x || !x.check || x.check.kind !== 'not-found') { delete D.absent[k]; pruned = true; } });
+      Object.keys(D.decisions).forEach((k) => { const x = byKey.get(k), d = D.decisions[k]; if (x && d && d.action === 'drop' && x.status === 'other') { delete D.decisions[k]; pruned = true; } });
+      if (pruned) rememberSoon();
       D.memos = E.memos(D.result, state.settings, D.meta);
       // every payment's verdict and the desk's decisions in one word: when it changes, a document downloaded earlier is out of date
       D.sig = E.hash32(D.result.rows.map((x) => `${x.saw}${x.payAccount || ''}${x.decision ? x.decision.action + x.decision.reason + x.decision.by : ''}`).join(','));
@@ -4425,14 +4796,16 @@ window.UTTDeskFactory = function (ctx) {
     D.batch = batch; D.owner = state.user ? state.user.id : null;
     if (!same) {
       D.reports = []; D.error.insight = '';
-      if (hadReports) setTimeout(() => toast('Insight reports cleared', 'This is a different payment file. Upload the Insight report for it.', 'warn', 7000), 300);
+      if (hadReports) setTimeout(() => toast('Insight reports cleared', 'This is a different payment file. Upload the Insight reports for it.', 'warn', 7000), 300);
       const saved = remembered()[batch.key] || null;
-      D.decisions = (saved && saved.decisions) || {};
+      D.decisions = plain(saved && saved.decisions);
+      D.absent = plain(saved && saved.absent);
+      D.marks = plain(saved && saved.marks);
       D.meta = { memoDate: saved && saved.day === E.today().iso && saved.memoDate ? saved.memoDate : E.today().iso, refs: (saved && saved.refs) || {} };
       D.downloaded = new Set(); D.docSig = '';
       D.show = { scheme: 'all', status: 'auto', q: '', limit: PAGE };
-      D.copy.scheme = 'all';
-      if (saved && Object.keys(D.decisions).length) setTimeout(() => toast('Earlier decisions restored', `${plural(Object.keys(D.decisions).length, 'keep or drop decision')} made on this file before.`, 'ok', 6000), 600);
+      const kept = Object.keys(D.decisions).length + Object.keys(D.absent).length;
+      if (saved && kept) setTimeout(() => toast('Earlier decisions restored', `${plural(kept, 'decision')} made on this file before.`, 'ok', 6000), 600);
     }
     recalc();
   }
@@ -4485,19 +4858,20 @@ window.UTTDeskFactory = function (ctx) {
       D.show.status = 'auto'; D.show.limit = PAGE;
       recalc();
       if (D.result) {
-        const a = D.result.accounts, t = D.result.totals;
-        toast(added === 1 ? 'Insight report read' : `${added} Insight reports read`, `${num(a.found)} of ${plural(a.needed, 'account')} found · ${plural(t.dropped.count, 'payment')} dropped.`, a.found === a.needed ? 'ok' : 'warn', 6000);
+        const a = D.result.accounts, t = D.result.totals, open = a.needed - a.found - a.absent;
+        toast(added === 1 ? 'Insight report read' : `${added} Insight reports read`,
+          `${num(a.found)} of ${plural(a.needed, 'account')} found · ${plural(t.dropped.count, 'payment')} dropped${open ? ` · ${num(open)} still waiting for a report` : ''}.`, open ? 'warn' : 'ok', 6000);
       }
     }
     render();
   }
 
   function clear() {
-    D.batch = null; D.owner = null; D.reports = []; D.decisions = {}; D.result = null; D.memos = []; D.failed = null;
+    D.batch = null; D.owner = null; D.reports = []; D.decisions = {}; D.absent = {}; D.marks = {}; D.result = null; D.memos = []; D.failed = null;
     D.meta = { memoDate: E.today().iso, refs: {} };
     D.error = { utt: '', insight: '' }; D.busy = { utt: false, insight: false };
     D.show = { scheme: 'all', status: 'auto', q: '', limit: PAGE };
-    D.downloaded = new Set(); D.docSig = ''; D.copy.scheme = 'all';
+    D.downloaded = new Set(); D.docSig = '';
   }
   /** Signing out: the desk is emptied, and a file uploaded after the next sign-in is compared with the whole History again. */
   function reset() { clear(); D.sessionKeys = new Set(); D.prior = {}; D.gapTold = ''; render(); }
@@ -4512,11 +4886,10 @@ window.UTTDeskFactory = function (ctx) {
     if (state.user) D.lastUser = state.user.id;
     view().innerHTML = `
       <section class="hero">
-        ${ctx.goldLines ? ctx.goldLines('heroGold', 'hero-lines', 'none') : ''}
         <div class="hero-copy">
-          <div class="hero-eyebrow"><i></i>${esc(greeting())} · ${esc(longDate())}</div>
+          <div class="hero-eyebrow">${esc(greeting())} · ${esc(longDate())}</div>
           <h2>Upload the UTT file. <em>The portal does the rest.</em></h2>
-          <p>Each scheme is split into CRDB-to-CRDB and other-bank payments. Every CRDB payee name is checked against Insight at <span id="utt-thr">95</span>%; anything below is dropped, with the reason written out.</p>
+          <p>Each scheme is split into CRDB-to-CRDB and other-bank payments. Every CRDB payee name is checked against Insight at <span id="utt-thr">95</span>%; anything below is dropped, with the reason written out. Payments to other banks get no name check: each scheme's list carries them as UTT sent them.</p>
         </div>
         <ol class="steps four" id="utt-steps"></ol>
       </section>
@@ -4551,13 +4924,13 @@ window.UTTDeskFactory = function (ctx) {
     window.addEventListener('drop', (e) => { if (hasFiles(e)) e.preventDefault(); });
   }
 
-  const dropzone = (kind, title, sub, busy) => `
-    <div class="dropzone ${busy ? 'busy' : ''}" data-action="utt-choose" data-kind="${kind}" role="button" tabindex="0">
-      <div class="glyph">${icon(busy ? 'refresh' : 'upload', busy ? 'spin' : '')}</div>
+  /** The place a file is dropped: a tray marked at its four corners. `slim` is the low one shown once a report is in. */
+  const dropzone = (kind, title, sub, busy, slim) => `
+    <div class="dropzone ${busy ? 'busy' : ''} ${slim ? 'slim' : ''}" data-action="utt-choose" data-kind="${kind}" role="button" tabindex="0">
       <b>${busy ? 'Reading the file…' : title}</b><span>${busy ? 'This takes a second or two.' : sub}</span>
-      ${busy ? '' : `<span class="btn sm">${icon('file', 'sm')}Choose file</span>`}
+      ${busy ? `<span class="dz-busy">${icon('refresh', 'spin')}</span>` : `<span class="btn sm">${icon('file', 'sm')}Choose ${kind === 'insight' ? 'files' : 'file'}</span>`}
     </div>`;
-  const errorNote = (text) => (text ? `<div class="note amber utt-note">${icon('alert', 'sm')}<span>${esc(text)}</span></div>` : '');
+  const errorNote = (text) => (text ? noteHtml('amber', esc(text), 'utt-note') : '');
 
   /* ================================================================ */
   /* Steps                                                            */
@@ -4567,19 +4940,21 @@ window.UTTDeskFactory = function (ctx) {
     if (thr) thr.textContent = String(E.thresholdOf(state.settings.threshold));
     const has = !!r;
     const a = has ? r.accounts : null;
-    const checked = has && (r.insightLoaded || !a.needed);
-    const complete = checked && a.found === a.needed;
+    const open = has ? a.needed - a.found - a.absent : 0;       // accounts no report has yet and the desk has not answered
+    const begun = has && (r.insightLoaded || a.absent > 0);
+    const checked = has && !open;                               // every CRDB account is answered, or none needs a check
     const ready = has && D.memos.length > 0 && D.memos.every((m) => m.ready) && signers().ok;
     const done = has && D.downloaded.size > 0;
     const steps = [
-      { n: 1, t: 'Payment file', s: has ? `${plural(r.totals.all.count, 'payment')} · ${plural(r.schemes.length, 'scheme')}` : 'Waiting for the file', cls: has ? 'done' : 'active' },
-      { n: 2, t: 'Insight report', s: !has ? 'Name check' : !a.needed ? 'No name check needed' : !r.insightLoaded ? `${plural(a.needed, 'account')} to check` : `${num(a.found)} of ${num(a.needed)} found`,
-        cls: !has ? '' : complete ? 'done' : checked ? 'active blocked' : 'active' },
-      { n: 3, t: 'Review', s: !has ? 'Dropped entries' : !checked ? 'After the Insight report' : r.totals.dropped.count ? `${plural(r.totals.dropped.count, 'entry', 'entries')} dropped` : 'Nothing dropped',
-        cls: !checked ? '' : ready || done ? 'done' : complete ? 'active' : '' },
-      { n: 4, t: 'Download', s: done ? `${plural(D.downloaded.size, 'document')} downloaded` : 'Memos and report', cls: done ? 'done' : ready ? 'active' : '' },
+      { t: 'Payment file', s: has ? `${plural(r.totals.all.count, 'payment')} · ${plural(r.schemes.length, 'scheme')}` : 'Waiting for the file', cls: has ? 'done' : 'active' },
+      { t: 'Insight report', s: !has ? 'Name check' : !a.needed ? 'No name check needed' : !begun ? `${plural(a.needed, 'account')} to check`
+        : open ? `${num(a.found)} of ${num(a.needed)} found · ${num(open)} waiting` : a.absent ? `${num(a.found)} found · ${num(a.absent)} not in Insight` : `All ${num(a.needed)} found`,
+        cls: !has ? '' : checked ? 'done' : begun ? 'active blocked' : 'active' },
+      { t: 'Review', s: !has ? 'Dropped entries' : !checked ? 'After the Insight reports' : r.totals.dropped.count ? `${plural(r.totals.dropped.count, 'entry', 'entries')} dropped` : 'Nothing dropped',
+        cls: !checked ? '' : ready || done ? 'done' : 'active' },
+      { t: 'Download', s: done ? `${plural(D.downloaded.size, 'document')} downloaded` : 'Memos and report', cls: done ? 'done' : ready ? 'active' : '' },
     ];
-    $('#utt-steps').innerHTML = steps.map((s) => `<li class="step ${s.cls}"><span class="n">${s.cls === 'done' ? icon('check') : s.n}</span><span><div class="t">${s.t}</div><div class="s">${esc(s.s)}</div></span></li>`).join('');
+    $('#utt-steps').innerHTML = steps.map((s, i) => `<li class="step ${s.cls}"><span class="n">${s.cls === 'done' ? icon('check') : '0' + (i + 1)}</span><span><div class="t">${s.t}</div><div class="s">${esc(s.s)}</div></span></li>`).join('');
   }
 
   /* ================================================================ */
@@ -4588,20 +4963,20 @@ window.UTTDeskFactory = function (ctx) {
   function renderFileCard() {
     const box = $('#utt-file-card'); if (!box) return;
     const b = D.batch, r = D.result;
+    const sub = 'The Excel file UTT sends with the repurchase payments.';
     if (!b) {
-      box.innerHTML = cardHead('upload', 'UTT payment file', 'The Excel file UTT sends with the repurchase payments.') +
+      box.innerHTML = cardHead('upload', 'UTT payment file', sub) +
         dropzone('utt', 'Drop the payment file here', 'The workbook named like NON_EFT_17122026.xlsx. It is read on this computer only.', D.busy.utt) + errorNote(D.error.utt) +
         `<div class="checks utt-preview">${['Every scheme and payment is read', "Each table is added up against UTT's own subtotal", 'The two sheets of the file are compared', 'Repeated payment references are caught', 'A file processed before is flagged']
-          .map((t) => `<div class="check idle"><span class="ci">${icon('check')}</span><div><div class="ct">${t}</div></div></div>`).join('')}</div>`;
+          .map((t) => `<div class="check idle"><span class="ci">${icon('dash')}</span><div><div class="ct">${t}</div></div></div>`).join('')}</div>`;
       return;
     }
     const right = `<div class="btn-row"><button class="btn sm" data-action="utt-choose" data-kind="utt" ${D.busy.utt ? 'disabled' : ''}>${icon(D.busy.utt ? 'refresh' : 'upload', 'sm' + (D.busy.utt ? ' spin' : ''))}Replace</button></div>`;
-    let body = `<div class="filebox"><div class="utt-ic">${icon('sheet', 'lg')}</div>
-        <div class="fb-main"><b title="${esc(b.fileName)}">${esc(b.fileName || 'Payment file')}</b>
+    let body = `<div class="filebox"><div class="fb-main"><b title="${esc(b.fileName)}">${esc(b.fileName || 'Payment file')}</b>
           <span>Sheet ${esc(b.sheetName)}${b.presentationDate ? ' · presentation date ' + esc(b.presentationDate.dmy) : ''}</span></div></div>` + errorNote(D.error.utt);
     if (D.failed || !r) {
       body += verdict('fail', 'xCircle', 'The portal could not work this file out', esc((D.failed && D.failed.message) || 'Something unexpected happened.'));
-      box.innerHTML = cardHead('upload', 'UTT payment file', 'The Excel file UTT sends with the repurchase payments.', right) + body;
+      box.innerHTML = cardHead('upload', 'UTT payment file', sub, right) + body;
       return;
     }
     const list = E.checks(b, r, historyForChecks()).filter((c) => FILE_CHECKS.has(c.id));
@@ -4612,57 +4987,133 @@ window.UTTDeskFactory = function (ctx) {
       : warns.length ? verdict('warn', 'alert', `${plural(warns.length, 'point')} to look at in this file`, esc(sum))
         : verdict('ok', 'check', 'The file adds up', esc(sum));
     body += checksHtml(list.filter((c) => c.id !== 'read'));
-    box.innerHTML = cardHead('upload', 'UTT payment file', 'The Excel file UTT sends with the repurchase payments.', right) + body;
+    box.innerHTML = cardHead('upload', 'UTT payment file', sub, right) + body;
   }
 
   /* ================================================================ */
   /* Card 2 · the Insight report                                      */
   /* ================================================================ */
   const SEP = { line: '\n', comma: ', ', space: ' ' };
-  function copyParts() {
-    const list = E.accountsToCopy(D.result, { schemeId: D.copy.scheme === 'all' ? '' : D.copy.scheme });
-    const size = Number(D.copy.chunk) > 0 ? Number(D.copy.chunk) : list.length || 1;
-    const parts = [];
-    for (let i = 0; i < list.length; i += size) parts.push({ from: i, to: Math.min(i + size, list.length) });
-    return { list, parts };
+  const keyOf = (n) => E.accKey(n.account);
+  const isOpen = (n) => !n.found && !n.absent;                  // no report has it yet and the desk has not answered for it
+  const clock = (ts) => new Date(ts).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+  /**
+   * The account numbers laid out for the search in Insight: the whole file or scheme by scheme, all at once or so many
+   * at a time. Every group knows how far it has come:
+   *   idle — not copied yet                       wait — copied, its report has not been uploaded (shown in yellow)
+   *   part — a report has some of its accounts    done — every account is found or answered (green, with a tick)
+   * The reports are matched by account number, so it does not matter which group a report was pulled for, nor in what
+   * order the reports arrive. A group's id says only where it sits in the layout: it holds no account number.
+   */
+  function groups() {
+    const r = D.result; if (!r) return [];
+    const size = D.copy.chunk > 0 ? D.copy.chunk : Infinity, out = [];
+    const cut = (scope, name, list) => {
+      for (let i = 0; i < list.length; i += size) {
+        const part = list.slice(i, i + size);
+        const found = part.filter((n) => n.found).length, gone = part.filter((n) => n.absent).length, open = part.length - found - gone;
+        const id = `${D.copy.mode}:${D.copy.chunk}:${scope}:${i}`, copied = +D.marks[id] || 0;
+        out.push({ id, name, from: i, to: i + part.length, of: list.length, list: part, found, gone, open, copied,
+          state: !open ? 'done' : found + gone ? 'part' : copied ? 'wait' : 'idle' });
+      }
+    };
+    if (D.copy.mode === 'scheme') r.schemes.forEach((s) => cut(s.id, s.name, r.accounts.list.filter((n) => n.schemes.has(s.id))));
+    else cut('*', '', r.accounts.list);
+    return out;
+  }
+  /** The accounts still open in groups whose report has come back: Insight was asked for them and did not return them. */
+  function leftBehind(gs) {
+    const seen = new Set();
+    return gs.filter((g) => g.state === 'part').flatMap((g) => g.list.filter(isOpen)).filter((n) => !seen.has(keyOf(n)) && seen.add(keyOf(n)));
   }
 
-  function copyToolsHtml(r) {
-    const a = r.accounts, { list, parts } = copyParts();
-    const schemeOpts = [`<option value="all" ${D.copy.scheme === 'all' ? 'selected' : ''}>All schemes (${num(a.needed)})</option>`]
-      .concat(r.schemes.map((s) => ({ s, n: a.list.filter((x) => x.schemes.has(s.id)).length })).filter((x) => x.n)
-        .map(({ s, n }) => `<option value="${esc(s.id)}" ${D.copy.scheme === s.id ? 'selected' : ''}>${esc(s.name)} (${num(n)})</option>`)).join('');
+  function groupLine(g, i, many, next) {
+    const n = g.list.length, id = esc(g.id);
+    const range = g.of > n ? `${num(g.from + 1)} to ${num(g.to)}` : '';
+    const label = D.copy.mode === 'scheme' ? `${esc(g.name)}${range ? ` <i>${range}</i>` : ''}` : range || 'The whole file';
+    const link = (text) => `<button class="linkish" data-action="utt-absent" data-group="${id}">${text}</button>`;
+    const says = g.state === 'done' ? (g.gone ? `${num(g.found)} found · ${num(g.gone)} confirmed as not in Insight` : n === 1 ? 'Found in its report' : `All ${num(n)} found in the reports`)
+      : g.state === 'part' ? `${num(g.found + g.gone)} of ${num(n)} answered · ${num(g.open)} in no report yet ${link('Not in Insight…')}`
+        : g.state === 'wait' ? `Awaiting its Insight report · copied at ${clock(g.copied)} ${link('Nothing came back?')}` : 'Not copied yet';
+    const btn = g.state === 'done' ? ''
+      : g.state === 'part' ? `<button class="btn sm" data-action="utt-copy" data-group="${id}" data-open="1">${icon('copy', 'sm')}Copy the ${num(g.open)}</button>`
+        : g.state === 'wait' ? `<button class="btn sm" data-action="utt-copy" data-group="${id}">${icon('copy', 'sm')}Copy again</button>`
+          : `<button class="btn sm ${next ? 'primary' : ''}" data-action="utt-copy" data-group="${id}">${icon('copy', 'sm')}${many ? 'Copy' : `Copy all ${plural(n, 'account number')}`}</button>`;
+    const word = { done: 'Report uploaded', part: 'Partly answered', wait: 'Awaiting its report', idle: 'Not copied yet' }[g.state];
+    return `<li class="batch ${g.state}" style="--pct:${Math.round(((g.found + g.gone) / n) * 100)}%" data-group="${id}">
+        <span class="bn">${String(i + 1).padStart(2, '0')}</span>
+        <span class="bl"><b>${label}</b><i>${plural(n, 'account')}</i></span>
+        <span class="bs">${says}</span>
+        <span class="bb">${btn}</span>
+        <span class="bm" title="${word}">${g.state === 'done' ? icon('check') : ''}</span></li>`;
+  }
+
+  function searchSheetHtml(r, gs) {
+    const a = r.accounts, many = gs.length > 1;
     const opt = (v, cur, label) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${label}</option>`;
-    const buttons = parts.length <= 1
-      ? `<button class="btn primary" data-action="utt-copy" data-from="0" data-to="${list.length}" ${list.length ? '' : 'disabled'}>${icon('copy', 'sm')}Copy ${list.length === a.needed ? 'all ' : ''}${plural(list.length, 'account number')}</button>`
-      : parts.map((p) => `<button class="btn ${p.from === 0 ? 'primary' : ''}" data-action="utt-copy" data-from="${p.from}" data-to="${p.to}">${icon('copy', 'sm')}${num(p.from + 1)} to ${num(p.to)}</button>`).join('');
+    const count = (s) => gs.filter((g) => g.state === s).length;
+    const next = gs.find((g) => g.state === 'idle');
+    const bits = [[count('wait'), 'awaiting'], [count('part'), 'partly answered'], [count('idle'), 'not copied yet']].filter((x) => x[0]).map((x) => `${num(x[0])} ${x[1]}`);
+    const tally = many ? `<div class="batch-tally"><span><b>${num(count('done'))} of ${num(gs.length)}</b> groups have their report</span>${bits.map((t) => `<span>${t}</span>`).join('')}
+        <span class="spacer"></span><button class="linkish" data-action="utt-copy-all">Copy all ${num(a.needed)} at once</button></div>` : '';
     return `<div class="utt-block">
-        <div class="utt-block-title"><b>Copy the account numbers</b><span>${plural(a.needed, 'CRDB account')} in this file. Paste them into Insight and download the Account Balance Report.</span></div>
+        <div class="utt-block-title"><b>Search the accounts in Insight</b><span>${plural(a.needed, 'CRDB account')} in this file. Copy a group, paste it into Insight, download the Account Balance Report and upload it below. A group turns yellow when it is copied and green, with a tick, when its report is in.</span></div>
         <div class="copy-opts">
-          <select class="input" data-utt="copy-scheme" aria-label="Which accounts to copy">${schemeOpts}</select>
-          <select class="input" data-utt="copy-chunk" aria-label="How many at a time">${opt(0, D.copy.chunk, 'All at once')}${[100, 250, 500, 1000].map((n) => opt(n, D.copy.chunk, `${num(n)} at a time`)).join('')}</select>
+          <select class="input" data-utt="copy-mode" aria-label="How the accounts are arranged">${opt('file', D.copy.mode, 'The whole file')}${opt('scheme', D.copy.mode, 'Scheme by scheme')}</select>
+          <select class="input" data-utt="copy-chunk" aria-label="How many at a time">${opt(0, D.copy.chunk, 'All at once')}${SIZES.map((n) => opt(n, D.copy.chunk, `${num(n)} at a time`)).join('')}</select>
           <select class="input" data-utt="copy-sep" aria-label="How they are separated">${opt('line', D.copy.separator, 'One per line')}${opt('comma', D.copy.separator, 'Separated by commas')}${opt('space', D.copy.separator, 'Separated by spaces')}</select>
         </div>
-        <div class="btn-row copy-btns">${buttons}</div>
+        ${tally}
+        <ol class="batches ${gs.length > 7 ? 'long' : ''}">${gs.map((g, i) => groupLine(g, i, many, !!next && next.id === g.id)).join('')}</ol>
       </div>`;
   }
 
-  /** One line about an uploaded report: how many accounts, and whether it can tell that an account is closed. */
+  /** What an uploaded report covers: which of this file's accounts it has, scheme by scheme. This is how a report pulled for one scheme is recognised. */
+  function coverageOf(rep) {
+    const r = D.result;
+    const keys = rep.keySet || (rep.keySet = new Set(rep.records.flatMap((x) => [E.accKey(x.account), E.accKey(x.alt)]).filter(Boolean)));
+    const has = (n) => keys.has(keyOf(n));
+    const mine = r.accounts.list.filter(has).length;
+    if (!mine) return "none of this file's accounts";
+    const per = r.schemes.map((s) => { const all = r.accounts.list.filter((n) => n.schemes.has(s.id)); return { name: s.name, all: all.length, hit: all.filter(has).length }; }).filter((x) => x.hit);
+    const say = (x) => (x.hit === x.all ? `all ${num(x.all)} ${x.name} accounts` : `${num(x.hit)} of the ${num(x.all)} ${x.name} accounts`);
+    if (mine === r.accounts.needed) return `all ${num(mine)} CRDB accounts of this file`;
+    if (per.length === 1) return say(per[0]);
+    return `${num(mine)} of this file's ${num(r.accounts.needed)} CRDB accounts, in ${plural(per.length, 'scheme')}`;
+  }
+  /** One line about an uploaded report: how many accounts, what it covers, and whether it can tell that an account is closed. */
   function reportLine(rep) {
     const blind = rep.records.filter((x) => x.known && !x.known.closed).length;
-    return `${plural(rep.count, 'account')}${!blind ? '' : blind === rep.count ? ' · names only: it has no CLOSED column' : ` · ${num(blind)} on a sheet with no CLOSED column`}`;
+    return `${plural(rep.count, 'account')} in the report · ${coverageOf(rep)}${!blind ? '' : blind === rep.count ? ' · names only: it has no CLOSED column' : ` · ${num(blind)} on a sheet with no CLOSED column`}`;
   }
 
+  /** The Insight card. With a real file there can be fifty groups and as many reports: those lists scroll inside the card, and they keep their place when the card is drawn again. */
+  let listOnScreen = '';        // which list of groups is on screen: the file, and how it is cut
   function renderInsightCard() {
     const box = $('#utt-insight-card'); if (!box) return;
+    const seen = (sel) => { const el = box.querySelector(sel); return el ? { top: el.scrollTop, n: el.children.length } : null; };
+    const groupsWas = seen('.batches.long'), reportsWas = seen('.report-list.long');
+    drawInsightCard(box);
+    const key = D.batch ? `${D.batch.key}|${D.copy.mode}|${D.copy.chunk}` : '';
+    const list = box.querySelector('.batches.long');
+    if (list) {
+      if (groupsWas && key === listOnScreen) list.scrollTop = groupsWas.top;
+      else { const open = list.querySelector('.batch:not(.done)'); if (open) list.scrollTop = Math.max(0, open.offsetTop - 6); }      // a fresh list opens at the first group that still needs something
+    }
+    listOnScreen = key;
+    const reps = box.querySelector('.report-list.long');
+    if (reps) reps.scrollTop = reportsWas && reportsWas.n >= reps.children.length ? reportsWas.top : reps.scrollHeight;      // a report just added shows at the end
+  }
+  function drawInsightCard(box) {
     const r = D.result;
     const sub = "Checks the name on every CRDB account against UTT's payee name.";
     const thr = E.thresholdOf(state.settings.threshold);
     if (!r) {
       box.innerHTML = cardHead('shield', 'Insight report', sub) + errorNote(D.error.insight) +
         verdict('idle', 'shield', 'Waiting for the payment file', 'Upload the UTT file first. The account numbers to look up come from it.') +
-        `<div class="checks utt-preview">${['One button copies every CRDB account number for Insight', 'Upload the Account Balance Report that Insight gives you', `Names that match ${thr}% or more are paid`, 'The rest are dropped, each with its reason']
-          .map((t) => `<div class="check idle"><span class="ci">${icon('check')}</span><div><div class="ct">${t}</div></div></div>`).join('')}</div>`;
+        `<div class="checks utt-preview">${['The CRDB account numbers are copied for Insight: all at once, scheme by scheme, or a hundred at a time', 'A group turns yellow when it is copied and green when its report is uploaded', `Names that match ${thr}% or more are paid`, 'The rest are dropped, each with its reason']
+          .map((t) => `<div class="check idle"><span class="ci">${icon('dash')}</span><div><div class="ct">${t}</div></div></div>`).join('')}</div>`;
       return;
     }
     const a = r.accounts, st = r.stats, nm = r.names;
@@ -4670,35 +5121,81 @@ window.UTTDeskFactory = function (ctx) {
       box.innerHTML = cardHead('shield', 'Insight report', sub) + verdict('ok', 'check', 'No name check is needed', 'This file has no payment to a CRDB customer account.');
       return;
     }
-    let html = cardHead('shield', 'Insight report', sub) + copyToolsHtml(r);
-    html += `<div class="utt-block"><div class="utt-block-title"><b>Upload the report</b><span>${r.insightLoaded ? 'More than one report can be added. They are read together.' : 'The Account Balance Report from Insight, as an Excel file.'}</span></div></div>`;
-    if (!r.insightLoaded) {
-      html += dropzone('insight', 'Drop the Insight report here', 'One file or several. They are read on this computer only.', D.busy.insight) + errorNote(D.error.insight);
-      box.innerHTML = html;
-      return;
-    }
-    html += `<ul class="report-list">${D.reports.map((rep, i) => `<li><div class="utt-ic sm">${icon('sheet')}</div>
+    const gs = groups(), some = D.reports.length > 0;
+    let html = cardHead('shield', 'Insight report', sub) + searchSheetHtml(r, gs);
+    html += `<div class="utt-block"><div class="utt-block-title"><b>Upload the reports</b><span>${some ? 'Add each report as Insight gives it to you. They are read together, and every report finds its own accounts by account number.'
+      : 'The Account Balance Report from Insight, as an Excel file. One report or several: every report finds its own accounts by account number.'}</span></div></div>`;
+    if (some) html += `<ul class="report-list${D.reports.length > 5 ? ' long' : ''}">${D.reports.map((rep, i) => `<li>
         <div class="fb-main"><b title="${esc(rep.fileName)}">${esc(rep.fileName || 'Insight report')}</b><span>${esc(reportLine(rep))}</span></div>
-        <button class="btn sm ghost icon" data-action="utt-remove-report" data-i="${i}" title="Remove this report" aria-label="Remove ${esc(rep.fileName)}">${icon('trash', 'sm')}</button></li>`).join('')}
-      <li class="add"><button class="btn sm" data-action="utt-choose" data-kind="insight" ${D.busy.insight ? 'disabled' : ''}>${icon(D.busy.insight ? 'refresh' : 'plus', 'sm' + (D.busy.insight ? ' spin' : ''))}Add another report</button></li></ul>` + errorNote(D.error.insight);
-    const missing = a.needed - a.found;
+        <button class="btn sm ghost icon" data-action="utt-remove-report" data-i="${i}" title="Remove this report" aria-label="Remove ${esc(rep.fileName)}">${icon('trash', 'sm')}</button></li>`).join('')}</ul>`;
+    html += dropzone('insight', some ? 'Drop the next Insight report here' : 'Drop the Insight report here', 'One file or several. They are read on this computer only.', D.busy.insight, some) + errorNote(D.error.insight);
+    const open = a.needed - a.found - a.absent;
+    if (!some && !a.absent) { box.innerHTML = html; return; }
     const all = E.checks(D.batch, r, historyForChecks());
     const nameCheck = all.find((c) => c.id === 'names');
     const nameDrops = nm.below + nm.status;        // dropped by the check as things stand now, after the desk's decisions
-    html += missing
-      ? verdict('warn', 'alert', `${num(a.found)} of ${num(a.needed)} accounts found`, `${plural(missing, 'account is', 'accounts are')} not in the report yet. ${missing === 1 ? 'Its payment stays' : 'Their payments stay'} dropped until a report has ${missing === 1 ? 'it' : 'them'}, unless you decide otherwise in the review.`,
-        `<button class="btn sm" data-action="utt-copy-missing">${icon('copy', 'sm')}Copy the ${num(missing)} missing</button>`)
-      : verdict('ok', 'check', a.needed === 1 ? 'The 1 CRDB account is found' : `All ${num(a.needed)} CRDB accounts found`, nameCheck ? `${esc(nameCheck.title)}.` : '');
+    if (open) {
+      const back = leftBehind(gs).length;
+      html += verdict('warn', 'alert', `${num(a.found)} of ${num(a.needed)} accounts found`,
+        `${plural(open, 'account is', 'accounts are')} in no uploaded report yet, so ${open === 1 ? 'its payment waits' : 'their payments wait'}: nothing is dropped for that. Upload the report that has ${open === 1 ? 'it' : 'them'}. If Insight does not have ${open === 1 ? 'it' : 'them'}, confirm that.`,
+        `<button class="btn sm" data-action="utt-copy-open">${icon('copy', 'sm')}Copy the ${num(open)}</button>${back ? `<button class="btn sm" data-action="utt-absent" data-group="returned">Not in Insight…</button>` : ''}`);
+    } else {
+      html += verdict('ok', 'check', a.absent ? 'Every CRDB account is answered' : a.needed === 1 ? 'The 1 CRDB account is found' : `All ${num(a.needed)} CRDB accounts found`,
+        `${a.absent ? `${num(a.found)} found in Insight · ${num(a.absent)} confirmed as not in Insight. ` : ''}${nameCheck ? `${esc(nameCheck.title)}.` : ''}`);
+    }
     html += `<div class="memory-stats">
         <div><b>${num(nm.exact)}</b><span>names match exactly</span></div>
         <div><b>${num(nm.close + nm.cut)}</b><span>pass within the rules</span></div>
         <div><b>${num(nameDrops)}</b><span>dropped by the check</span></div></div>
-      <div class="utt-rules"><span class="chip outline">Required match ${thr}%</span>${st.trusted ? `<span class="chip outline" title="Payments to UTT's own scheme accounts need no name check">${plural(st.trusted, 'payment')} to UTT's own accounts</span>` : ''}
-        ${st.kept + st.removed ? `<span class="chip violet">${plural(st.kept + st.removed, 'desk decision')}</span>` : ''}
+      <div class="utt-rules"><span class="fact">Required match <b>${thr}%</b></span>${st.trusted ? `<span class="fact" title="Payments to UTT's own scheme accounts need no name check">${plural(st.trusted, 'payment')} to UTT's own accounts</span>` : ''}
+        ${st.kept + st.removed ? `<span class="fact">${plural(st.kept + st.removed, 'desk decision')}</span>` : ''}
         ${ctx.isAdmin() ? `<span class="spacer"></span><button class="linkish" data-nav="settings">Change the rules</button>` : ''}</div>`;
     const more = all.filter((c) => INSIGHT_CHECKS.has(c.id));
     if (more.length) html += checksHtml(more);
     box.innerHTML = html;
+  }
+
+  /* ---- "Insight does not have it": the desk's answer for accounts that no report brought back ---- */
+  /** The payments an answer would cover. scope: a group's id, 'returned' (every group whose report came back), or 'row:<payment key>'. */
+  function absentTargets(scope) {
+    const r = D.result; if (!r) return [];
+    let accs;
+    if (String(scope).indexOf('row:') === 0) { const x = r.rows.find((y) => y.key === String(scope).slice(4)); accs = new Set(x ? [x.accKey] : []); }
+    else {
+      const gs = groups();
+      accs = new Set((scope === 'returned' ? gs.filter((g) => g.state === 'part') : gs.filter((g) => g.id === scope)).flatMap((g) => g.list.filter(isOpen).map(keyOf)));
+    }
+    return r.rows.filter((x) => x.status === 'pending' && accs.has(x.accKey));
+  }
+  function openAbsent(scope) {
+    const rows = absentTargets(scope); if (!rows.length) return;
+    const accounts = new Set(rows.map((x) => x.accKey)).size, one = accounts === 1;
+    const cents = rows.reduce((s, x) => s + (x.cents || 0n), 0n), shown = rows.slice(0, 8);
+    openModal({
+      title: 'Confirm: not in Insight',
+      sub: `${plural(accounts, 'account')} · ${plural(rows.length, 'payment')} · TZS ${fmt(cents)}`,
+      body: `${noteHtml('amber', `Confirm this only after you have searched ${one ? 'this account' : 'these accounts'} in Insight and the report came back without ${one ? 'it' : 'them'}. ${rows.length === 1 ? 'The payment goes' : 'The payments go'} to the dropped list, with the reason that the account was not found in Insight. You can take this back in the review.`)}
+        <div class="tbl-wrap absent-list"><table class="tbl"><thead><tr><th>Account</th><th>Payee as UTT sent it</th><th>Scheme</th><th class="num">Amount (TZS)</th></tr></thead>
+          <tbody>${shown.map((x) => `<tr><td><span class="acct">${esc(x.account)}</span></td><td>${esc(x.payee || '—')}</td><td>${esc(x.schemeName)}</td><td class="num">${fmt(x.cents)}</td></tr>`).join('')}</tbody></table></div>
+        ${rows.length > shown.length ? `<p class="absent-more">and ${plural(rows.length - shown.length, 'more payment')}. All of them are listed in the review once you confirm.</p>` : ''}`,
+      foot: `<button class="btn" data-action="close-modal">Cancel</button><span class="spacer"></span>
+        <button class="btn primary" data-action="utt-absent-save" data-scope="${esc(scope)}">Confirm: not in Insight</button>`,
+    });
+  }
+  function saveAbsent(scope) {
+    const rows = absentTargets(scope);
+    if (!rows.length) { closeModal(); return; }
+    const by = userName(), at = ctx.nowIso();
+    rows.forEach((x) => { D.absent[x.key] = { by, at }; });
+    D.show.status = 'auto'; D.show.limit = PAGE;
+    remember(); closeModal(); recalc(); render();
+    toast(`${plural(rows.length, 'payment')} dropped`, 'Recorded as not found in Insight, with your name.');
+  }
+  function undoAbsent(key) {
+    const x = D.result && D.result.rows.find((y) => y.key === key); if (!x) return;
+    D.result.rows.filter((y) => y.accKey === x.accKey).forEach((y) => { delete D.absent[y.key]; });
+    remember(); recalc(); render();
+    toast('Taken back', 'The payment waits for its Insight report again.');
   }
 
   /* ================================================================ */
@@ -4710,13 +5207,14 @@ window.UTTDeskFactory = function (ctx) {
     if (!r) { box.innerHTML = ''; return; }
     const t = r.totals, waiting = t.pending.count;
     const banks = new Set(); r.schemes.forEach((s) => s.other.banks.forEach((b) => banks.add(b.bank)));
-    const kpi = (cls, label, ic, value, sub) => `<div class="card kpi ${cls}"><div class="top"><span class="label">${label}</span><span class="kic">${icon(ic)}</span></div>
-        <div class="value">${value}</div><div class="sub">${sub}</div></div>`;
+    // four figures on one ruled sheet, like the summary line of a ledger
+    const kpi = (cls, label, value, sub, extra) => `<div class="kpi ${cls}"><div class="top"><span class="label">${label}</span></div>
+        <div class="value">${value}</div><div class="sub">${sub}</div>${extra ? `<div class="wait">${extra}</div>` : ''}</div>`;
     box.innerHTML = `<div class="kpis">
-      ${kpi('hero-kpi', 'Payments in the file', 'layers', num(t.all.count), `TZS ${fmt(t.all.cents)} · ${plural(r.schemes.length, 'scheme')}`)}
-      ${kpi('', 'CRDB to CRDB', 'exchange', num(t.crdb.count), `TZS ${fmt(t.crdb.cents)}${waiting ? ` · ${num(waiting)} not checked yet` : ''}`)}
-      ${kpi('', 'CRDB to other banks', 'bank', num(t.other.count), `TZS ${fmt(t.other.cents)} · ${plural(banks.size, 'bank')}`)}
-      ${kpi(t.dropped.count ? 'kpi-drop' : '', 'Dropped', 'ban', num(t.dropped.count), t.dropped.count ? `TZS ${fmt(t.dropped.cents)}` : waiting ? 'Known after the Insight report' : 'Nothing dropped')}
+      ${kpi('', 'Payments in the file', num(t.all.count), `TZS ${fmt(t.all.cents)} · ${plural(r.schemes.length, 'scheme')}`)}
+      ${kpi('', 'CRDB to CRDB', num(t.crdb.count), `TZS ${fmt(t.crdb.cents)}`, waiting ? mark('amber', `${num(waiting)} awaiting Insight`) : '')}
+      ${kpi('', 'CRDB to other banks', num(t.other.count), `TZS ${fmt(t.other.cents)} · ${plural(banks.size, 'bank')}`)}
+      ${kpi(t.dropped.count ? 'kpi-drop' : '', 'Dropped', num(t.dropped.count), t.dropped.count ? `TZS ${fmt(t.dropped.cents)}` : waiting ? 'Known once every CRDB account is checked' : 'Nothing dropped')}
     </div>`;
   }
 
@@ -4726,21 +5224,24 @@ window.UTTDeskFactory = function (ctx) {
     if (!r) { box.innerHTML = ''; return; }
     const cell = (p, cls, extra) => `<td class="num ${cls || ''}"><b>${num(p.count)}</b><div class="amt">${p.count ? fmt(p.cents) : '—'}</div>${extra || ''}</td>`;
     const rows = r.schemes.map((s) => `<tr>
-        <td><div class="pname">${esc(s.name)}</div>${s.known ? '' : `<div class="psub"><span class="chip amber">${icon('alert')}Not set up in Rules &amp; Settings</span></div>`}</td>
+        <td><div class="pname">${esc(s.name)}</div>${s.known ? '' : `<div class="psub">${mark('amber', 'Not set up in Rules &amp; Settings')}</div>`}</td>
         ${cell(s.all)}
-        ${cell(s.crdb, '', s.pending.count ? `<div class="wait"><span class="chip amber">${num(s.pending.count)} not checked</span></div>` : '')}
+        ${cell(s.crdb, '', s.pending.count ? `<div class="wait">${mark('amber', `${num(s.pending.count)} awaiting Insight`)}</div>` : '')}
         ${cell(s.other)}
         ${cell(s.dropped, s.dropped.count ? 'drop' : '')}
         <td class="num amount-strong">${fmt(s.crdb.cents + s.other.cents)}</td></tr>`).join('');
-    const t = r.totals, diff = r.rounding.difference;
+    const t = r.totals, diff = r.rounding.difference, w = t.pending.count;
     const diffText = diff === 0n ? 'the same to the cent' : `a rounding difference of ${diff < 0n ? '-' : ''}${E.fmtMilli(diff < 0n ? -diff : diff).replace(/^0\./, '0.')}`;
-    box.innerHTML = `<section class="section"><div class="section-head"><div><h3>Dashboard</h3><p>How the file splits, scheme by scheme: the number of payments on top, the amount in TZS beneath.</p></div>
-        ${t.pending.count ? `<span class="chip amber">${icon('alert')}CRDB payments are not checked until the Insight report is uploaded</span>` : ''}</div>
+    const waitNote = !w ? '' : noteHtml('amber', r.insightLoaded
+      ? `${plural(w, 'CRDB payment')} ${w === 1 ? 'is' : 'are'} not checked yet: no uploaded Insight report has ${w === 1 ? 'its account' : 'their accounts'}. ${w === 1 ? 'It is' : 'They are'} counted under CRDB to CRDB until the check is done.`
+      : `${plural(w, 'CRDB payment')} ${w === 1 ? 'is' : 'are'} not checked until the Insight report is uploaded. ${w === 1 ? 'It is' : 'They are'} counted under CRDB to CRDB until then.`, 'dash-note');
+    box.innerHTML = `<section class="section"><div class="section-head"><div><h3>Dashboard</h3><p>How the file splits, scheme by scheme: the number of payments on top, the amount in TZS beneath.</p></div></div>
+      ${waitNote}
       <div class="card"><div class="tbl-wrap"><table class="tbl dash">
         <thead><tr><th>Scheme</th><th class="num">Payments</th><th class="num">CRDB to CRDB</th><th class="num">CRDB to other banks</th><th class="num">Dropped</th><th class="num">To be paid (TZS)</th></tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr><td>TOTAL</td>${cell(t.all)}${cell(t.crdb)}${cell(t.other)}${cell(t.dropped)}<td class="num">${fmt(r.toPayCents)}</td></tr></tfoot></table></div>
-        <div class="dash-foot">${icon('info', 'sm')}<span>UTT's file adds up to TZS ${E.fmtMilli(r.rounding.fileMilli)}. Paid to the cent, payment by payment, that is TZS ${fmt(r.rounding.allCents)}: ${diffText}.</span></div>
+        <div class="dash-foot"><span>UTT's file adds up to TZS ${E.fmtMilli(r.rounding.fileMilli)}. Paid to the cent, payment by payment, that is TZS ${fmt(r.rounding.allCents)}: ${diffText}.</span></div>
       </div></section>`;
   }
 
@@ -4750,46 +5251,48 @@ window.UTTDeskFactory = function (ctx) {
   const isNoted = (x) => x.status !== 'dropped' && (x.notes.length > 0 || !!x.decision);
   const hay = (x) => x.hay || (x.hay = [x.payee, x.account, x.ref, x.bank, (x.check && x.check.insightName) || ''].join(' ').toUpperCase());
   const inScheme = (x) => D.show.scheme === 'all' || x.schemeId === D.show.scheme;
-  const inStatus = (x, st) => st === 'all' || (st === 'dropped' && x.status === 'dropped') || (st === 'noted' && isNoted(x))
+  const inStatus = (x, st) => st === 'all' || (st === 'dropped' && x.status === 'dropped') || (st === 'noted' && isNoted(x)) || (st === 'pending' && x.status === 'pending')
     || (st === 'crdb' && (x.status === 'crdb' || x.status === 'pending')) || (st === 'other' && x.status === 'other');
 
   function matchChip(c) {
     if (typeof c.score !== 'number') return '';
-    if (c.basis === 'cut-short') return '<span class="chip blue" title="The account name is cut short in Insight; every letter shown agrees">Cut short</span>';
-    return `<span class="chip ${!c.pass ? 'red' : c.score >= 100 ? 'green' : 'blue'}">${c.score.toFixed(1)}%</span>`;
+    if (c.basis === 'cut-short') return mark('blue', 'Cut short', 'The account name is cut short in Insight; every letter shown agrees');
+    return mark(!c.pass ? 'red' : c.score >= 100 ? 'green' : 'blue', `${c.score.toFixed(1)}%`);
   }
 
   function reviewRow(x, i) {
-    const c = x.check || {};
+    const c = x.check || {}, loaded = D.result.insightLoaded;
     let acc;
     if (c.kind === 'name' || c.kind === 'status') {
-      acc = `<div class="pname">${esc(c.insightName || '—')}</div><div class="psub">${matchChip(c)}${c.closed ? '<span class="chip red">Closed</span>' : ''}${c.stopped ? '<span class="chip amber">Stopped</span>' : ''}${c.dormant ? '<span class="chip amber">Dormant</span>' : ''}</div>`;
-    } else acc = `<span class="muted">${c.kind === 'trusted' ? "UTT's own account" : c.kind === 'not-found' ? 'Not in the Insight report' : c.kind === 'invalid' ? '—' : x.status === 'pending' ? 'Waiting for the Insight report' : 'Other bank: no name check'}</span>`;
-    const status = x.status === 'dropped' ? `<span class="chip red">${icon('x')}Dropped</span>` : x.status === 'pending' ? '<span class="chip amber">Not checked yet</span>'
-      : x.status === 'crdb' ? '<span class="chip green">CRDB to CRDB</span>' : '<span class="chip blue">Other bank</span>';
+      acc = `<div class="pname">${esc(c.insightName || '—')}</div><div class="psub">${matchChip(c)}${c.closed ? mark('red', 'Closed') : ''}${c.stopped ? mark('amber', 'Stopped') : ''}${c.dormant ? mark('amber', 'Dormant') : ''}</div>`;
+    } else acc = `<span class="muted">${c.kind === 'trusted' ? "UTT's own account" : c.kind === 'not-found' ? 'Not in Insight' : c.kind === 'invalid' ? '—' : x.status === 'pending' ? (loaded ? 'In no uploaded report yet' : 'Waiting for the Insight report') : 'Other bank: no name check'}</span>`;
+    const status = x.status === 'dropped' ? mark('red', c.kind === 'invalid' ? 'Cannot be paid as sent' : 'Dropped') : x.status === 'pending' ? mark('amber', 'Awaiting Insight')
+      : x.status === 'crdb' ? mark('green', 'CRDB to CRDB') : mark('blue', 'Other bank');
     const k = esc(x.key);
+    // A payment to another bank has no action: it is never dropped, its scheme's list carries it as UTT sent it.
     const action = x.decision ? `<button class="btn sm ghost" data-action="utt-undo" data-key="${k}" title="Go back to what the check said">${icon('undo', 'sm')}Undo</button>`
-      : x.status === 'dropped' ? (c.kind === 'invalid' ? '' : `<button class="btn sm ghost" data-action="utt-decide" data-key="${k}" data-do="pay">Pay anyway</button>${x.staleDecision ? `<button class="btn sm ghost" data-action="utt-undo" data-key="${k}" title="Forget the earlier decision and leave this entry dropped">Leave dropped</button>` : ''}`)
-        : x.status === 'pending' ? '' : `<button class="btn sm ghost danger" data-action="utt-decide" data-key="${k}" data-do="drop">Drop</button>`;
+      : x.status === 'dropped' ? (c.kind === 'invalid' ? '' : `<button class="btn sm ghost" data-action="utt-decide" data-key="${k}" data-do="pay">Pay anyway</button>${c.kind === 'not-found' ? `<button class="btn sm ghost" data-action="utt-absent-undo" data-key="${k}" title="Put this payment back to waiting for its Insight report">Take back</button>` : ''}${x.staleDecision ? `<button class="btn sm ghost" data-action="utt-undo" data-key="${k}" title="Forget the earlier decision and leave this entry dropped">Leave dropped</button>` : ''}`)
+        : x.status === 'pending' ? (loaded ? `<button class="btn sm ghost" data-action="utt-absent" data-group="row:${k}" title="Insight does not have this account">Not in Insight…</button>` : '')
+          : x.status === 'crdb' ? `<button class="btn sm ghost danger" data-action="utt-decide" data-key="${k}" data-do="drop">Drop</button>` : '';
     const why = x.status === 'dropped' ? E.reasonOf(x) : x.notes.join(' ');
     return `<tr class="${x.status === 'dropped' ? 'is-drop' : ''}${why ? ' has-why' : ''}">
         <td class="idx">${num(i + 1)}</td>
-        <td><div class="pname">${esc(x.payee || '—')}</div><div class="psub"><span class="code-chip">${esc(x.ref || 'Row ' + x.rowNo)}</span>${D.show.scheme === 'all' ? `<span>${esc(x.schemeName)}</span>` : ''}${x.decision ? `<span class="chip violet">${x.decision.action === 'pay' ? 'Kept' : 'Dropped'} by ${esc(x.decision.by || 'the desk')}</span>` : ''}${x.staleDecision ? '<span class="chip amber" title="The check now gives a different reason than the one seen when this entry was kept">Decide again</span>' : ''}</div></td>
+        <td><div class="pname">${esc(x.payee || '—')}</div><div class="psub"><span class="code-chip">${esc(x.ref || 'Row ' + x.rowNo)}</span>${D.show.scheme === 'all' ? `<span>${esc(x.schemeName)}</span>` : ''}${x.decision ? mark('violet', `${x.decision.action === 'pay' ? 'Kept' : 'Dropped'} by ${esc(x.decision.by || 'the desk')}`) : ''}${c.kind === 'not-found' && c.by ? mark('violet', `Confirmed by ${esc(c.by)}`, 'Confirmed as not in Insight') : ''}${x.staleDecision ? mark('amber', 'Decide again', 'The check now gives a different reason than the one seen when this entry was kept') : ''}</div></td>
         <td><div class="bank">${esc(x.bank || '—')}</div><span class="acct">${esc(x.account || '—')}</span></td>
         <td>${acc}</td>
         <td class="num amount-strong">${x.cents == null ? '—' : fmt(x.cents)}</td>
         <td>${status}</td>
         <td class="num act">${action}</td></tr>
-      ${why ? `<tr class="why ${x.status === 'dropped' ? 'is-drop' : ''}"><td></td><td colspan="6"><div class="why-text">${icon(x.status === 'dropped' ? 'alert' : 'info', 'sm')}<span>${esc(why)}</span></div></td></tr>` : ''}`;
+      ${why ? `<tr class="why ${x.status === 'dropped' ? 'is-drop' : ''}"><td></td><td colspan="6"><div class="why-text"><span>${esc(why)}</span></div></td></tr>` : ''}`;
   }
 
   function reviewBodyHtml() {
     const r = D.result, st = statusFilter(), q = E.up(D.show.q);
     const list = r.rows.filter((x) => inScheme(x) && inStatus(x, st) && (!q || hay(x).indexOf(q) >= 0));
     if (!list.length) {
-      const none = q ? `Nothing matches “${esc(D.show.q)}”.` : st === 'dropped' ? (r.totals.pending.count ? 'Nothing is dropped so far. The CRDB payments are checked once the Insight report is uploaded.' : 'No entry is dropped here.')
-        : st === 'noted' ? 'No payment here passed with a note.' : 'No payment to show.';
-      return `<div class="empty-state"><div class="glyph">${icon(q ? 'search' : 'checkCircle')}</div><b>${none}</b></div>`;
+      const none = q ? `Nothing matches “${esc(D.show.q)}”.` : st === 'dropped' ? (r.totals.pending.count ? 'Nothing is dropped so far. A CRDB payment is checked once a report has its account.' : 'No entry is dropped here.')
+        : st === 'noted' ? 'No payment here passed with a note.' : st === 'pending' ? 'No payment here is waiting for an Insight report.' : 'No payment to show.';
+      return `<div class="empty-state"><b>${none}</b></div>`;
     }
     const shown = list.slice(0, D.show.limit);
     const cents = list.reduce((a, x) => a + (x.cents || 0n), 0n);
@@ -4808,18 +5311,21 @@ window.UTTDeskFactory = function (ctx) {
     const r = D.result;
     if (!r) { box.innerHTML = ''; return; }
     if (D.show.scheme !== 'all' && !r.schemes.some((s) => s.id === D.show.scheme)) D.show.scheme = 'all';
+    if (D.show.status === 'pending' && !r.totals.pending.count) D.show.status = 'auto';
     const st = statusFilter();
     const scope = r.rows.filter(inScheme);
     const count = (k) => scope.filter((x) => inStatus(x, k)).length;
-    const tab = (id, label, sub, dot) => `<button class="tab ${D.show.scheme === id ? 'on' : ''}" data-action="utt-scheme" data-scheme="${esc(id)}" role="tab" aria-selected="${D.show.scheme === id}">
-        <span class="dot ${dot}"></span><span><div class="tl">${esc(label)}</div><div class="ts">${sub}</div></span></button>`;
-    const dotOf = (dropped, pending) => (dropped ? 'bad' : pending ? 'warn' : '');
-    const tabs = tab('all', 'All schemes', `${num(r.totals.all.count)} · ${num(r.totals.dropped.count)} dropped`, dotOf(r.totals.dropped.count, r.totals.pending.count))
-      + r.schemes.map((s) => tab(s.id, s.name, `${num(s.all.count)} · ${num(s.dropped.count)} dropped`, dotOf(s.dropped.count, s.pending.count))).join('');
-    const seg = [['dropped', 'Dropped'], ['noted', 'Passed with a note'], ['crdb', 'CRDB to CRDB'], ['other', 'Other banks'], ['all', 'All']]
+    // every scheme is a tab of the same folder; the mark beside its name says whether anything in it is dropped or still waits
+    const tab = (id, label, sub, sign) => `<button class="tab ${D.show.scheme === id ? 'on' : ''}" data-action="utt-scheme" data-scheme="${esc(id)}" role="tab" aria-selected="${D.show.scheme === id}">
+        <span class="tm ${sign}"></span><span><div class="tl">${esc(label)}</div><div class="ts">${sub}</div></span></button>`;
+    const signOf = (dropped, pending) => (dropped ? 'bad' : pending ? 'warn' : '');
+    const subOf = (p) => `${num(p.all.count)} · ${num(p.dropped.count)} dropped${p.pending.count ? ` · ${num(p.pending.count)} waiting` : ''}`;
+    const tabs = tab('all', 'All schemes', subOf(r.totals), signOf(r.totals.dropped.count, r.totals.pending.count))
+      + r.schemes.map((s) => tab(s.id, s.name, subOf(s), signOf(s.dropped.count, s.pending.count))).join('');
+    const seg = [['dropped', 'Dropped'], ['noted', 'Passed with a note'], ['crdb', 'CRDB to CRDB'], ['other', 'Other banks']].concat(r.totals.pending.count ? [['pending', 'Awaiting Insight']] : [], [['all', 'All']])
       .map(([k, label]) => `<button class="${st === k ? 'on' : ''}" data-action="utt-status" data-status="${k}">${label} <span class="cnt">${num(count(k))}</span></button>`).join('');
     box.innerHTML = `<section class="section"><div class="section-head"><div><h3>Review the payments</h3>
-        <p>What the portal decided for every payment. A dropped entry carries the reason that goes into the report. You can keep an entry or drop one yourself; your name and your note are recorded.</p></div></div>
+        <p>What the portal decided for every payment. A dropped entry carries the reason that goes into the report. You can keep a dropped entry, or drop a CRDB payment yourself: your name and your note are recorded. Payments to other banks get no name check and are never dropped.</p></div></div>
       <div class="tabs" role="tablist">${tabs}</div>
       <div class="card review-card">
         <div class="toolbar"><div class="seg" role="tablist">${seg}</div>
@@ -4831,10 +5337,11 @@ window.UTTDeskFactory = function (ctx) {
   function openDecision(key, action) {
     const x = D.result && D.result.rows.find((r) => r.key === key); if (!x) return;
     const pay = action === 'pay';
+    if (!pay && x.status !== 'crdb') return;            // only a CRDB payment can be dropped by hand
     openModal({
       title: pay ? 'Pay this entry anyway' : 'Drop this payment',
       sub: `${x.payee} · ${x.account} · TZS ${fmt(x.cents)}`,
-      body: `${pay ? `<div class="note amber">${icon('alert', 'sm')}<span>${esc(E.reasonOf(x))}</span></div>` : ''}
+      body: `${pay ? noteHtml('amber', esc(E.reasonOf(x))) : ''}
         <div class="field utt-why"><label for="utt-why">${pay ? 'Why is it right to pay it?' : 'Why is it being dropped?'}</label>
           <textarea class="input" id="utt-why" rows="3" maxlength="300" autocomplete="off" spellcheck="false" placeholder="${pay ? 'For example: name confirmed with the branch' : 'For example: UTT asked us to hold this payment'}"></textarea>
           <div class="hint">Your name and this note are written in the dropped-entries report${pay ? ', in the list “Kept after review”' : ''}. The report already shows the payee and the account: there is no need to type them here.</div></div>`,
@@ -4849,6 +5356,7 @@ window.UTTDeskFactory = function (ctx) {
     if (reason.length < 3) { if (ta) { ta.classList.add('invalid'); ta.focus(); } toast('Write a short note', 'The report must say why.', 'warn'); return; }
     // `saw` is what the check said when the desk decided: a decision to pay holds only while the check still says the same
     const x = D.result && D.result.rows.find((r) => r.key === key);
+    if (action === 'drop' && (!x || x.status !== 'crdb')) { closeModal(); return; }
     D.decisions[key] = { action, reason, by: userName(), at: ctx.nowIso(), saw: (x && x.saw) || '' };
     remember(); closeModal(); recalc(); render();
     toast(action === 'pay' ? 'Entry kept' : 'Payment dropped', 'Recorded with your name and note.');
@@ -4857,7 +5365,14 @@ window.UTTDeskFactory = function (ctx) {
   /* ================================================================ */
   /* Documents                                                        */
   /* ================================================================ */
-  const droppedReady = () => !!D.result && (D.result.insightLoaded || !D.result.accounts.needed);
+  // The dropped-entries report is final once no CRDB payment still waits for its Insight report.
+  const droppedReady = () => !!D.result && !D.result.totals.pending.count;
+  function droppedWhy() {
+    const r = D.result; if (!r || droppedReady()) return '';
+    const n = r.totals.pending.count;
+    return r.insightLoaded ? `${plural(n, 'CRDB payment')} ${n === 1 ? 'is' : 'are'} still waiting for ${n === 1 ? 'its' : 'their'} Insight report, so the list of dropped entries is not final yet.`
+      : 'Upload the Insight report first: the CRDB payments have not been checked yet.';
+  }
   const droppedBase = () => `UTT_DROPPED_ENTRIES_${memoDay().compact}`;
   const zipName = () => `UTT_PAYMENTS_${memoDay().compact}.zip`;
   const memoOk = (m, sp) => m.ready && sp.ok;
@@ -4887,11 +5402,17 @@ window.UTTDeskFactory = function (ctx) {
     if (!sp.ok) list.push(sp.problem);
     return list;
   }
-  const blockedHtml = (list) => (list.length ? `${icon('lock', 'sm')}<span>${esc(list.join(' '))}</span>` : '');
+  const blockedHtml = (list) => (list.length ? `<span>${esc(list.join(' '))}</span>` : '');
+  /** Why "everything in one file" cannot be downloaded yet. */
+  function zipBlockers(sp) {
+    const list = allBlockers(sp);
+    if (!droppedReady() && !D.memos.some((m) => !m.ready)) list.push(droppedWhy());
+    return list;
+  }
   const refValue = (s) => (D.meta.refs[s.id] != null ? D.meta.refs[s.id] : s.refPrefix || '');
   const refDone = (s) => { const v = E.squash(refValue(s)); return !!v && E.bare(v) !== E.bare(s.refPrefix || ''); };
   const refHint = (s) => (refDone(s) ? `${icon('check', 'sm')}Ready` : "Add the number from UTT's letter");
-  const tick = (name) => (D.downloaded.has(name) ? `<span class="chip green tick">${icon('check')}Downloaded</span>` : '');
+  const tick = (name) => (D.downloaded.has(name) ? '<span class="stamp tick">Downloaded</span>' : '');
   /** A value placed inside a quoted attribute selector. */
   const sel = (v) => String(v).replace(/["\\]/g, '\\$&');
 
@@ -4941,12 +5462,12 @@ window.UTTDeskFactory = function (ctx) {
     const refs = r.schemes.map((s) => `<div class="field"><label for="utt-ref-${esc(s.id)}">${esc(s.name)}</label>
         <input class="input mono" id="utt-ref-${esc(s.id)}" data-utt="ref" data-scheme="${esc(s.id)}" value="${esc(refValue(s))}" placeholder="${esc(s.refPrefix || 'UTT/…/REP/')}" maxlength="40" autocomplete="off" spellcheck="false">
         <div class="hint ${refDone(s) ? 'ok' : ''}" data-utt-hint="${esc(s.id)}">${refHint(s)}</div></div>`).join('');
+    const top = (eyebrow, title, sub) => `<div class="doc-top"><div><div class="doc-eyebrow">${eyebrow}</div><h4>${title}</h4><div class="doc-sub">${sub}</div></div></div>`;
     const tiles = r.schemes.map((s) => {
       const memos = D.memos.filter((m) => m.schemeId === s.id);
       const blockers = schemeBlockers(s.id, sp);
       const paid = s.crdb.count + s.other.count;
-      return `<div class="card doc ${memos.length ? '' : 'empty'}"><div class="doc-top"><div class="doc-ic">${icon('layers', 'lg')}</div>
-          <div><h4>${esc(s.name)}</h4><div class="doc-sub">${memos.length ? `${plural(paid, 'payment')} · TZS ${fmt(s.crdb.cents + s.other.cents)}` : 'Nothing to pay in this scheme'}</div></div></div>
+      return `<div class="card doc ${memos.length ? '' : 'empty'}">${top('Scheme', esc(s.name), memos.length ? `${plural(paid, 'payment')} · TZS ${fmt(s.crdb.cents + s.other.cents)}` : 'Nothing to pay in this scheme')}
         ${memos.length ? `<div class="memo-list">${memos.map((m) => memoLine(m, sp)).join('')}</div>` : `<div class="empty-note">Every payment of this scheme is dropped, so there is no memo to prepare.</div>`}
         <div class="blocked-note" data-utt-block="${esc(s.id)}" ${memos.length && blockers.length ? '' : 'hidden'}>${blockedHtml(blockers)}</div></div>`;
     }).join('');
@@ -4959,7 +5480,7 @@ window.UTTDeskFactory = function (ctx) {
         <div class="ref-grid"><div class="field"><label for="utt-date">Memo date</label><input class="input" type="date" id="utt-date" data-utt="memo-date" value="${esc(D.meta.memoDate)}"><div class="hint">Also used in the file names</div></div>${refs}</div>
       </div>
       <div class="docs">${tiles}
-        <div class="card doc"><div class="doc-top"><div class="doc-ic drop">${icon('ban', 'lg')}</div><div><h4>Dropped entries report</h4><div class="doc-sub">${plural(d.count, 'entry', 'entries')} · TZS ${fmt(d.cents)}</div></div></div>
+        <div class="card doc">${top('Report', 'Dropped entries report', `${plural(d.count, 'entry', 'entries')} · TZS ${fmt(d.cents)}`)}
           <div class="memo-list">
             <div class="memo-line"><div><b>Excel</b> ${tick(base + '.xlsx')}<div class="ml-sub">Every dropped entry with its reason, and the summary</div></div>
               <div class="btn-row"><button class="btn sm primary" data-action="utt-dropped-xlsx" ${dOk ? '' : 'disabled'}>${icon('download', 'sm')}Excel</button></div></div>
@@ -4967,10 +5488,10 @@ window.UTTDeskFactory = function (ctx) {
               <div class="btn-row"><button class="btn sm ghost icon" data-action="utt-dropped-preview" title="Preview the report" aria-label="Preview the report">${icon('eye', 'sm')}</button>
                 <button class="btn sm" data-action="utt-dropped-pdf" ${dOk ? '' : 'disabled'}>${icon('download', 'sm')}PDF</button></div></div>
           </div>
-          <div class="blocked-note" ${dOk ? 'hidden' : ''}>${icon('lock', 'sm')}<span>Upload the Insight report first: the CRDB payments have not been checked yet.</span></div></div>
-        <div class="card doc"><div class="doc-top"><div class="doc-ic xls">${icon('archive', 'lg')}</div><div><h4>Everything in one file</h4><div class="doc-sub">${plural(D.memos.length, 'memo')} in PDF and Excel, and the dropped entries report</div></div></div>
+          <div class="blocked-note" data-utt-block="dropped" ${dOk ? 'hidden' : ''}><span>${esc(droppedWhy())}</span></div></div>
+        <div class="card doc">${top('Bundle', 'Everything in one file', `${plural(D.memos.length, 'memo')} in PDF and Excel, and the dropped entries report`)}
           <div class="memo-list"><div class="memo-line"><div><b data-utt-zipname>${esc(zipName())}</b> ${tick(zipName())}<div class="ml-sub">One ZIP file to keep or to send</div></div></div></div>
-          <div class="blocked-note" data-utt-block="all" ${allOk ? 'hidden' : ''}>${blockedHtml(allOk ? [] : allBlockers(sp).concat(dOk ? [] : ['Upload the Insight report first.']))}</div>
+          <div class="blocked-note" data-utt-block="all" ${allOk ? 'hidden' : ''}>${blockedHtml(allOk ? [] : zipBlockers(sp))}</div>
           <div class="doc-foot"><button class="btn primary" data-action="utt-zip" ${allOk ? '' : 'disabled'}>${icon('download', 'sm')}Download everything</button></div></div>
       </div></section>`;
   }
@@ -4997,7 +5518,7 @@ window.UTTDeskFactory = function (ctx) {
     const allOk = D.memos.length > 0 && D.memos.every((m) => memoOk(m, sp)) && dOk;
     const zip = $('#utt-docs [data-action="utt-zip"]'); if (zip) zip.disabled = !allOk;
     const all = $('#utt-docs [data-utt-block="all"]');
-    if (all) { all.hidden = allOk; all.innerHTML = blockedHtml(allOk ? [] : allBlockers(sp).concat(dOk ? [] : ['Upload the Insight report first.'])); }
+    if (all) { all.hidden = allOk; all.innerHTML = blockedHtml(allOk ? [] : zipBlockers(sp)); }
     renderSteps();
   }
 
@@ -5048,7 +5569,7 @@ window.UTTDeskFactory = function (ctx) {
     });
   }
   function downloadDropped(kind, el) {
-    if (!droppedReady()) { toast('Upload the Insight report first', 'The CRDB payments have not been checked yet.', 'warn'); return; }
+    if (!droppedReady()) { toast('The report is not final yet', droppedWhy(), 'warn'); return; }
     return busyWhile(el, kind === 'pdf' ? 'PDF' : 'Excel', async () => {
       const rep = E.droppedReport(D.result), name = `${droppedBase()}.${kind}`;
       saveBlob(kind === 'pdf' ? X.droppedPdf(rep, exportOpts(false)) : await X.droppedXlsx(rep, exportOpts(false)), name);
@@ -5062,7 +5583,7 @@ window.UTTDeskFactory = function (ctx) {
     if (waiting) { toast('Not ready yet', waiting.blockers.join(' '), 'warn'); return; }
     if (!sp.ok) { toast('Choose the signatories', sp.problem, 'warn'); return; }
     tellGap(sp);
-    if (!droppedReady()) { toast('Upload the Insight report first', 'The CRDB payments have not been checked yet.', 'warn'); return; }
+    if (!droppedReady()) { toast('The report is not final yet', droppedWhy(), 'warn'); return; }
     return busyWhile(el, 'Building the files…', async () => {
       const opts = exportOpts(false), files = [];
       for (const m of D.memos) {
@@ -5129,10 +5650,15 @@ window.UTTDeskFactory = function (ctx) {
   /* ================================================================ */
   /* Events                                                           */
   /* ================================================================ */
-  async function copyAccounts(list, el, what) {
+  /** Put the numbers on the clipboard. `then` runs once they are there, or once they are shown for copying by hand. */
+  async function copyAccounts(list, el, what, then) {
     if (!list.length) return;
     const text = list.join(SEP[D.copy.separator] || '\n');
-    if (await copyText(text, el)) { toast(`${plural(list.length, 'account number')} copied`, what || 'Paste them into Insight and download the Account Balance Report.'); return; }
+    if (await copyText(text, el)) {
+      toast(`${plural(list.length, 'account number')} copied`, what || 'Paste them into Insight and download the Account Balance Report.');
+      if (then) then();
+      return;
+    }
     // The browser refused the clipboard: show the numbers, selected, so they can be copied by hand.
     openModal({
       title: 'Copy the account numbers',
@@ -5141,12 +5667,23 @@ window.UTTDeskFactory = function (ctx) {
       foot: '<button class="btn primary" data-action="close-modal">Done</button>',
     });
     setTimeout(() => { const t = $('#utt-copybox'); if (t) { t.focus(); t.select(); } }, 40);
+    if (then) then();
   }
 
   const actions = {
     'utt-choose': (el) => { const i = $(el.dataset.kind === 'insight' ? '#utt-insight-input' : '#utt-file-input'); if (i && !D.busy.utt && !D.busy.insight) { i.value = ''; i.click(); } },
-    'utt-copy': (el) => { const { list } = copyParts(); copyAccounts(list.slice(+el.dataset.from, +el.dataset.to), el); },
-    'utt-copy-missing': (el) => copyAccounts(E.accountsToCopy(D.result, { missingOnly: true }), el, 'These are the accounts the report does not have yet.'),
+    // Copying a group marks it as sent to Insight: it stays yellow until a report brings its accounts back.
+    'utt-copy': (el) => {
+      const g = groups().find((x) => x.id === el.dataset.group); if (!g) return;
+      const rest = !!el.dataset.open;
+      copyAccounts((rest ? g.list.filter(isOpen) : g.list).map((n) => E.copyForm(n.account)), null, rest ? 'These are the accounts of this group that no report has yet.' : undefined,
+        () => { if (!rest) { D.marks[g.id] = Date.now(); remember(); } renderInsightCard(); });
+    },
+    'utt-copy-all': (el) => copyAccounts(E.accountsToCopy(D.result, {}), el, 'Every CRDB account in the file. The groups keep their own marks.'),
+    'utt-copy-open': (el) => copyAccounts(E.accountsToCopy(D.result, { missingOnly: true }), el, 'These are the accounts that no report has yet.'),
+    'utt-absent': (el) => openAbsent(el.dataset.group),
+    'utt-absent-save': (el) => saveAbsent(el.dataset.scope),
+    'utt-absent-undo': (el) => undoAbsent(el.dataset.key),
     'utt-remove-report': (el) => {
       const rep = D.reports[+el.dataset.i]; if (!rep) return;
       D.reports.splice(+el.dataset.i, 1); D.show.status = 'auto'; D.show.limit = PAGE;
@@ -5167,7 +5704,7 @@ window.UTTDeskFactory = function (ctx) {
     'utt-dropped-preview': () => previewDropped(),
     'utt-zip': (el) => downloadZip(el),
     'new-batch': (el) => {
-      const work = Object.keys(D.decisions).length || D.reports.length;
+      const work = Object.keys(D.decisions).length || Object.keys(D.absent).length || D.reports.length;
       if (work && el && el.dataset.confirm !== 'yes') {
         el.dataset.confirm = 'yes'; el.innerHTML = `${icon('alert', 'sm')}Click again to clear`;
         setTimeout(() => { if (el.isConnected) ctx.renderTopbar(); }, 4000);
@@ -5184,10 +5721,11 @@ window.UTTDeskFactory = function (ctx) {
     if (el.id === 'utt-insight-input') { const fs = Array.from(el.files || []); if (fs.length) openInsightFiles(fs); el.value = ''; return true; }
     const k = el.dataset ? el.dataset.utt : '';
     if (!k) return false;
-    if (k === 'copy-scheme') { D.copy.scheme = el.value; renderInsightCard(); return true; }
-    if (k === 'copy-chunk' || k === 'copy-sep') {
-      if (k === 'copy-chunk') D.copy.chunk = +el.value || 0; else D.copy.separator = el.value;
-      store.set('copy', { separator: D.copy.separator, chunk: D.copy.chunk });
+    if (k === 'copy-mode' || k === 'copy-chunk' || k === 'copy-sep') {
+      if (k === 'copy-mode') D.copy.mode = el.value === 'scheme' ? 'scheme' : 'file';
+      else if (k === 'copy-chunk') D.copy.chunk = SIZES.indexOf(+el.value) >= 0 ? +el.value : 0;
+      else D.copy.separator = SEPARATORS.indexOf(el.value) >= 0 ? el.value : 'line';
+      store.set('copy', { mode: D.copy.mode, chunk: D.copy.chunk, separator: D.copy.separator });
       renderInsightCard();
       return true;
     }
@@ -5220,7 +5758,7 @@ window.UTTDeskFactory = function (ctx) {
   const X = window.UTTExports;
   const ASSETS = window.UTT_ASSETS || {};
   const T = window.UTTTeam;
-  const VERSION = '1.1';
+  const VERSION = '1.2';
   const APP_NAME = 'CRDB UTT Payment Portal';
   /** The bank's own data (team and accounts). Only the desk copy has it; the website edition is built without it. */
   const BANK = window.UTT_BANKDATA || null;
@@ -5284,12 +5822,16 @@ window.UTTDeskFactory = function (ctx) {
     upload: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17.5v-6M9.5 14 12 11.5 14.5 14"/>',
     sample: '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>',
     trash: '<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12.5A1.6 1.6 0 0 0 8.6 21h6.8a1.6 1.6 0 0 0 1.6-1.5L18 7"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/>',
+    // The portal's own signs. They are drawn like marks in a ledger, not like the usual warning signs:
+    // a tick, a tick over a ruled line (signed off), a lozenge with a solid heart (look at this),
+    // an open lozenge (a note), a struck box (it cannot go on), a short rule (nothing yet).
     check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
-    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.4"/>',
-    alert: '<path d="M10.3 4.2 2.8 17.4A2 2 0 0 0 4.5 20.4h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17.2v.01"/>',
+    checkCircle: '<path d="M5 11l4.2 4.2L19 5.5"/><path d="M4.5 20h15"/>',
+    alert: '<path d="M12 3 21 12l-9 9-9-9z"/><path d="M12 9.3 14.7 12 12 14.7 9.3 12z" fill="currentColor" stroke="none"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
-    xCircle: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/>',
+    xCircle: '<rect x="4.5" y="4.5" width="15" height="15"/><path d="M4.5 19.5l15-15"/>',
+    info: '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><path d="M9.6 12h4.8"/>',
+    dash: '<path d="M6.5 12h11"/>',
     pdf: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/>',
     sheet: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/>',
     download: '<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/>',
@@ -5308,7 +5850,8 @@ window.UTTDeskFactory = function (ctx) {
     users: '<circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.9-3.3 3.3-5.2 6.2-5.2s5.3 1.9 6.2 5.2"/><path d="M15.5 4.8a3.3 3.3 0 0 1 0 6.4M17.6 14.6c1.9.7 3.1 2.4 3.6 4.9"/>',
     arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     chevDown: '<path d="M6 9l6 6 6-6"/>',
-    shield: '<path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/>',
+    // a seal: the outer ring, a beaded ring inside it, and a tick (the same seal that carries the UTT logo on the front page)
+    shield: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.3" stroke-dasharray="1.1 2.2" stroke-width="1.3"/><path d="M9.3 12.2l1.9 1.9 3.5-3.8"/>',
     layers: '<path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/>',
     file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
     keyboard: '<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7 14h10"/>',
@@ -5325,7 +5868,7 @@ window.UTTDeskFactory = function (ctx) {
     filter: '<path d="M4 5h16l-6.2 7.4V19l-3.6-2v-4.6z"/>',
     undo: '<path d="M8.5 6 4 10.5 8.5 15"/><path d="M4 10.5h10a5 5 0 0 1 0 10h-3"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
+    ban: '<path d="M4 7.5h16M4 12h16M4 16.5h9"/><path d="M5 20.5 19 3.5"/>',      // lines of a list, struck through
   };
   const icon = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 
@@ -5648,7 +6191,7 @@ window.UTTDeskFactory = function (ctx) {
     const facts = [
       `To be paid: ${E.plural(paid.count, 'payment')}, TZS ${fmt(paid.cents)}`,
       x.memoDate ? `Memo date ${x.memoDate}` : '',
-      x.checked ? `Names checked at ${Number(x.threshold) || 95}%` : 'No Insight report was uploaded when this was saved',
+      x.checked ? `Names checked at ${Number(x.threshold) || 95}%` : 'Some CRDB payments were still waiting for their Insight report when this was saved',
       x.generatedBy ? `Downloaded by ${x.generatedBy}` : '',
     ].filter(Boolean);
     return `<tr class="hist-row ${open ? 'open' : ''}" data-action="history-toggle" data-id="${id}">
@@ -6081,9 +6624,9 @@ window.UTTDeskFactory = function (ctx) {
             <ol class="g-flow">
               ${step(1, 'Upload the UTT payment file', 'Use the Excel file from UTT AMIS as UTT sent it. The portal finds the presentation date, the schemes and every payment.')}
               ${step(2, 'Read the dashboard', "It shows each scheme: how many payments go to CRDB accounts, how many go to other banks, and the totals. Compare them with UTT's letter.")}
-              ${step(3, 'Copy the account numbers into Insight', 'Copy the CRDB account numbers from the desk and run the Account Balance Report in Insight for them. You can copy them all at once or in parts.')}
-              ${step(4, 'Upload the Insight report', 'Upload the Excel file Insight gives you. If you ran the report in parts, upload every part.')}
-              ${step(5, 'Review what is dropped and why', 'Every dropped entry carries its reason in a sentence. You can keep an entry or drop one yourself. Your name and your note go into the report.')}
+              ${step(3, 'Copy the account numbers into Insight', 'Copy the CRDB account numbers from the desk and run the Account Balance Report in Insight for them. You can copy them all at once, scheme by scheme, or so many at a time. A group turns yellow once it is copied.')}
+              ${step(4, 'Upload the Insight report', 'Upload the Excel file Insight gives you. If you ran the report in parts, upload every part: each report finds its own accounts by account number, and a group turns green, with a tick, when its report is in. An account that no report has yet waits for its report. It is not dropped.')}
+              ${step(5, 'Review what is dropped and why', 'Every dropped entry carries its reason in a sentence. You can keep a dropped entry, or drop a CRDB payment yourself. Your name and your note go into the report.')}
               ${step(6, "Choose the signatories and enter UTT's letter references", 'Pick who prepares and who authorizes, set the memo date, and type the reference of UTT\'s letter for each scheme.')}
               ${step(7, 'Download', 'Download each memo in PDF and in Excel, the dropped entries report, or everything in one ZIP file. A preview shows exactly what you will get.')}
             </ol>`)}
@@ -6101,28 +6644,28 @@ window.UTTDeskFactory = function (ctx) {
             <ul>
               <li>The name on the CRDB account matches the name from UTT below ${thr}%.</li>
               ${r.exactParts ? `<li>The match is ${thr}% or more, but a number or a single letter in the name is not the same on both sides.</li>` : ''}
-              <li>The account is not in the Insight report. Run the report for the missing accounts and upload it as well.</li>
+              <li>You confirm on the desk that Insight does not have the account. Until then the payment waits: run the report for the accounts still open and upload it as well.</li>
               ${dropped.length ? `<li>Insight shows the account as ${orWords(dropped)}.</li>` : ''}
               <li>A row has no account number, no amount, no bank or no payee name, or one of these cells holds something else, such as a date.</li>
               <li>A row repeats another one: the same reference, account and amount.</li>
-              <li>You drop the entry yourself on the desk, with a note.</li>
+              <li>You drop a CRDB payment yourself on the desk, with a note.</li>
             </ul>
             ${noted.length ? `<p>An account that Insight shows as ${orWords(noted)} is still paid. The desk lists such payments under Passed with a note.</p>` : ''}
-            <p>Payments to other banks are not name-checked, because Insight holds CRDB accounts only. Payments into UTT's own accounts need no name check either: each scheme's investment and repurchase accounts, and the other accounts the master admin lists.</p>`)}
+            <p>Payments to other banks are not name-checked, because Insight holds CRDB accounts only. They are never dropped by the check or by the desk: each scheme's memo for other banks lists them as UTT sent them. Only a row that cannot be paid as it came (no amount, no account number, or the same payment listed twice) is left off. Payments into UTT's own accounts need no name check either: each scheme's investment and repurchase accounts, and the other accounts the master admin lists.</p>`)}
           ${card('The documents', `
             <ul>
               <li><b>DBO memos.</b> For each scheme, one memo for payments to CRDB accounts and one for payments to other banks. Each follows the bank's INTERNAL MEMO format, with the list of payments behind it, in PDF and in Excel.</li>
               <li><b>Dropped entries report.</b> Every dropped entry with its reason, and a summary, in Excel and in PDF.</li>
               <li><b>Everything in one file.</b> One ZIP file with all of the above.</li>
             </ul>
-            <p>A memo can be downloaded once UTT's letter reference is entered and two signatories are chosen. The memo for CRDB accounts also waits until every CRDB payment of its scheme has been checked against Insight. Until then a memo can only be previewed, and the preview is marked DRAFT. Each final download is recorded in History as counts and totals.</p>`)}
+            <p>A memo can be downloaded once UTT's letter reference is entered and two signatories are chosen. The memo for CRDB accounts also waits until every CRDB payment of its scheme has been checked against Insight. The dropped entries report is final once no CRDB payment still waits for its Insight report. Until then a document can only be previewed, and the preview is marked DRAFT. Each final download is recorded in History as counts and totals.</p>`)}
         </div>
         <div style="display:flex;flex-direction:column;gap:20px">
           ${card('Privacy', `
             <ul>
               <li>${CLOUD ? 'Payment files and Insight reports are read in this browser only. They are never uploaded.' : 'Payment files and Insight reports are read in this browser, on this PC. Nothing is sent over the network.'}</li>
               <li>The portal does not keep the files. Sign out or close the page and they are gone: after signing in again, upload them again.</li>
-              <li>While this tab stays open, the portal remembers the letter references and your keep or drop notes for a file, so that signing in again does not lose them. Closing the tab removes them.</li>
+              <li>While this tab stays open, the portal remembers the letter references, your keep, drop and “not in Insight” decisions and which groups of accounts you copied for a file, so that signing in again does not lose them. It remembers them by payment reference: no name, account number or amount is written down. Closing the tab removes them.</li>
               <li>History keeps counts and totals, with the file's name, the dates, the schemes, the letter references, the signatories and the names of the documents. It keeps no payee name and no account number.</li>
               <li>${CLOUD ? 'Only the team, the rules and batch totals are kept in the Capital Markets data sheet.' : 'The file works offline.'}</li>
             </ul>`)}
